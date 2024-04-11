@@ -1,0 +1,1 @@
+class PhoneNumberValidationError implements Exception {}
