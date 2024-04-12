@@ -97,7 +97,7 @@ class CustomSizes {
   static const double radius_5 = 5;
   static const double radius_6 = 6;
   static const double radius_7 = 7;
-
+  static final double radius_20 = 20;
   //from anwar
 
   /// VERTICAL
@@ -205,6 +205,9 @@ class CustomColors {
   static const yellow = Color(0xffffc317);
   static const red = Color(0xffef2118);
   static const violet = Color(0xff3013AA);
+
+  static Color toastMessageBackground =
+      const Color(0xff32363a).withOpacity(0.8);
 }
 
 class AppTypography {

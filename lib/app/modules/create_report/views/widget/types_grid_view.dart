@@ -3,15 +3,13 @@ import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 
 class GridViewCardExample extends StatelessWidget {
   final List<String> cardTexts;
 
-  GridViewCardExample({required this.cardTexts});
+  const GridViewCardExample({required this.cardTexts});
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +85,7 @@ class GridViewCardExample extends StatelessWidget {
                         children: [
                           SizedBox(
                             width: 26.w,
-                            height: 15.h,
+                            height: 12.h,
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(8.0),
                               child: Image.asset(

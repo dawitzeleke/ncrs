@@ -1,19 +1,39 @@
 // ignore_for_file: library_private_types_in_public_api
 
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:ecis/app/common/app_toasts.dart';
 import 'package:ecis/app/common/button/custom_normal_button.dart';
+import 'package:ecis/app/common/diloag/upload_dilaog_file.dart';
+
 import 'package:ecis/app/common/form/text_input_with_builder.dart';
+import 'package:ecis/gen/assets.gen.dart';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:ecis/config/themes/app_theme.dart';
+
 import 'package:ecis/config/utils/validator_util.dart';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
 import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:flutter_svg/svg.dart';
+
 import 'package:form_validator/form_validator.dart';
+
 import 'package:get/get.dart';
+
 import 'package:google_fonts/google_fonts.dart';
+
 import 'package:sizer/sizer.dart';
+
 import '../controllers/create_report_controller.dart';
 
 class CreateReportView extends GetView<CreateReportController> {
   const CreateReportView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -137,7 +157,7 @@ class CreateReportView extends GetView<CreateReportController> {
                             SizedBox(
                               width: 85.w,
                               child: Text(
-                                'Personal profile',
+                                'Make sure that what you are suggesting is a crime of corruption profile',
                                 style: GoogleFonts.poppins(
                                   color: CustomColors.primery,
                                   fontWeight: FontWeight.bold,
@@ -147,17 +167,287 @@ class CreateReportView extends GetView<CreateReportController> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Text(
-                              'Is Adoption ?',
-                              style: GoogleFonts.poppins(
-                                color: CustomColors.lightGrey,
-                                fontSize: CustomSizes.font_12,
+                            FormBuilderRadioGroup(
+                              name: 'my_language',
+                              activeColor: CustomColors.primery,
+                              decoration: InputDecoration(
+                                labelStyle: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                enabledBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.transparent,
+                                  ),
+                                ),
                               ),
+                              options: [
+                                'Yes It is',
+                                'I am not sure',
+                              ]
+                                  .map((lang) => FormBuilderFieldOption(
+                                        value: lang,
+                                        child: Text(
+                                          lang,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.grey,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                        ),
+                                      ))
+                                  .toList(growable: false),
                             ),
-                            //  adobation(),
                             SizedBox(
                               height: 2.h,
                             ),
+                            SizedBox(
+                              width: 85.w,
+                              child: Text(
+                                'Make sure that the information you indicate is not provided to any other party',
+                                style: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                maxLines: 4,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            FormBuilderRadioGroup(
+                              name: 'Referred',
+                              activeColor: CustomColors.primery,
+                              decoration: InputDecoration(
+                                labelStyle: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                enabledBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.transparent,
+                                  ),
+                                ),
+                              ),
+                              options: [
+                                'Not Referred',
+                                'Referred to judicial institutions',
+                              ]
+                                  .map((lang) => FormBuilderFieldOption(
+                                        value: lang,
+                                        child: Text(
+                                          lang,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.grey,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                        ),
+                                      ))
+                                  .toList(growable: false),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            SizedBox(
+                              width: 85.w,
+                              child: Text(
+                                'Briefly write the information you suggest',
+                                style: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                maxLines: 4,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            TextFormBuilder(
+                              isMandatory: true,
+                              validator: ValidationBuilder()
+                                  .required('Detail is required')
+                                  .build(),
+                              labelText: "Detail",
+                              controller: controller.detail,
+                              maxlength: 100,
+                              maxline: 3,
+                              hint: '',
+                              showClearButton: false,
+                              autoFocus: false,
+                              onChanged: (value) {},
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            SizedBox(
+                              width: 85.w,
+                              child: Text(
+                                'The full name of the person directly concerned with the suggestion',
+                                style: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                maxLines: 4,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            TextFormBuilder(
+                              isMandatory: true,
+                              validator: ValidationBuilder()
+                                  .required('Full Name is required')
+                                  .build(),
+                              labelText: "Full name",
+                              controller: controller.fullname,
+                              hint: 'Full name',
+                              showClearButton: false,
+                              autoFocus: false,
+                              onChanged: (value) {},
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            SizedBox(
+                              width: 85.w,
+                              child: Text(
+                                'The address of the person',
+                                style: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                maxLines: 4,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            TextFormBuilder(
+                              isMandatory: true,
+                              validator: ValidationBuilder()
+                                  .required('Residential address is required')
+                                  .build(),
+                              labelText: "Residential address",
+                              controller: controller.address,
+                              hint: '',
+                              showClearButton: false,
+                              autoFocus: false,
+                              onChanged: (value) {},
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            TextFormBuilder(
+                              isMandatory: true,
+                              validator: ValidationBuilder()
+                                  .required('Workplace/Institution is required')
+                                  .build(),
+                              labelText: "Workplace/Institution",
+                              controller: controller.workplace,
+                              hint: '',
+                              showClearButton: false,
+                              autoFocus: false,
+                              onChanged: (value) {},
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            TextFormBuilder(
+                              isMandatory: true,
+                              validator: ValidationBuilder()
+                                  .required('phone number is required')
+                                  .build(),
+                              labelText: "phone number",
+                              controller: controller.workplace,
+                              hint: '',
+                              showClearButton: false,
+                              autoFocus: false,
+                              onChanged: (value) {},
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            SizedBox(
+                              width: 85.w,
+                              child: Text(
+                                'If there are documents that will help the commission',
+                                style: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                maxLines: 4,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            FormBuilderRadioGroup(
+                              name: 'isdocuments',
+                              onChanged: (value) {
+                                if (value == "Yes") {
+                                  controller.isDocumnatAvailable.value = true;
+                                } else {
+                                  controller.isDocumnatAvailable.value = false;
+                                }
+                              },
+                              activeColor: CustomColors.primery,
+                              decoration: InputDecoration(
+                                labelStyle: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                enabledBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.transparent,
+                                  ),
+                                ),
+                              ),
+                              options: [
+                                'Yes',
+                                'No',
+                              ]
+                                  .map((lang) => FormBuilderFieldOption(
+                                        value: lang,
+                                        child: Text(
+                                          lang,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.grey,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                        ),
+                                      ))
+                                  .toList(growable: false),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            Obx(
+                              () => controller.isDocumnatAvailable.isTrue
+                                  ? buildFilePicker(context)
+                                  : SizedBox(),
+                            ),
+                            SizedBox(height: 2.h),
+                            Obx(
+                              () => controller.isDocumnatAvailable.isTrue
+                                  ? Visibility(
+                                      visible: controller.fileName.isNotEmpty,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        itemCount: controller.fileName.length,
+                                        itemBuilder: (context, index) =>
+                                            _buildListItem(index),
+                                      ),
+                                    )
+                                  : SizedBox(),
+                            )
                           ],
                         ),
                       ),
@@ -174,26 +464,82 @@ class CreateReportView extends GetView<CreateReportController> {
         ));
   }
 
-  // adobation() {
-  //   return FormBuilderCheckbox(
-  //     initialValue: citizenModel != null ? controller.isAdoption.value : null,
-  //     decoration: InputDecoration(
-  //       border: InputBorder.none,
-  //     ),
-  //     name: 'Is Adoption',
-  //     title: Text(
-  //       'Is Adoption',
-  //       style: AppTextStyles.captionBold.copyWith(
-  //         color: AppColors.black,
-  //         fontSize: AppSizes.font_12,
-  //       ),
-  //     ),
-  //     activeColor: AppColors.primary,
-  //     onChanged: (value) {
-  //       controller.isAdoption.value = value!;
-  //     },
-  //   );
-  // }
+  buildFilePicker(context) {
+    return SizedBox(
+      width: 85.w,
+      height: 14.h,
+      child: GestureDetector(
+        onLongPress: () {
+          controller.clicked.value = true;
+        },
+        onLongPressEnd: (d) {
+          controller.clicked.value = false;
+        },
+        onTap: () async {
+          if (controller.meFile.length < 5) {
+            showUploadDialog(context);
+          } else {
+            AppToasts.showError("Upload limited to 5 files");
+          }
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: CustomColors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: CustomColors.grey.withOpacity(0.2),
+            ),
+            boxShadow: [
+              BoxShadow(
+                spreadRadius: 2,
+                blurRadius: 6,
+                color: CustomColors.grey.withOpacity(0.2),
+                offset: const Offset(0, 0),
+              ),
+            ],
+          ),
+          child: Center(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 2.5.h,
+                ),
+                const Icon(
+                  Icons.upload_file,
+                  color: CustomColors.primery,
+                ),
+                Text(
+                  "Click to Upload",
+                  style: GoogleFonts.poppins(
+                      fontSize: CustomSizes.font_12, color: CustomColors.grey),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void showUploadDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return UploadDialogFile(
+          onUpload: () async {
+            await _pickFile();
+          },
+          title: 'Note info:'.tr,
+          contentTexts: [
+            'You can send videos, images, audio, files, PDFs, and documents.'
+                .tr,
+            'Each file must not exceed 50 MB'.tr,
+            'You can only select up to 5 files.'.tr,
+          ],
+        );
+      },
+    );
+  }
 
   buildSubmitButton() {
     return Padding(
@@ -212,9 +558,13 @@ class CreateReportView extends GetView<CreateReportController> {
         ),
         onPressed: () {
           // if (controller.complaintTypevalue.value != null) {
+
           //   controller.check();
+
           // } else {
+
           //   AppToasts.showError("please select a complaint type \nand Country");
+
           // }
         },
       ),
@@ -224,8 +574,11 @@ class CreateReportView extends GetView<CreateReportController> {
   AppBar buildAppBar() {
     return AppBar(
       backgroundColor: CustomColors.white,
+
       elevation: 0,
+
       //automaticallyImplyLeading: false,
+
       leading: IconButton(
         icon: Icon(
           Icons.arrow_back,
@@ -236,7 +589,9 @@ class CreateReportView extends GetView<CreateReportController> {
           Get.back();
         }),
       ),
+
       centerTitle: true,
+
       title: Text(
         "Create Report",
         style: GoogleFonts.poppins(
@@ -244,7 +599,164 @@ class CreateReportView extends GetView<CreateReportController> {
           fontSize: CustomSizes.font_14,
         ),
       ),
+
       leadingWidth: 15.w,
     );
+  }
+
+  void removeAttachment(int index) {
+    controller.meFile.removeAt(index);
+    controller.fileName.removeAt(index);
+    controller.fileSize.removeAt(index);
+  }
+
+  Widget _buildListItem(int index) {
+    final String leadIcon = _getLeadIcon(controller.fileExtension[index]);
+
+    return ListTile(
+      leading: SvgPicture.asset(leadIcon),
+      trailing: _buildTrailingIcon(index),
+      title: SingleChildScrollView(
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Column(
+            children: [
+              _buildFileInfo(
+                  controller.fileName[index], controller.fileSize[index]),
+              _buildFileSizeWarning(controller.fileSize[index]),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFileSizeWarning(double fileSize) {
+    if (fileSize > 50000) {
+      return Padding(
+        padding: EdgeInsets.only(right: 39.w),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.red,
+            border: Border.all(color: Colors.red),
+            borderRadius: BorderRadius.all(Radius.circular(1.w)),
+          ),
+          child: const Text(
+            "Too large",
+            style: TextStyle(color: Colors.white, fontSize: 11),
+          ),
+        ),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
+  Widget _buildTrailingIcon(int index) {
+    return GestureDetector(
+      onTap: () {
+        removeAttachment(index);
+      },
+      child: SvgPicture.asset(
+        Assets.icons.cancel,
+        colorFilter: const ColorFilter.mode(CustomColors.red, BlendMode.srcIn),
+      ),
+    );
+  }
+
+  Widget _buildFileInfo(String fileName, double fileSize) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Text(
+            "${fileName.length > 30 ? fileName.substring(0, 10).split(".")[0] : fileName.split(".")[0]}\n${fileSize.toStringAsFixed(1)} KB",
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _getLeadIcon(String extension) {
+    switch (extension) {
+      case 'mp4':
+        return Assets.icons.video;
+      case 'm4a':
+      case 'mp3':
+      case 'aac':
+        return Assets.icons.voice;
+      case 'jpeg':
+      case 'jpg':
+      case 'png':
+        return Assets.icons.image;
+      default:
+        return Assets.icons.paper;
+    }
+  }
+
+  Future<void> _pickFile() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
+
+    if (result != null && result.files.single.path != null) {
+      final myRaw = File(result.files.single.path!);
+      final size = await myRaw.length() / 1024; // Size in KB
+
+      // Validate file size before adding to the list
+      final int maxSizeInBytes = 50000; // 50 MB
+
+      if (size <= maxSizeInBytes) {
+        Uint8List myfile = await myRaw.readAsBytes();
+        String base64String = base64Encode(myfile);
+        getFileType(myRaw);
+        final PlatformFile pickedFile = PlatformFile(
+          path: result.files.single.path,
+          name: result.files.single.name,
+          size: size.toInt(),
+          bytes: myfile,
+        );
+
+        handleFilePickedSuccess(pickedFile);
+        controller.meFile.add(base64String);
+        controller.fileName.add(result.files.single.name);
+        controller.fileSize.add(size);
+      } else {
+        controller.uploaded = false;
+        AppToasts.showError("File Too Large");
+      }
+    }
+  }
+
+  void handleFilePickedSuccess(PlatformFile pickedFile) {
+    // Move the async code outside of setState
+    _handleFilePickedSuccess(pickedFile);
+  }
+
+  Future<void> _handleFilePickedSuccess(PlatformFile pickedFile) async {
+    // Perform the async operations
+    controller.documents.clear(); // Clear the existing files
+
+    // MinioUploader uploader = MinioUploader();
+    //String responseUrl = await uploader.uploadFileToMinio(pickedFile, '');
+
+    // if (responseUrl.isNotEmpty) {
+    //   // Response is successful
+    //   print(responseUrl);
+    //   controller.documents.add(DocPathModel(
+    //     path: responseUrl,
+    //   ));
+    // } else {
+    //   // Response is not successful
+    //   print('Response is false');
+    // }
+
+    // Call setState to update the state
+  }
+
+  void getFileType(File file) {
+    final String fileN = file.path;
+    final String fileExt = fileN.split('.').last.toLowerCase();
+
+    controller.fileExtension.add(fileExt);
   }
 }
