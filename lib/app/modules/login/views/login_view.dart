@@ -1,4 +1,8 @@
+import 'package:ecis/app/common/form/password_input.dart';
+import 'package:ecis/app/common/form/phone_number_input.dart';
+import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/config/themes/app_theme.dart';
+import 'package:ecis/config/utils/pages_util.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
@@ -9,10 +13,11 @@ import 'package:sizer/sizer.dart';
 import '../controllers/login_controller.dart';
 
 class LoginView extends GetView<LoginController> {
-  const LoginView({Key? key}) : super(key: key);
+  const LoginView({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: Container(
         padding: const EdgeInsets.only(bottom: 30),
         child: Column(
@@ -25,25 +30,49 @@ class LoginView extends GetView<LoginController> {
                 child: Column(
                   mainAxisSize: MainAxisSize.max,
                   children: <Widget>[
-                    _textInput(hint: "Enter your Email", icon: Icons.email),
-                    _textInput(hint: "Password", icon: Icons.vpn_key),
+                    buildPhonenumber(),
+                    buildpininput(),
                     Container(
-                      margin: const EdgeInsets.only(top: 10),
+                      margin: const EdgeInsets.only(top: 20),
                       alignment: Alignment.centerRight,
-                      child: const Text(
-                        "Forgot Password?",
+                      child: Text(
+                        "Forgot Password?".tr,
+                        style: GoogleFonts.robotoCondensed(
+                          color: CustomColors.primery,
+                          fontSize: CustomSizes.font_12,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
+                    SizedBox(
+                      height: 3.h,
+                    ),
+                    button(),
                     const Spacer(),
-                    RichText(
-                      text: const TextSpan(children: [
-                        TextSpan(
+                    GestureDetector(
+                      onTap: () {
+                        Get.toNamed(Routes.SIGNUP);
+                      },
+                      child: RichText(
+                        text: TextSpan(children: [
+                          TextSpan(
                             text: "Don't have an account ? ",
-                            style: TextStyle(color: Colors.black)),
-                        TextSpan(
+                            style: GoogleFonts.robotoSerif(
+                              color: CustomColors.black,
+                              fontSize: CustomSizes.font_12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          TextSpan(
                             text: "Signup",
-                            style: TextStyle(color: CustomColors.primery)),
-                      ]),
+                            style: GoogleFonts.robotoSerif(
+                              color: CustomColors.primery,
+                              fontSize: CustomSizes.font_12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ]),
+                      ),
                     )
                   ],
                 ),
@@ -55,20 +84,101 @@ class LoginView extends GetView<LoginController> {
     );
   }
 
-  Widget _textInput({controller, hint, icon}) {
-    return Container(
-      margin: const EdgeInsets.only(top: 10),
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(20)),
-        color: Colors.white,
-      ),
-      padding: const EdgeInsets.only(left: 10),
-      child: TextFormField(
-        controller: controller,
-        decoration: InputDecoration(
-          border: InputBorder.none,
-          hintText: hint,
-          prefixIcon: Icon(icon),
+  buildpininput() {
+    return Passwordinput(
+      hint: 'Password',
+      maxLength: 12,
+      // moreInstructions: const [
+      //   "Maximum  12 digits",
+      //   "Only Numbers, letter and special characters",
+      // ],
+      isPassword: true,
+      onChanged: (value) {
+        // Validate password on type
+
+        bool isValid = PagesUtil.validatePassword(value);
+
+        controller.isPasswordValid.value = isValid;
+
+        // Check if the password is valid and display the appropriate text
+      },
+      validator: (value) {
+        if (value!.isEmpty) {
+          return 'Please enter your Password';
+        }
+
+        if (!controller.isPasswordValid.value) {
+          return 'Password must be 12';
+        }
+
+        return null;
+      },
+      controller: controller.passwordController,
+      autofocus: false,
+    );
+  }
+
+  buildPhonenumber() {
+    return PhoneNumberInput(
+      isMandatory: false,
+      hint: '09*****',
+      labelText: "Phone number",
+      focusNode: controller.phoneFocusNode,
+      autofocus: false,
+      controller: controller.phoneController,
+      onChanged: (value) {
+        // Validate password on type
+        bool isValid = PagesUtil.isPhoneValidEthiopian(
+            value); // Pass the value to validatePassword
+        controller.isPhoneValid.value = isValid;
+
+        // Check if the password is valid and display the appropriate text
+      },
+      validator: (value) {
+        if (value!.isEmpty) {
+          return 'Please enter your Phone Number';
+        }
+        if (!controller.isPhoneValid.value) {
+          return 'Invalid phone number';
+        }
+        return null;
+      },
+    );
+  }
+
+  button() {
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed(Routes.MAIN_PAGE);
+      },
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: CustomColors.primery,
+          borderRadius: BorderRadius.circular(CustomSizes.radius_6),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xff3170B5).withOpacity(0.4),
+              offset: const Offset(0, 0),
+              spreadRadius: 0,
+              blurRadius: 50,
+            )
+          ],
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: CustomSizes.mp_v_2,
+          ),
+          child: Center(
+            child: Text(
+              "Sign in".tr,
+              style: GoogleFonts.poppins(
+                color: CustomColors.white,
+                fontSize: CustomSizes.font_12 * 1.2,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -82,12 +192,13 @@ class HeaderContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.of(context).size.height * 0.4,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
           gradient: LinearGradient(colors: [
-            CustomColors.primery,
             CustomColors.secondary,
-          ], end: Alignment.bottomCenter, begin: Alignment.topCenter),
-          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(100))),
+            CustomColors.primery.withOpacity(0.5),
+          ], end: Alignment.topCenter, begin: Alignment.bottomCenter),
+          borderRadius:
+              const BorderRadius.only(bottomLeft: Radius.circular(100))),
       child: Stack(
         children: <Widget>[
           Positioned(
@@ -95,17 +206,17 @@ class HeaderContainer extends StatelessWidget {
               right: 20,
               child: Text(
                 "Login",
-                style: GoogleFonts.roboto(
-                    fontWeight: FontWeight.w300,
-                    fontSize: CustomSizes.font_14 * 1.1,
-                    letterSpacing: 1.1,
-                    color: CustomColors.primery),
+                style: GoogleFonts.robotoSerif(
+                  color: CustomColors.primery,
+                  fontSize: CustomSizes.font_14,
+                  fontWeight: FontWeight.w600,
+                ),
               )),
           Center(
               child: Image.asset(
-            width: 40.h,
-            height: 40.h,
-            Assets.images.logo.path,
+            width: 30.h,
+            height: 30.h,
+            Assets.images.logo2.path,
             fit: BoxFit.contain,
           )),
         ],

@@ -44,6 +44,7 @@ dependencies:
   form_validator: ^2.1.1
   flutter_form_builder: ^9.2.1
   flutter_bounce: ^1.1.0
+  cached_network_image: ^3.3.1
 
 
 dev_dependencies:
