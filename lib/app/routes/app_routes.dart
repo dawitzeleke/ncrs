@@ -14,6 +14,7 @@ abstract class Routes {
   static const NOTIFICATION = _Paths.NOTIFICATION;
   static const CREATE_REPORT = _Paths.CREATE_REPORT;
   static const LANGUAGE = _Paths.LANGUAGE;
+  static const OTP = _Paths.OTP;
 }
 
 abstract class _Paths {
@@ -27,4 +28,5 @@ abstract class _Paths {
   static const NOTIFICATION = '/notification';
   static const CREATE_REPORT = '/create-report';
   static const LANGUAGE = '/language';
+  static const OTP = '/otp';
 }

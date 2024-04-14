@@ -1,6 +1,9 @@
 import 'package:ecis/app/common/app_toasts.dart';
 import 'package:ecis/app/data/enums.dart';
+import 'package:ecis/app/modules/signup/data/muatation/otp_mutation.dart';
+import 'package:ecis/app/modules/signup/data/muatation/resendotp_mutation.dart';
 import 'package:ecis/app/modules/signup/data/muatation/signup_mutuation.dart';
+import 'package:ecis/app/modules/signup/views/widget/otp_screen.dart';
 import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/services/graphql_conf.dart';
 import 'package:flutter/material.dart';
@@ -65,8 +68,12 @@ class SignupController extends GetxController {
       }
 
       networkStatus.value = NetworkStatus.SUCCESS;
+      Get.delete<SignupController>();
       AppToasts.showSuccess("You have successfully registered".tr);
-      Get.toNamed(Routes.LOGIN);
+
+      Get.to(OtpScreen(
+        phone: phoneController.text,
+      ));
     } else {
       networkStatus.value = NetworkStatus.ERROR;
       AppToasts.showError("Password donot match".tr);
@@ -76,5 +83,75 @@ class SignupController extends GetxController {
   void checkReg() {
     if (!regFormKey.currentState!.validate()) return;
     signUp();
+  }
+
+  //OTP
+  //OTP
+  var resendotpstarted = false.obs;
+  var otp = "".obs;
+  var verificationOtp = false.obs;
+  void verification(String phone) async {
+    print(phoneController.text);
+    verificationOtp(true);
+
+    GraphQLClient client = graphQLConfiguration.clientToQuery();
+
+    QueryResult result = await client.mutate(
+      MutationOptions(
+        document: gql(OTPQueryMutation.otp),
+        variables: <String, dynamic>{
+          'input': {
+            'code': otp.value,
+            'username': "+251$phone",
+          }
+        },
+      ),
+    );
+
+    if (!result.hasException) {
+      verificationOtp(false);
+      if (result.data!['verifyOtp']["status"]
+          .toString()
+          .contains("INVALID_OTP")) {
+        AppToasts.showError("Invalid OTP".tr);
+      } else if (result.data!['verifyOtp']["status"]
+          .toString()
+          .contains("VERIFIED")) {
+        Get.offAllNamed(Routes.LOGIN);
+      }
+    } else {
+      verificationOtp(false);
+      print(result.exception);
+
+      AppToasts.showError("Something went wrong".tr);
+    }
+  }
+
+  resendOtp() async {
+    resendotpstarted(true);
+
+    GraphQLClient client = graphQLConfiguration.clientToQuery();
+
+    QueryResult result = await client.mutate(
+      MutationOptions(
+        document: gql(ResendOTPQueryMutation.resenddotp),
+        variables: <String, dynamic>{
+          'input': {
+            'username': "+251${phoneController.text}",
+          }
+        },
+      ),
+    );
+
+    if (!result.hasException) {
+      resendotpstarted(false);
+
+      AppToasts.showError("OTP resent".tr);
+    } else {
+      resendotpstarted(false);
+      print(result.exception);
+
+      AppToasts.showError("Something went wrong".tr);
+    }
   }
 }
