@@ -89,7 +89,7 @@ class NoNumberInputFormatter extends TextInputFormatter {
 
     // No numeric characters, spaces, or special characters found, accept the new value
     String newText = newValue.text;
-    if (newText.length > 0) {
+    if (newText.isNotEmpty) {
       newText = newText[0].toUpperCase() + newText.substring(1);
     }
     return TextEditingValue(

@@ -3,6 +3,7 @@
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PhoneNumberInput extends StatefulWidget {
@@ -82,22 +83,26 @@ class _PhoneNumberInputState extends State<PhoneNumberInput> {
                 maxLength: 10), // Set maximum length to 10 characters
           ],
           style: GoogleFonts.poppins(
-            color: CustomColors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: CustomSizes.font_14,
-          ),
+              color: CustomColors.primery,
+              fontWeight: FontWeight.bold,
+              fontSize: CustomSizes.font_12),
           validator: widget.validator,
           decoration: InputDecoration(
-            prefixIcon: const Icon(Icons.phone),
-            labelText: widget.labelText,
+            prefixIconConstraints: BoxConstraints(
+              minWidth: CustomSizes.icon_size_10,
+            ),
+            prefixIcon: const Icon(
+              Icons.phone,
+              color: CustomColors.primery,
+            ),
+            labelText: _isFocused ? widget.labelText : null,
             hintText: _isFocused ? null : widget.hint,
             hintStyle: GoogleFonts.poppins(
               color: CustomColors.black,
               fontSize: CustomSizes.font_12,
             ),
-            labelStyle: GoogleFonts.robotoSerif(
-              color: CustomColors.black,
-              fontWeight: FontWeight.bold,
+            labelStyle: GoogleFonts.poppins(
+              color: CustomColors.grey,
               fontSize: CustomSizes.font_12,
             ),
             floatingLabelBehavior: FloatingLabelBehavior.auto,
@@ -105,20 +110,6 @@ class _PhoneNumberInputState extends State<PhoneNumberInput> {
               maxWidth: CustomSizes.icon_size_10,
               maxHeight: CustomSizes.icon_size_10,
             ),
-            suffixIcon: _showClearButton || widget.isMandatory
-                ? Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (widget.isMandatory)
-                        Text(
-                          "*",
-                          style: TextStyle(
-                              color: CustomColors.darkRed,
-                              fontSize: CustomSizes.font_14),
-                        ),
-                    ],
-                  )
-                : null,
             disabledBorder: const UnderlineInputBorder(
               borderSide: BorderSide(
                 color: CustomColors.lightGrey,

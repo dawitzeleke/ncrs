@@ -97,7 +97,7 @@ class CustomSizes {
   static const double radius_5 = 5;
   static const double radius_6 = 6;
   static const double radius_7 = 7;
-  static final double radius_20 = 20;
+  static const double radius_20 = 20;
   //from anwar
 
   /// VERTICAL

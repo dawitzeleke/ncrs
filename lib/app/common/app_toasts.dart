@@ -60,7 +60,7 @@ class ToastSuccessWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.check_circle_outline_rounded,
               color: CustomColors.green,
             ),
@@ -108,7 +108,7 @@ class ToastErrorWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.dangerous,
               color: CustomColors.red,
             ),

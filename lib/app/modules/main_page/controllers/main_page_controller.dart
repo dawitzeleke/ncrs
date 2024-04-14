@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 
 class MainPageController extends GetxController {
   List<Widget> pages = [
-    HomeView(),
-    NotificationView(),
-    SettingView(),
+    const HomeView(),
+    const NotificationView(),
+    const SettingView(),
   ];
 
   final count = 0.obs;

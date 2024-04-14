@@ -12,7 +12,7 @@ import 'package:sizer/sizer.dart';
 class SubTypeListView extends StatelessWidget {
   final List<String> cardTexts;
 
-  SubTypeListView({required this.cardTexts});
+  SubTypeListView({super.key, required this.cardTexts});
 
   late List<bool> termCheckedList;
 

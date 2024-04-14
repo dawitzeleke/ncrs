@@ -21,6 +21,7 @@ class MainTranslations extends Translations {
 
           //signup
           "Sign up": "Sign up",
+          "Full Name": "Full Name",
           "Confrim Password": "Confrim Password",
           "Sign in": "Sign in",
           "Already have an account ?": "Already have an account ?",
@@ -146,18 +147,18 @@ class MainTranslations extends Translations {
           "Password must be 12 length": "የይለፍ ቃል 12 ርዝመት መሆን አለበት።",
           "Forgot Password?": "መክፈቻ ቁልፉን ረሳኽው?",
           "Don't have an account ?": "መለያ የለህም?",
-          "Signup": "ተመዝገቢ",
+          "Signup": "መመዝገብ",
           "Login": "ግባ",
-          "Sign in": "Sign in",
 
           //signup
-          "Sign up": "ተመዝገቢ",
+          "Sign up": "መመዝገብ ",
+          "Full Name": "ሙሉ ስም",
           "Confirm Password": "የይለፍ ቃል አረጋግጥ",
 
           "Already have an account ?": "መለያ አለህ?",
 
           ///home
-          "Welcome": "እንኳን ደህና መጣህ",
+          "Welcome": "እንኳን ደህና መጡ",
           "ECIS": "ECIS",
           "Create Report": "ሪፖርት ፍጠር",
           "Report Page": "ሪፖርት ገጽ",

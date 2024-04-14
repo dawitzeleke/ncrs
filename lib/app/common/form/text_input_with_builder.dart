@@ -10,7 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class TextFormBuilder extends StatefulWidget {
   const TextFormBuilder({
-    Key? key,
+    super.key,
     required this.hint,
     this.labelText,
     this.isPassword,
@@ -27,7 +27,7 @@ class TextFormBuilder extends StatefulWidget {
     required this.showClearButton,
     this.onChanged, // Added onChanged callback
     this.onTap, // Added onChanged callback
-  }) : super(key: key);
+  });
 
   final String hint;
   final String? labelText;

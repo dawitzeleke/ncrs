@@ -16,7 +16,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? logo;
   final bool? stoppop;
 
-  CustomAppBar({
+  const CustomAppBar({super.key, 
     required this.title,
     required this.title2,
     this.routeName,
@@ -90,7 +90,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   void _showAreYouSureDialog(BuildContext context) {
     showDialog(
@@ -119,7 +119,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 height: 5.h,
                 width: 25.w,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
                       CustomColors.primery,
@@ -151,7 +151,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 height: 5.h,
                 width: 25.w,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
                       CustomColors.red,

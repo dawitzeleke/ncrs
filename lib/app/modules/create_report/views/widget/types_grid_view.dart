@@ -10,7 +10,7 @@ import 'package:sizer/sizer.dart';
 class GridViewCardExample extends StatelessWidget {
   final List<String> cardTexts;
 
-  const GridViewCardExample({required this.cardTexts});
+  const GridViewCardExample({super.key, required this.cardTexts});
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +147,7 @@ class GridViewCardExample extends StatelessWidget {
             color: CustomColors.primery,
           ),
           onPressed: (() {
-            Get.to(HelpView());
+            Get.to(const HelpView());
           }),
         ),
       ],

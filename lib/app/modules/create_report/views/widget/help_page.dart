@@ -10,7 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
 
 class HelpView extends StatefulWidget {
-  const HelpView({Key? key}) : super(key: key);
+  const HelpView({super.key});
 
   @override
   State<HelpView> createState() => _MyOrderViewState();
@@ -105,7 +105,7 @@ class _MyOrderViewState extends State<HelpView> {
             color: CustomColors.primery,
           ),
           onPressed: (() {
-            Get.to(HelpView());
+            Get.to(const HelpView());
           }),
         ),
       ],

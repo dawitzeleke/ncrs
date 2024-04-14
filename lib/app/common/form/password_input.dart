@@ -59,12 +59,6 @@ class _TextInputLoginState extends State<Passwordinput> {
   }
 
   @override
-  void dispose() {
-    widget.focusNode!.removeListener(_onFocusChange);
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,36 +75,36 @@ class _TextInputLoginState extends State<Passwordinput> {
           autofocus: widget.autofocus,
 
           style: GoogleFonts.poppins(
-            color: CustomColors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: checkIsPassword()
-                ? CustomSizes.font_14 * 0.9
-                : CustomSizes.font_16,
-          ),
+              color: CustomColors.primery,
+              fontWeight: FontWeight.bold,
+              fontSize: CustomSizes.font_12),
 
           obscureText: checkIsPassword() ? !isPasswordVisible : false,
           obscuringCharacter: '⬤',
           //obscuringCharacter: '\u2022', // Customize the obscuring character
           decoration: InputDecoration(
-            alignLabelWithHint: false,
             prefixIconConstraints: BoxConstraints(
               minWidth: CustomSizes.icon_size_10,
             ),
-            prefixIcon: const Icon(
-              Icons.lock,
-            ),
+            prefixIcon: checkIsPassword()
+                ? const Icon(
+                    Icons.lock,
+                    color: CustomColors.primery,
+                  )
+                : const Icon(
+                    Icons.person,
+                    color: CustomColors.primery,
+                  ),
             suffixIcon:
                 checkIsPassword() ? buildHideUnhideButton() : const SizedBox(),
             labelText: _isFocused ? widget.hint : null,
             hintText: _isFocused ? null : widget.hint,
-            hintStyle: GoogleFonts.robotoSerif(
+            hintStyle: GoogleFonts.poppins(
               color: CustomColors.black,
-              fontWeight: FontWeight.bold,
               fontSize: CustomSizes.font_12,
             ),
             labelStyle: GoogleFonts.poppins(
-              color: CustomColors.black,
-              fontWeight: FontWeight.bold,
+              color: CustomColors.grey,
               fontSize: CustomSizes.font_12,
             ),
             floatingLabelBehavior: FloatingLabelBehavior.auto,

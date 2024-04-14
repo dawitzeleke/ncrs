@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +31,7 @@ class _ItemFaqState extends State<ItemFaq> {
         ///BUILD TOP VIEW
         buildTopView(),
 
-        Divider(
+        const Divider(
           color: CustomColors.lightGrey,
           thickness: 1.0,
           height: 1.0,

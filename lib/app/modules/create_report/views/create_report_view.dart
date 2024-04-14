@@ -454,7 +454,7 @@ class CreateReportView extends GetView<CreateReportController> {
                                     autoFocus: false,
                                     onChanged: (value) {},
                                   )
-                                : SizedBox()),
+                                : const SizedBox()),
                             SizedBox(
                               height: 2.h,
                             ),
@@ -516,7 +516,7 @@ class CreateReportView extends GetView<CreateReportController> {
                             Obx(
                               () => controller.isDocumnatAvailable.isTrue
                                   ? buildFilePicker(context)
-                                  : SizedBox(),
+                                  : const SizedBox(),
                             ),
                             SizedBox(height: 2.h),
                             Obx(
@@ -532,7 +532,7 @@ class CreateReportView extends GetView<CreateReportController> {
                                             _buildListItem(index),
                                       ),
                                     )
-                                  : SizedBox(),
+                                  : const SizedBox(),
                             ),
                           ],
                         ),
@@ -729,7 +729,7 @@ class CreateReportView extends GetView<CreateReportController> {
           ),
           child: Text(
             "Too large".tr,
-            style: TextStyle(color: Colors.white, fontSize: 11),
+            style: const TextStyle(color: Colors.white, fontSize: 11),
           ),
         ),
       );
@@ -789,7 +789,7 @@ class CreateReportView extends GetView<CreateReportController> {
       final size = await myRaw.length() / 1024; // Size in KB
 
       // Validate file size before adding to the list
-      final int maxSizeInBytes = 50000; // 50 MB
+      const int maxSizeInBytes = 50000; // 50 MB
 
       if (size <= maxSizeInBytes) {
         Uint8List myfile = await myRaw.readAsBytes();

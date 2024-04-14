@@ -1,10 +1,14 @@
 import 'package:ecis/app/common/form/password_input.dart';
 import 'package:ecis/app/common/form/phone_number_input.dart';
+import 'package:ecis/app/common/form/text_input_with_builder.dart';
+import 'package:ecis/app/common/loading/custom_loading_widget.dart';
+import 'package:ecis/app/data/enums.dart';
 import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/config/utils/pages_util.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:form_validator/form_validator.dart';
 
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,69 +21,35 @@ class SignupView extends GetView<SignupController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       body: Container(
-        padding: const EdgeInsets.only(bottom: 30),
-        child: Column(
-          children: <Widget>[
-            const HeaderContainer(),
-            Expanded(
-              flex: 1,
-              child: Container(
-                margin: const EdgeInsets.only(left: 20, right: 20, top: 30),
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: <Widget>[
-                    buildPhonenumber(),
-                    buildpininput(),
-                    buildConfirmpininput(),
-                    Container(
-                      margin: const EdgeInsets.only(top: 20),
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        "Forgot Password?".tr,
-                        style: GoogleFonts.robotoSerif(
-                          color: CustomColors.primery,
-                          fontSize: CustomSizes.font_12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 3.h,
-                    ),
-                    button(),
-                    const Spacer(),
-                    GestureDetector(
-                      onTap: () {
-                        Get.toNamed(Routes.LOGIN);
-                      },
-                      child: RichText(
-                        text: TextSpan(children: [
-                          TextSpan(
-                            text: "Already have an account ?".tr,
-                            style: GoogleFonts.robotoSerif(
-                              color: CustomColors.black,
-                              fontSize: CustomSizes.font_12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          TextSpan(
-                            text: "Sign in".tr,
-                            style: GoogleFonts.robotoSerif(
-                              color: CustomColors.primery,
-                              fontSize: CustomSizes.font_12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ]),
-                      ),
-                    )
-                  ],
+        padding: const EdgeInsets.only(bottom: 10),
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          scrollDirection: Axis.vertical,
+          child: Column(
+            children: <Widget>[
+              const HeaderContainer(),
+              SizedBox(
+                height: 2.h,
+              ),
+              Text(
+                "Signup".tr,
+                style: GoogleFonts.robotoSerif(
+                  color: CustomColors.primery,
+                  fontSize: CustomSizes.font_14,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-            )
-          ],
+              Container(
+                height: 60.h,
+                margin: const EdgeInsets.only(left: 20, right: 20, top: 10),
+                child: Obx(() =>
+                    controller.networkStatus.value != NetworkStatus.LOADING
+                        ? buildBodyContent(context)
+                        : const Center(child: CustomLoadingWidget())),
+              )
+            ],
+          ),
         ),
       ),
     );
@@ -110,7 +80,7 @@ class SignupView extends GetView<SignupController> {
 
         return null;
       },
-      controller: controller.passwordController,
+      controller: controller.coPasswordController,
       autofocus: false,
     );
   }
@@ -139,7 +109,7 @@ class SignupView extends GetView<SignupController> {
         }
 
         if (!controller.isPasswordValid.value) {
-          return 'Password must be 12'.tr;
+          return 'Password must be 12 length'.tr;
         }
 
         return null;
@@ -180,7 +150,7 @@ class SignupView extends GetView<SignupController> {
   button() {
     return GestureDetector(
       onTap: () {
-        Get.toNamed(Routes.LOGIN);
+        controller.checkReg();
       },
       child: Container(
         width: double.infinity,
@@ -214,6 +184,109 @@ class SignupView extends GetView<SignupController> {
       ),
     );
   }
+
+  buildBodyContent(BuildContext context) {
+    return Form(
+      autovalidateMode: AutovalidateMode.disabled,
+      key: controller.regFormKey,
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        children: <Widget>[
+          buildUsernameinput(),
+          buildPhonenumber(),
+          buildpininput(),
+          buildConfirmpininput(),
+          SizedBox(
+            height: 1.h,
+          ),
+          buildForgotPassword(),
+          SizedBox(
+            height: 1.h,
+          ),
+          SizedBox(
+            height: 1.h,
+          ),
+          button(),
+          const Spacer(),
+          buildAlready(),
+        ],
+      ),
+    );
+  }
+
+  buildAlready() {
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed(Routes.LOGIN);
+      },
+      child: RichText(
+        text: TextSpan(children: [
+          TextSpan(
+            text: "Already have an account ?".tr,
+            style: GoogleFonts.robotoSerif(
+              color: CustomColors.black,
+              letterSpacing: 10,
+              fontSize: CustomSizes.font_12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          TextSpan(
+            text: "Login".tr,
+            style: GoogleFonts.robotoSerif(
+              color: CustomColors.primery,
+              fontSize: CustomSizes.font_12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ]),
+      ),
+    );
+  }
+
+  buildForgotPassword() {
+    return Container(
+      margin: const EdgeInsets.only(top: 10),
+      alignment: Alignment.centerRight,
+      child: Text(
+        "Forgot Password?".tr,
+        style: GoogleFonts.robotoSerif(
+          color: CustomColors.primery,
+          fontSize: CustomSizes.font_12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+
+  buildUsernameinput() {
+    return Passwordinput(
+      hint: 'Full Name'.tr,
+      maxLength: 50,
+      // moreInstructions: const [
+      //   "Maximum  12 digits",
+      //   "Only Numbers, letter and special characters",
+      // ],
+      isPassword: false,
+      onChanged: (value) {
+        // Validate password on type
+
+        bool isValid = PagesUtil.validatePassword(value);
+
+        controller.isPasswordValid.value = isValid;
+
+        // Check if the password is valid and display the appropriate text
+      },
+      validator: (value) {
+        if (value!.isEmpty) {
+          return 'Please enter your User Name'.tr;
+        }
+
+        return null;
+      },
+      controller: controller.fullnameController,
+      autofocus: false,
+    );
+  }
 }
 
 class HeaderContainer extends StatelessWidget {
@@ -222,7 +295,7 @@ class HeaderContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.of(context).size.height * 0.4,
+      height: MediaQuery.of(context).size.height * 0.3,
       decoration: BoxDecoration(
           gradient: LinearGradient(colors: [
             CustomColors.secondary,
@@ -232,17 +305,6 @@ class HeaderContainer extends StatelessWidget {
               const BorderRadius.only(bottomRight: Radius.circular(100))),
       child: Stack(
         children: <Widget>[
-          Positioned(
-              bottom: 20,
-              left: 20,
-              child: Text(
-                "Signup".tr,
-                style: GoogleFonts.robotoSerif(
-                  color: CustomColors.primery,
-                  fontSize: CustomSizes.font_14,
-                  fontWeight: FontWeight.w600,
-                ),
-              )),
           Center(
               child: Image.asset(
             width: 30.h,

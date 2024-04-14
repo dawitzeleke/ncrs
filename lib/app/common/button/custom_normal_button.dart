@@ -5,7 +5,7 @@ import 'package:sizer/sizer.dart';
 
 class CustomNormalButton extends StatelessWidget {
   const CustomNormalButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.padding,
     this.rightIcon,
@@ -15,7 +15,7 @@ class CustomNormalButton extends StatelessWidget {
     this.leftIcon,
     this.borderRadius,
     this.textStyle,
-  }) : super(key: key);
+  });
 
   ///button text
   final String text;
@@ -99,7 +99,7 @@ class CustomNormalButton extends StatelessWidget {
 
 class CustomNormalButtonBorder extends StatelessWidget {
   const CustomNormalButtonBorder({
-    Key? key,
+    super.key,
     required this.text,
     required this.padding,
     this.rightIcon,
@@ -109,7 +109,7 @@ class CustomNormalButtonBorder extends StatelessWidget {
     this.leftIcon,
     this.borderRadius,
     this.textStyle,
-  }) : super(key: key);
+  });
 
   ///button text
   final String text;
@@ -190,14 +190,14 @@ class CustomNormalButtonBorder extends StatelessWidget {
 
 class CustomNormalButton2 extends StatelessWidget {
   const CustomNormalButton2({
-    Key? key,
+    super.key,
     required this.text,
     required this.padding,
     this.leftIcon,
     required this.onPressed,
     required this.buttoncolor,
     required this.textcolor,
-  }) : super(key: key);
+  });
 
   ///button text
   final String text;

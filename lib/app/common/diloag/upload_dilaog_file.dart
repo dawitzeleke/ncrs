@@ -9,7 +9,7 @@ class UploadDialogFile extends StatelessWidget {
   final String title;
   final List<String> contentTexts;
 
-  UploadDialogFile({
+  const UploadDialogFile({super.key, 
     required this.onUpload,
     required this.title,
     required this.contentTexts,
@@ -22,7 +22,7 @@ class UploadDialogFile extends StatelessWidget {
       title: Center(
         child: Text(
           title,
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
       content: Column(
@@ -38,7 +38,7 @@ class UploadDialogFile extends StatelessWidget {
               visualDensity: VisualDensity.comfortable,
               title: Row(
                 children: [
-                  Expanded(
+                  const Expanded(
                     child: Row(
                       children: [
                         Icon(
@@ -62,7 +62,7 @@ class UploadDialogFile extends StatelessWidget {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
       actions: [
@@ -81,7 +81,7 @@ class UploadDialogFile extends StatelessWidget {
                 style: GoogleFonts.poppins(color: CustomColors.white),
               ),
             ),
-            SizedBox(width: 8), // Add spacing between the buttons
+            const SizedBox(width: 8), // Add spacing between the buttons
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                   backgroundColor: CustomColors.primery),
