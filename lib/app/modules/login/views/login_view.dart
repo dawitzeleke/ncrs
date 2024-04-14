@@ -56,7 +56,7 @@ class LoginView extends GetView<LoginController> {
                       child: RichText(
                         text: TextSpan(children: [
                           TextSpan(
-                            text: "Don't have an account ? ",
+                            text: "Don't have an account ?".tr,
                             style: GoogleFonts.robotoSerif(
                               color: CustomColors.black,
                               fontSize: CustomSizes.font_12,
@@ -64,7 +64,7 @@ class LoginView extends GetView<LoginController> {
                             ),
                           ),
                           TextSpan(
-                            text: "Signup",
+                            text: "Signup".tr,
                             style: GoogleFonts.robotoSerif(
                               color: CustomColors.primery,
                               fontSize: CustomSizes.font_12,
@@ -86,7 +86,7 @@ class LoginView extends GetView<LoginController> {
 
   buildpininput() {
     return Passwordinput(
-      hint: 'Password',
+      hint: 'Password'.tr,
       maxLength: 12,
       // moreInstructions: const [
       //   "Maximum  12 digits",
@@ -104,11 +104,11 @@ class LoginView extends GetView<LoginController> {
       },
       validator: (value) {
         if (value!.isEmpty) {
-          return 'Please enter your Password';
+          return 'Please enter your Password'.tr;
         }
 
         if (!controller.isPasswordValid.value) {
-          return 'Password must be 12';
+          return 'Password must be 12'.tr;
         }
 
         return null;
@@ -122,7 +122,7 @@ class LoginView extends GetView<LoginController> {
     return PhoneNumberInput(
       isMandatory: false,
       hint: '09*****',
-      labelText: "Phone number",
+      labelText: "Phone number".tr,
       focusNode: controller.phoneFocusNode,
       autofocus: false,
       controller: controller.phoneController,
@@ -136,10 +136,10 @@ class LoginView extends GetView<LoginController> {
       },
       validator: (value) {
         if (value!.isEmpty) {
-          return 'Please enter your Phone Number';
+          return 'Please enter your Phone Number'.tr;
         }
         if (!controller.isPhoneValid.value) {
-          return 'Invalid phone number';
+          return 'Invalid phone number'.tr;
         }
         return null;
       },
@@ -171,7 +171,7 @@ class LoginView extends GetView<LoginController> {
           ),
           child: Center(
             child: Text(
-              "Sign in".tr,
+              "Login".tr,
               style: GoogleFonts.poppins(
                 color: CustomColors.white,
                 fontSize: CustomSizes.font_12 * 1.2,
@@ -205,7 +205,7 @@ class HeaderContainer extends StatelessWidget {
               bottom: 20,
               right: 20,
               child: Text(
-                "Login",
+                "Login".tr,
                 style: GoogleFonts.robotoSerif(
                   color: CustomColors.primery,
                   fontSize: CustomSizes.font_14,

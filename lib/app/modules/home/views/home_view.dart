@@ -3,22 +3,36 @@
 import 'package:ecis/app/common/appbar/customappbar.dart';
 import 'package:ecis/app/modules/create_report/views/widget/types_grid_view.dart';
 import 'package:ecis/app/modules/home/views/widget/date_group.dart';
+import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-
+import 'package:google_fonts/google_fonts.dart';
 import '../controllers/home_controller.dart';
 
-class HomeView extends GetView<HomeController> {
-  HomeView({super.key});
+class HomeView extends StatefulWidget {
+  const HomeView({Key? key}) : super(key: key);
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  late HomeController controller;
+  @override
+  void initState() {
+    controller = Get.put(HomeController());
+
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: CustomColors.white,
       appBar: CustomAppBar(
-        title: 'Welcome',
-        title2: "ECIS",
+        title: 'Welcome'.tr,
+        title2: "ECIS".tr,
         logo: null,
         showActions: true,
         actionIcon: const Icon(
@@ -26,7 +40,7 @@ class HomeView extends GetView<HomeController> {
           color: CustomColors.primery,
         ),
         routeName: () {
-          //    Get.toNamed(Routes.LANGUAGE);
+          Get.toNamed(Routes.LANGUAGE);
         },
         showLeading: false,
       ),
@@ -47,29 +61,26 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  List<String> texts = [
-    'Power related corruptions',
-    'Bribery related corruptions',
-    'Committed treason related corruptions',
-    'Forged document related corruptions',
-    'Forged document related corruptions',
-    'Other crimes of corruption'
-  ];
-
   Widget buildCustomFAB(BuildContext context) {
-    // Define your customization options here
-    const Color backgroundColor =
-        CustomColors.primery; // Replace with desired color
-    const IconData iconData = Icons.add; // Replace with desired icon
+    const Color backgroundColor = CustomColors.primery;
+
     onPressed() => Get.to(GridViewCardExample(
-          cardTexts: texts,
+          cardTexts: controller.texts,
         )); // Replace with desired action
 
-    return FloatingActionButton(
+    return FloatingActionButton.extended(
       backgroundColor: backgroundColor,
       onPressed: onPressed,
-      child: const Icon(
-        iconData,
+      label: Text(
+        'Create Report'.tr,
+        style: GoogleFonts.poppins(
+            fontWeight: FontWeight.w300,
+            fontSize: CustomSizes.font_12 * 1.1,
+            letterSpacing: 1.1,
+            color: CustomColors.secondary),
+      ),
+      icon: const Icon(
+        Icons.add,
         color: CustomColors.secondary,
       ),
     );

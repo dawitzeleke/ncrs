@@ -1,6 +1,7 @@
 import 'package:ecis/app/modules/home/views/widget/task_item.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class DateGroup extends StatelessWidget {
@@ -12,7 +13,7 @@ class DateGroup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          'Report Page',
+          'Report Page'.tr,
           style: GoogleFonts.robotoSerif(
             fontSize: CustomSizes.fSize16,
             color: CustomColors.primery,

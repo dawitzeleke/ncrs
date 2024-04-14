@@ -1,7 +1,14 @@
 import 'package:get/get.dart';
 
 class HomeController extends GetxController {
-  //TODO: Implement HomeController
+  List<String> texts = [
+    'Power related corruptions'.tr,
+    'Bribery related corruptions'.tr,
+    'Committed treason related corruptions'.tr,
+    'Forged document related corruptions'.tr,
+    'Forged document related corruptions'.tr,
+    'Other crimes of corruption'.tr
+  ];
 
   final count = 0.obs;
   @override

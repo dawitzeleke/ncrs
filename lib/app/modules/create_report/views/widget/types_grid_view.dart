@@ -1,3 +1,4 @@
+import 'package:ecis/app/modules/create_report/views/widget/help_page.dart';
 import 'package:ecis/app/modules/create_report/views/widget/subtype_listview.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/gen/assets.gen.dart';
@@ -25,7 +26,7 @@ class GridViewCardExample extends StatelessWidget {
             SizedBox(
               width: 85.w,
               child: Text(
-                'Select types of Corruptions',
+                'Select types of Corruptions'.tr,
                 style: GoogleFonts.poppins(
                   color: CustomColors.primery,
                   fontWeight: FontWeight.bold,
@@ -41,7 +42,7 @@ class GridViewCardExample extends StatelessWidget {
             SizedBox(
               width: 85.w,
               child: Text(
-                'your report will remain anonymous throw out the process',
+                'your report will remain anonymous throw out the process'.tr,
                 style: GoogleFonts.poppins(
                   color: CustomColors.grey,
                   fontSize: CustomSizes.font_10,
@@ -53,12 +54,12 @@ class GridViewCardExample extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 List<String> texts = [
-                  'Abuse of power',
-                  'Trade with no authority',
-                  'Delaying the matter inappropriately',
-                  'Use of power with no authority',
-                  'working in an unfavorable manner',
-                  'Improper licensing/approval'
+                  'Abuse of power'.tr,
+                  'Trade with no authority'.tr,
+                  'Delaying the matter inappropriately'.tr,
+                  'Use of power with no authority'.tr,
+                  'working in an unfavorable manner'.tr,
+                  'Improper licensing/approval'.tr
                 ];
                 Get.to(SubTypeListView(
                   cardTexts: texts,
@@ -137,8 +138,21 @@ class GridViewCardExample extends StatelessWidget {
         }),
       ),
       centerTitle: true,
+
+      actions: [
+        IconButton(
+          icon: Icon(
+            Icons.help,
+            size: CustomSizes.icon_size_6,
+            color: CustomColors.primery,
+          ),
+          onPressed: (() {
+            Get.to(HelpView());
+          }),
+        ),
+      ],
       title: Text(
-        "Types of corruption",
+        "Types of corruption".tr,
         style: GoogleFonts.poppins(
           color: CustomColors.grey,
           fontSize: CustomSizes.font_14,

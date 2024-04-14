@@ -54,7 +54,7 @@ class SubTypeListView extends StatelessWidget {
       ),
       centerTitle: true,
       title: Text(
-        "List of corruptions",
+        "List of corruptions".tr,
         style: GoogleFonts.poppins(
           color: CustomColors.grey,
           fontSize: CustomSizes.font_14,
@@ -139,13 +139,6 @@ class SubTypeListView extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              // SvgPicture.asset(
-                              //   confirmation.image,
-                              //   color: !controller.isTermChecked(index)
-                              //       ? CustomColors.grayLight
-                              //       : CustomColors.primary,
-                              // ),
-                              SizedBox(width: 3.w),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -153,20 +146,8 @@ class SubTypeListView extends StatelessWidget {
                                   Text(
                                     cardTexts[index],
                                     style: GoogleFonts.poppins(
-                                      fontSize: 12.sp,
+                                      fontSize: 11.sp,
                                       color: CustomColors.black,
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 25.h,
-                                    child: Text(
-                                      overflow: TextOverflow.fade,
-                                      maxLines: 6,
-                                      "",
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.black,
-                                        fontSize: 9.sp,
-                                      ),
                                     ),
                                   ),
                                 ],
@@ -174,17 +155,13 @@ class SubTypeListView extends StatelessWidget {
                             ],
                           ),
                         ),
-                        // Padding(
-                        //   padding: const EdgeInsets.all(12.0),
-                        //   child: MyCheckBox(
-                        //     isInitSelected: isTermChecked(index),
-                        //     checkBoxSize: CheckBoxSize.MEDIUM,
-                        //     onChanged: (isChecked) {
-                        //       toggleTerm(index);
-                        //     },
-                        //     text: "",
-                        //   ),
-                        // )
+                        const Padding(
+                          padding: EdgeInsets.all(8.0),
+                          child: Icon(
+                            Icons.arrow_circle_right_rounded,
+                            color: CustomColors.primery,
+                          ),
+                        )
                       ],
                     ),
                   ),

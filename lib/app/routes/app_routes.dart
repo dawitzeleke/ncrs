@@ -11,6 +11,7 @@ abstract class Routes {
   static const MAIN_PAGE = _Paths.MAIN_PAGE;
   static const NOTIFICATION = _Paths.NOTIFICATION;
   static const CREATE_REPORT = _Paths.CREATE_REPORT;
+  static const LANGUAGE = _Paths.LANGUAGE;
 }
 
 abstract class _Paths {
@@ -23,4 +24,5 @@ abstract class _Paths {
   static const MAIN_PAGE = '/main-page';
   static const NOTIFICATION = '/notification';
   static const CREATE_REPORT = '/create-report';
+  static const LANGUAGE = '/language';
 }

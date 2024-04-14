@@ -4,6 +4,8 @@ import '../modules/create_report/bindings/create_report_binding.dart';
 import '../modules/create_report/views/create_report_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/language/bindings/language_binding.dart';
+import '../modules/language/views/language_view.dart';
 import '../modules/login/bindings/login_binding.dart';
 import '../modules/login/views/login_view.dart';
 import '../modules/main_page/bindings/main_page_binding.dart';
@@ -64,6 +66,11 @@ class AppPages {
       name: _Paths.CREATE_REPORT,
       page: () => const CreateReportView(),
       binding: CreateReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.LANGUAGE,
+      page: () => const LanguageView(),
+      binding: LanguageBinding(),
     ),
   ];
 }

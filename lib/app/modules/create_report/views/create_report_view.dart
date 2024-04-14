@@ -55,7 +55,7 @@ class CreateReportView extends GetView<CreateReportController> {
                       SizedBox(
                         width: 85.w,
                         child: Text(
-                          'State your report',
+                          'State your report'.tr,
                           style: GoogleFonts.poppins(
                             color: CustomColors.black,
                             fontWeight: FontWeight.bold,
@@ -71,7 +71,8 @@ class CreateReportView extends GetView<CreateReportController> {
                       SizedBox(
                         width: 85.w,
                         child: Text(
-                          'your report will remain anonymous throw out the process',
+                          'your report will remain anonymous throw out the process'
+                              .tr,
                           style: GoogleFonts.poppins(
                             color: CustomColors.grey,
                             fontSize: CustomSizes.font_10,
@@ -86,7 +87,7 @@ class CreateReportView extends GetView<CreateReportController> {
                       SizedBox(
                         width: 85.w,
                         child: Text(
-                          'Personal profile',
+                          'your Personal profile'.tr,
                           style: GoogleFonts.poppins(
                             color: CustomColors.primery,
                             fontWeight: FontWeight.bold,
@@ -101,16 +102,16 @@ class CreateReportView extends GetView<CreateReportController> {
                         child: Column(
                           children: [
                             TextFormBuilder(
-                              isMandatory: true,
+                              isMandatory: false,
                               validator: ValidationBuilder()
-                                  .required('First Name is required')
+                                  .required('First Name is required'.tr)
                                   .build(),
-                              labelText: "First name",
+                              labelText: "First name".tr,
                               controller: controller.firstName,
                               inputFormatters: [
                                 NoNumberInputFormatter(),
                               ],
-                              hint: 'First name',
+                              hint: 'First name'.tr,
                               showClearButton: false,
                               autoFocus: false,
                               onChanged: (value) {},
@@ -119,16 +120,18 @@ class CreateReportView extends GetView<CreateReportController> {
                               height: 2.h,
                             ),
                             TextFormBuilder(
-                              isMandatory: true,
+                              isMandatory: false,
                               validator: ValidationBuilder()
-                                  .required('Middle Name is required')
+                                  .required(
+                                    'Middle Name is required'.tr,
+                                  )
                                   .build(),
-                              labelText: "Middle name",
+                              labelText: "Middle name".tr,
                               controller: controller.middleName,
                               inputFormatters: [
                                 NoNumberInputFormatter(),
                               ],
-                              hint: 'Middle name',
+                              hint: 'Middle name'.tr,
                               showClearButton: false,
                               autoFocus: false,
                               onChanged: (value) {},
@@ -137,16 +140,16 @@ class CreateReportView extends GetView<CreateReportController> {
                               height: 2.h,
                             ),
                             TextFormBuilder(
-                              isMandatory: true,
+                              isMandatory: false,
                               validator: ValidationBuilder()
-                                  .required('Last Name is required')
+                                  .required('Last Name is required'.tr)
                                   .build(),
-                              labelText: "last name",
+                              labelText: "last name".tr,
                               controller: controller.lastName,
                               inputFormatters: [
                                 NoNumberInputFormatter(),
                               ],
-                              hint: 'last name',
+                              hint: 'last name'.tr,
                               showClearButton: false,
                               autoFocus: false,
                               onChanged: (value) {},
@@ -157,7 +160,8 @@ class CreateReportView extends GetView<CreateReportController> {
                             SizedBox(
                               width: 85.w,
                               child: Text(
-                                'Make sure that what you are suggesting is a crime of corruption profile',
+                                'Make sure that what you are Reporting is a crime of corruption'
+                                    .tr,
                                 style: GoogleFonts.poppins(
                                   color: CustomColors.primery,
                                   fontWeight: FontWeight.bold,
@@ -183,8 +187,8 @@ class CreateReportView extends GetView<CreateReportController> {
                                 ),
                               ),
                               options: [
-                                'Yes It is',
-                                'I am not sure',
+                                'Yes It is'.tr,
+                                'I am not sure'.tr,
                               ]
                                   .map((lang) => FormBuilderFieldOption(
                                         value: lang,
@@ -204,7 +208,8 @@ class CreateReportView extends GetView<CreateReportController> {
                             SizedBox(
                               width: 85.w,
                               child: Text(
-                                'Make sure that the information you indicate is not provided to any other party',
+                                'Make sure that the information you indicate is not provided to any other party'
+                                    .tr,
                                 style: GoogleFonts.poppins(
                                   color: CustomColors.primery,
                                   fontWeight: FontWeight.bold,
@@ -230,8 +235,8 @@ class CreateReportView extends GetView<CreateReportController> {
                                 ),
                               ),
                               options: [
-                                'Not Referred',
-                                'Referred to judicial institutions',
+                                'Not Referred'.tr,
+                                'Referred to judicial institutions'.tr,
                               ]
                                   .map((lang) => FormBuilderFieldOption(
                                         value: lang,
@@ -251,7 +256,7 @@ class CreateReportView extends GetView<CreateReportController> {
                             SizedBox(
                               width: 85.w,
                               child: Text(
-                                'Briefly write the information you suggest',
+                                'Briefly write the information you Report'.tr,
                                 style: GoogleFonts.poppins(
                                   color: CustomColors.primery,
                                   fontWeight: FontWeight.bold,
@@ -267,9 +272,9 @@ class CreateReportView extends GetView<CreateReportController> {
                             TextFormBuilder(
                               isMandatory: true,
                               validator: ValidationBuilder()
-                                  .required('Detail is required')
+                                  .required('Detail is required'.tr)
                                   .build(),
-                              labelText: "Detail",
+                              labelText: "Detail".tr,
                               controller: controller.detail,
                               maxlength: 100,
                               maxline: 3,
@@ -284,7 +289,8 @@ class CreateReportView extends GetView<CreateReportController> {
                             SizedBox(
                               width: 85.w,
                               child: Text(
-                                'The full name of the person directly concerned with the suggestion',
+                                'The full name of the person directly concerned with the Report'
+                                    .tr,
                                 style: GoogleFonts.poppins(
                                   color: CustomColors.primery,
                                   fontWeight: FontWeight.bold,
@@ -300,11 +306,11 @@ class CreateReportView extends GetView<CreateReportController> {
                             TextFormBuilder(
                               isMandatory: true,
                               validator: ValidationBuilder()
-                                  .required('Full Name is required')
+                                  .required('Full Name is required'.tr)
                                   .build(),
-                              labelText: "Full name",
+                              labelText: "Full name".tr,
                               controller: controller.fullname,
-                              hint: 'Full name',
+                              hint: 'Full name'.tr,
                               showClearButton: false,
                               autoFocus: false,
                               onChanged: (value) {},
@@ -315,7 +321,7 @@ class CreateReportView extends GetView<CreateReportController> {
                             SizedBox(
                               width: 85.w,
                               child: Text(
-                                'The address of the person',
+                                'The address of the person'.tr,
                                 style: GoogleFonts.poppins(
                                   color: CustomColors.primery,
                                   fontWeight: FontWeight.bold,
@@ -331,9 +337,10 @@ class CreateReportView extends GetView<CreateReportController> {
                             TextFormBuilder(
                               isMandatory: true,
                               validator: ValidationBuilder()
-                                  .required('Residential address is required')
+                                  .required(
+                                      'Residential address is required'.tr)
                                   .build(),
-                              labelText: "Residential address",
+                              labelText: "Residential address".tr,
                               controller: controller.address,
                               hint: '',
                               showClearButton: false,
@@ -346,9 +353,10 @@ class CreateReportView extends GetView<CreateReportController> {
                             TextFormBuilder(
                               isMandatory: true,
                               validator: ValidationBuilder()
-                                  .required('Workplace/Institution is required')
+                                  .required(
+                                      'Workplace/Institution is required'.tr)
                                   .build(),
-                              labelText: "Workplace/Institution",
+                              labelText: "Workplace/Institution".tr,
                               controller: controller.workplace,
                               hint: '',
                               showClearButton: false,
@@ -361,9 +369,9 @@ class CreateReportView extends GetView<CreateReportController> {
                             TextFormBuilder(
                               isMandatory: true,
                               validator: ValidationBuilder()
-                                  .required('phone number is required')
+                                  .required('phone number is required'.tr)
                                   .build(),
-                              labelText: "phone number",
+                              labelText: "Phone number".tr,
                               controller: controller.workplace,
                               hint: '',
                               showClearButton: false,
@@ -376,7 +384,85 @@ class CreateReportView extends GetView<CreateReportController> {
                             SizedBox(
                               width: 85.w,
                               child: Text(
-                                'If there are documents that will help the commission',
+                                'Indicate where the commission can find physical and documentary or digital evidence'
+                                    .tr,
+                                style: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                maxLines: 4,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            FormBuilderRadioGroup(
+                              name: 'evidence',
+                              onChanged: (value) {
+                                if (value == "I know".tr) {
+                                  controller.isevidenceAvailable.value = true;
+                                } else {
+                                  controller.isevidenceAvailable.value = false;
+                                }
+                              },
+                              activeColor: CustomColors.primery,
+                              decoration: InputDecoration(
+                                labelStyle: GoogleFonts.poppins(
+                                  color: CustomColors.primery,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: CustomSizes.font_12,
+                                ),
+                                enabledBorder: const UnderlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: Colors.transparent,
+                                  ),
+                                ),
+                              ),
+                              options: [
+                                'I know'.tr,
+                                'I do not know'.tr,
+                              ]
+                                  .map((lang) => FormBuilderFieldOption(
+                                        value: lang,
+                                        child: Text(
+                                          lang,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.grey,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                        ),
+                                      ))
+                                  .toList(growable: false),
+                            ),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            Obx(() => controller.isevidenceAvailable.isTrue
+                                ? TextFormBuilder(
+                                    isMandatory: true,
+                                    validator: ValidationBuilder()
+                                        .required('evidence is required'.tr)
+                                        .build(),
+                                    labelText: "Evidence".tr,
+                                    controller: controller.evidence,
+                                    maxlength: 100,
+                                    maxline: 3,
+                                    hint: '',
+                                    showClearButton: false,
+                                    autoFocus: false,
+                                    onChanged: (value) {},
+                                  )
+                                : SizedBox()),
+                            SizedBox(
+                              height: 2.h,
+                            ),
+                            SizedBox(
+                              width: 85.w,
+                              child: Text(
+                                'If there are documents that will help the commission'
+                                    .tr,
                                 style: GoogleFonts.poppins(
                                   color: CustomColors.primery,
                                   fontWeight: FontWeight.bold,
@@ -389,7 +475,7 @@ class CreateReportView extends GetView<CreateReportController> {
                             FormBuilderRadioGroup(
                               name: 'isdocuments',
                               onChanged: (value) {
-                                if (value == "Yes") {
+                                if (value == "Yes".tr) {
                                   controller.isDocumnatAvailable.value = true;
                                 } else {
                                   controller.isDocumnatAvailable.value = false;
@@ -409,8 +495,8 @@ class CreateReportView extends GetView<CreateReportController> {
                                 ),
                               ),
                               options: [
-                                'Yes',
-                                'No',
+                                'Yes'.tr,
+                                'No'.tr,
                               ]
                                   .map((lang) => FormBuilderFieldOption(
                                         value: lang,
@@ -447,7 +533,7 @@ class CreateReportView extends GetView<CreateReportController> {
                                       ),
                                     )
                                   : SizedBox(),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -479,7 +565,7 @@ class CreateReportView extends GetView<CreateReportController> {
           if (controller.meFile.length < 5) {
             showUploadDialog(context);
           } else {
-            AppToasts.showError("Upload limited to 5 files");
+            AppToasts.showError("Upload limited to 5 files".tr);
           }
         },
         child: Container(
@@ -509,7 +595,7 @@ class CreateReportView extends GetView<CreateReportController> {
                   color: CustomColors.primery,
                 ),
                 Text(
-                  "Click to Upload",
+                  "Click to Upload".tr,
                   style: GoogleFonts.poppins(
                       fontSize: CustomSizes.font_12, color: CustomColors.grey),
                 ),
@@ -545,7 +631,7 @@ class CreateReportView extends GetView<CreateReportController> {
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: CustomNormalButton(
-        text: 'Submit Complaint',
+        text: 'Submit Report'.tr,
         textStyle: GoogleFonts.poppins(
           color: CustomColors.white,
         ),
@@ -593,7 +679,7 @@ class CreateReportView extends GetView<CreateReportController> {
       centerTitle: true,
 
       title: Text(
-        "Create Report",
+        "Create Report".tr,
         style: GoogleFonts.poppins(
           color: CustomColors.grey,
           fontSize: CustomSizes.font_14,
@@ -641,8 +727,8 @@ class CreateReportView extends GetView<CreateReportController> {
             border: Border.all(color: Colors.red),
             borderRadius: BorderRadius.all(Radius.circular(1.w)),
           ),
-          child: const Text(
-            "Too large",
+          child: Text(
+            "Too large".tr,
             style: TextStyle(color: Colors.white, fontSize: 11),
           ),
         ),
@@ -722,7 +808,7 @@ class CreateReportView extends GetView<CreateReportController> {
         controller.fileSize.add(size);
       } else {
         controller.uploaded = false;
-        AppToasts.showError("File Too Large");
+        AppToasts.showError("File Too Large".tr);
       }
     }
   }

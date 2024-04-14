@@ -57,7 +57,7 @@ class SignupView extends GetView<SignupController> {
                       child: RichText(
                         text: TextSpan(children: [
                           TextSpan(
-                            text: "Already have an account? ",
+                            text: "Already have an account ?".tr,
                             style: GoogleFonts.robotoSerif(
                               color: CustomColors.black,
                               fontSize: CustomSizes.font_12,
@@ -65,7 +65,7 @@ class SignupView extends GetView<SignupController> {
                             ),
                           ),
                           TextSpan(
-                            text: "Sign in",
+                            text: "Sign in".tr,
                             style: GoogleFonts.robotoSerif(
                               color: CustomColors.primery,
                               fontSize: CustomSizes.font_12,
@@ -87,7 +87,7 @@ class SignupView extends GetView<SignupController> {
 
   buildConfirmpininput() {
     return Passwordinput(
-      hint: 'Confrim Password',
+      hint: 'Confirm Password'.tr,
       maxLength: 12,
       isPassword: true,
       onChanged: (value) {
@@ -101,11 +101,11 @@ class SignupView extends GetView<SignupController> {
       },
       validator: (value) {
         if (value!.isEmpty) {
-          return 'Please enter your Password';
+          return 'Please enter your Password'.tr;
         }
 
         if (!controller.isPasswordValid.value) {
-          return 'Password must be 12';
+          return 'Password must be 12'.tr;
         }
 
         return null;
@@ -117,7 +117,7 @@ class SignupView extends GetView<SignupController> {
 
   buildpininput() {
     return Passwordinput(
-      hint: 'Password',
+      hint: 'Password'.tr,
       maxLength: 12,
       // moreInstructions: const [
       //   "Maximum  12 digits",
@@ -135,11 +135,11 @@ class SignupView extends GetView<SignupController> {
       },
       validator: (value) {
         if (value!.isEmpty) {
-          return 'Please enter your Password';
+          return 'Please enter your Password'.tr;
         }
 
         if (!controller.isPasswordValid.value) {
-          return 'Password must be 12';
+          return 'Password must be 12'.tr;
         }
 
         return null;
@@ -153,7 +153,7 @@ class SignupView extends GetView<SignupController> {
     return PhoneNumberInput(
       isMandatory: false,
       hint: '09*****',
-      labelText: "Phone number",
+      labelText: "Phone number".tr,
       focusNode: controller.phoneFocusNode,
       autofocus: false,
       controller: controller.phoneController,
@@ -167,10 +167,10 @@ class SignupView extends GetView<SignupController> {
       },
       validator: (value) {
         if (value!.isEmpty) {
-          return 'Please enter your Phone Number';
+          return 'Please enter your Phone Number'.tr;
         }
         if (!controller.isPhoneValid.value) {
-          return 'Invalid phone number';
+          return 'Invalid phone number'.tr;
         }
         return null;
       },
@@ -236,7 +236,7 @@ class HeaderContainer extends StatelessWidget {
               bottom: 20,
               left: 20,
               child: Text(
-                "Signup",
+                "Signup".tr,
                 style: GoogleFonts.robotoSerif(
                   color: CustomColors.primery,
                   fontSize: CustomSizes.font_14,
