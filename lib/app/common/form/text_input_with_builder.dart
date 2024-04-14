@@ -1,10 +1,8 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:ecis/config/themes/app_theme.dart';
-import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_bounce/flutter_bounce.dart';
 
 import 'package:flutter/services.dart';
@@ -130,7 +128,7 @@ class _TextInputLoginState extends State<TextFormBuilder> {
                           duration: const Duration(milliseconds: 120),
                           child: Padding(
                               padding: EdgeInsets.only(top: CustomSizes.mp_v_1),
-                              child: Icon(Icons.cancel)),
+                              child: const Icon(Icons.cancel)),
                         ),
                       if (widget.isMandatory)
                         Text(
@@ -142,22 +140,22 @@ class _TextInputLoginState extends State<TextFormBuilder> {
                     ],
                   )
                 : null,
-            disabledBorder: UnderlineInputBorder(
+            disabledBorder: const UnderlineInputBorder(
               borderSide: BorderSide(
                 color: CustomColors.lightGrey,
               ),
             ),
-            border: UnderlineInputBorder(
+            border: const UnderlineInputBorder(
               borderSide: BorderSide(
                 color: CustomColors.lightGrey,
               ),
             ),
-            enabledBorder: UnderlineInputBorder(
+            enabledBorder: const UnderlineInputBorder(
               borderSide: BorderSide(
                 color: CustomColors.lightGrey,
               ),
             ),
-            focusedBorder: UnderlineInputBorder(
+            focusedBorder: const UnderlineInputBorder(
               borderSide: BorderSide(
                 color: CustomColors.black,
               ),
@@ -226,7 +224,7 @@ class _TextInputLoginState extends State<TextFormBuilder> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.cancel),
+          const Icon(Icons.cancel),
           SizedBox(
             width: CustomSizes.mp_w_1,
           ),

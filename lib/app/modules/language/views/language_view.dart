@@ -1,5 +1,4 @@
 import 'package:dotted_line/dotted_line.dart';
-import 'package:ecis/app/common/appbar/customappbar.dart';
 import 'package:ecis/app/common/button/custom_normal_button.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/config/utils/constants.dart';
@@ -15,7 +14,7 @@ import 'package:sizer/sizer.dart';
 import '../controllers/language_controller.dart';
 
 class LanguageView extends GetView<LanguageController> {
-  const LanguageView({Key? key}) : super(key: key);
+  const LanguageView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -360,7 +359,7 @@ class LanguageButton extends StatelessWidget {
 
   final VoidCallback onPressed;
 
-  LanguageButton({
+  const LanguageButton({super.key, 
     required this.languageName,
     required this.isSelected,
     required this.onPressed,
@@ -368,7 +367,7 @@ class LanguageButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 8.h,
       width: 35.w,
       child: ElevatedButton(
@@ -381,7 +380,7 @@ class LanguageButton extends StatelessWidget {
           ),
         ),
         child: Padding(
-          padding: EdgeInsets.all(8),
+          padding: const EdgeInsets.all(8),
           child: Text(
             languageName,
             style: GoogleFonts.poppins(
