@@ -4,7 +4,7 @@ import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class CustomLoadingWidget extends StatelessWidget {
-  const CustomLoadingWidget({Key? key}) : super(key: key);
+  const CustomLoadingWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,7 @@ class CustomLoadingWidget extends StatelessWidget {
         child: SizedBox(
           width: CustomSizes.mp_w_12,
           height: CustomSizes.mp_w_12,
-          child: CircularProgressIndicator(
+          child: const CircularProgressIndicator(
             color: CustomColors.primery,
             strokeWidth: 4,
           ),

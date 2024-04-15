@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names
+
 enum NetworkStatus { IDLE, LOADING, ERROR, SUCCESS }
 
 enum ButtonSizeTypeLogin { LARGE, MEDIUM, SMALL }

@@ -3,7 +3,6 @@
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PhoneNumberInput extends StatefulWidget {
@@ -35,7 +34,6 @@ class PhoneNumberInput extends StatefulWidget {
 }
 
 class _PhoneNumberInputState extends State<PhoneNumberInput> {
-  bool _showClearButton = false;
   bool _isFocused = false;
 
   @override
@@ -43,7 +41,6 @@ class _PhoneNumberInputState extends State<PhoneNumberInput> {
     super.initState();
     widget.controller.addListener(() {
       setState(() {
-        _showClearButton = widget.controller.text.isNotEmpty;
       });
     });
 

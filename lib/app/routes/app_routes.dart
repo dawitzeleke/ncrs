@@ -15,6 +15,8 @@ abstract class Routes {
   static const CREATE_REPORT = _Paths.CREATE_REPORT;
   static const LANGUAGE = _Paths.LANGUAGE;
   static const OTP = _Paths.OTP;
+  static const LOGOUT = _Paths.LOGOUT;
+  static const REPORT_DETAIL = _Paths.REPORT_DETAIL;
 }
 
 abstract class _Paths {
@@ -29,4 +31,6 @@ abstract class _Paths {
   static const CREATE_REPORT = '/create-report';
   static const LANGUAGE = '/language';
   static const OTP = '/otp';
+  static const LOGOUT = '/logout';
+  static const REPORT_DETAIL = '/report-detail';
 }

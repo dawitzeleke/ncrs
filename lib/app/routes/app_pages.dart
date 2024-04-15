@@ -8,11 +8,14 @@ import '../modules/language/bindings/language_binding.dart';
 import '../modules/language/views/language_view.dart';
 import '../modules/login/bindings/login_binding.dart';
 import '../modules/login/views/login_view.dart';
+import '../modules/logout/bindings/logout_binding.dart';
+import '../modules/logout/views/logout_view.dart';
 import '../modules/main_page/bindings/main_page_binding.dart';
 import '../modules/main_page/views/main_page_view.dart';
 import '../modules/notification/bindings/notification_binding.dart';
 import '../modules/notification/views/notification_view.dart';
-
+import '../modules/report_detail/bindings/report_detail_binding.dart';
+import '../modules/report_detail/views/report_detail_view.dart';
 import '../modules/setting/bindings/setting_binding.dart';
 import '../modules/setting/views/setting_view.dart';
 import '../modules/signup/bindings/signup_binding.dart';
@@ -74,6 +77,16 @@ class AppPages {
       name: _Paths.LANGUAGE,
       page: () => const LanguageView(),
       binding: LanguageBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOGOUT,
+      page: () => LogoutView(),
+      binding: LogoutBinding(),
+    ),
+    GetPage(
+      name: _Paths.REPORT_DETAIL,
+      page: () => const ReportDetailView(),
+      binding: ReportDetailBinding(),
     ),
   ];
 }

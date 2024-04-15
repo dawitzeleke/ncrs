@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:ecis/app/modules/create_report/data/model/all_report_categories_model.dart';
 import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
 
 class SubTypeListView extends StatelessWidget {
-  final List<String> cardTexts;
+  final List<ChildCategory> cardTexts;
 
   SubTypeListView({super.key, required this.cardTexts});
 
@@ -144,7 +145,7 @@ class SubTypeListView extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    cardTexts[index],
+                                    cardTexts[index].name,
                                     style: GoogleFonts.poppins(
                                       fontSize: 11.sp,
                                       color: CustomColors.black,

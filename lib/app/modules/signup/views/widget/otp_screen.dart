@@ -12,7 +12,7 @@ import 'package:sizer/sizer.dart';
 class OtpScreen extends GetView<SignupController> {
   final String phone;
 
-  OtpScreen({Key? key, required this.phone});
+  const OtpScreen({Key? key, required this.phone});
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +110,7 @@ class OtpScreen extends GetView<SignupController> {
                             )))),
                 const SizedBox(height: 20),
                 Text("Didn't receive any code?", style: GoogleFonts.poppins()),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 GestureDetector(
                     onTap: () {
                       controller.resendOtp();

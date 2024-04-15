@@ -16,7 +16,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? logo;
   final bool? stoppop;
 
-  const CustomAppBar({super.key, 
+  const CustomAppBar({
+    super.key,
     required this.title,
     required this.title2,
     this.routeName,
@@ -39,10 +40,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: () {
                 stoppop == true ? _showAreYouSureDialog(context) : Get.back();
               },
-              padding: EdgeInsets.only(right: CustomSizes.mp_w_3),
+              padding: EdgeInsets.only(left: CustomSizes.mp_w_3),
               icon: Icon(
                 Icons.arrow_back,
-                color: CustomColors.secondary,
+                color: CustomColors.primery,
                 size: CustomSizes.icon_size_6,
               ),
             )

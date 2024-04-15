@@ -1,6 +1,5 @@
 import 'package:ecis/app/common/form/password_input.dart';
 import 'package:ecis/app/common/form/phone_number_input.dart';
-import 'package:ecis/app/common/form/text_input_with_builder.dart';
 import 'package:ecis/app/common/loading/custom_loading_widget.dart';
 import 'package:ecis/app/data/enums.dart';
 import 'package:ecis/app/modules/login/controllers/login_controller.dart';
@@ -9,7 +8,6 @@ import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/config/utils/pages_util.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
-import 'package:form_validator/form_validator.dart';
 
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -23,7 +21,7 @@ class LoginView extends GetView<LoginController> {
       body: Container(
         padding: const EdgeInsets.only(bottom: 10),
         child: SingleChildScrollView(
-          physics: AlwaysScrollableScrollPhysics(),
+          physics: const AlwaysScrollableScrollPhysics(),
           scrollDirection: Axis.vertical,
           child: Column(
             children: <Widget>[
@@ -57,7 +55,7 @@ class LoginView extends GetView<LoginController> {
   buildpininput() {
     return Passwordinput(
       hint: 'Password'.tr,
-      maxLength: 12,
+      maxLength: 8,
       // moreInstructions: const [
       //   "Maximum  12 digits",
       //   "Only Numbers, letter and special characters",
@@ -78,7 +76,7 @@ class LoginView extends GetView<LoginController> {
         }
 
         if (!controller.isPasswordValid.value) {
-          return 'Password must be 12 length'.tr;
+          return 'Password must be 8 length'.tr;
         }
 
         return null;

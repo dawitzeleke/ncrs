@@ -1,4 +1,5 @@
 import 'package:ecis/app/modules/home/views/widget/task_item.dart';
+import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -38,38 +39,43 @@ class DateGroup extends StatelessWidget {
   }
 
   _buildTaskItem() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Text(
-              '08 AM',
-              style: GoogleFonts.robotoSerif(
-                fontSize: CustomSizes.fSize12,
-              ),
-            ),
-            Text(
-              'SUNDAY',
-              style: GoogleFonts.robotoSerif(
-                fontSize: CustomSizes.fSize12,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(width: CustomSizes.hSize6),
-        Expanded(
-          child: Column(
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed(Routes.REPORT_DETAIL);
+      },
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              SizedBox(height: CustomSizes.vSize1 * 0.8),
-              const TaskItem(),
+              Text(
+                '08 AM',
+                style: GoogleFonts.robotoSerif(
+                  fontSize: CustomSizes.fSize12,
+                ),
+              ),
+              Text(
+                'SUNDAY',
+                style: GoogleFonts.robotoSerif(
+                  fontSize: CustomSizes.fSize12,
+                ),
+              ),
             ],
           ),
-        ),
-      ],
+          SizedBox(width: CustomSizes.hSize6),
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(height: CustomSizes.vSize1 * 0.8),
+                const TaskItem(),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
