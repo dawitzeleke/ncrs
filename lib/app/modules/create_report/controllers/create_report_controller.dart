@@ -1,4 +1,4 @@
-// ignore_for_file: invalid_use_of_protected_member
+// ignore_for_file: invalid_use_of_protected_member, prefer_typing_uninitialized_variables
 
 import 'dart:io';
 import 'package:ecis/app/common/app_toasts.dart';
@@ -85,59 +85,111 @@ class CreateReportController extends GetxController {
 
   List<Map<String, dynamic>> data = [
     {
-      "question": "Group 1 (ስልጣን ጋር በተያያዘ)  / power related corruptions",
-      "answer": [
-        "1.	በስልጣን አላግባብ መገልገል (አንቀፅ 9)፣ / Abuse of power",
-        "2.	በሌለው ስልጣን መነገድ (አንቀፅ 16)፣  / Trade with no authority",
-        "3.	ያላአግባብ ጉዳይን ማጓተት (አንቀፅ 18)፣ / Delaying the matter inappropriately",
-        "4.	በሌለው ስልጣን መጠቀም (አንቀፅ 28)፣/  Use of power with no authority",
-        "5.	ስራን በማያመች አኳኋን መምራት (አንቀፅ 13)፣/ Conducting work in an unfavorable manner",
-        "6.	ያላግባብ ፈቃድ መስጠት/ማፅደቅ (አንቀፅ 20)፣ /Improper licensing/approval",
-      ],
+      "question": "1.	በስልጣን አላግባብ መገልገል (አንቀፅ 9)፣",
+      "answer": [],
     },
     {
-      "question": "Group 2 (ከጉቦ ጋር በተያያዘ)/ bribery related corruptions",
-      "answer": [
-        "1.	ጉቦ መቀበል (አንቀፅ 10)፣",
-        "2.	የማይገባ ጥቅም መቀበል (አንቀፅ 11)፣",
-        "3.	ምንጩ ያልታወቀ ንብረት/ገንዘብ (አንቀፅ 21)፣",
-        "4.	ጉቦ መስጠት (አንቀፅ 25)፣",
-        "5.	ማቀባበል (አንቀፅ 27)፣ ",
-        "6.	አስታራቂ ሽማግሌዎች ጉቦ የመቀበል (አንቀፅ 12)፣",
-        "7.	ዋጋ ያለውን ነገር ያለክፍያ/ያለበቂ ክፍያ ማግኘት (አንቀፅ 19)፣",
-        "8.	ዋጋ ያለውን ነገር ያለክፍያ/ያለበቂ ክፍያ መስጠት (አንቀፅ 26)፣",
-      ],
+      "question": "2.	ጉቦ መቀበል (አንቀፅ 10)፣",
+      "answer": [],
+    },
+    {
+      "question": "3.	የማይገባ ጥቅም መቀበል (አንቀፅ 11)፣",
+      "answer": [],
+    },
+    {
+      "question": "4.	አስታራቂ ሽማግሌዎችና ሌሎች ሰዎች የሚፈፅሙት ጉቦ የመቀበል ወንጀል (አንቀፅ 12)፣",
+      "answer": [],
+    },
+    {
+      "question": "5.	የመንግስት ወይም የህዝባዊ ድርጅት ስራን በማያመች አኳኋን መምራት (አንቀፅ 13)፣",
+      "answer": [],
+    },
+    {
+      "question": "6.	አደራ በተሰጠው ዕቃ አላግባብ ማዘዝ (አንቀፅ 14)፣",
+      "answer": [],
+    },
+    {
+      "question": "7.	በስራ ተግባር የሚፈፀም የመውሰድና የመሰወር ወንጀል (አንቀፅ 15)፣",
+      "answer": [],
+    },
+    {
+      "question": "8.	በሌለው ስልጣን መነገድ (አንቀፅ 16)፣ ",
+      "answer": [],
+    },
+    {
+      "question": "9.	በህገወጥ መንገድ መሰብሰብ ወይም ማስረከብ (አንቀፅ 17)፣",
+      "answer": [],
+    },
+    {
+      "question": "10.	ያላአግባብ ጉዳይን ማጓተት (አንቀፅ 18)፣",
+      "answer": [],
+    },
+    {
+      "question": "11.	ዋጋ ያለውን ነገር ያለክፍያ ወይም ያለበቂ ክፍያ ማግኘት (አንቀፅ 19)፣",
+      "answer": [],
+    },
+    {
+      "question": "12.	ያላግባብ ፈቃድ መስጠት ወይም ማፅደቅ (አንቀፅ 20)፣",
+      "answer": [],
+    },
+    {
+      "question": "13.	 ምንጩ ያልታወቀ ንብረት ወይም ገንዘብ ማፍራት (አንቀፅ 21)፣",
+      "answer": [],
+    },
+    {
+      "question": "14.	 የስራ ሚስጥርን መግለፅ (አንቀፅ 22)፣",
+      "answer": [],
     },
     {
       "question":
-          "Group 3 (ከእምነት ማጉደል ጋር በተያያዘ)  /  committed treason related corruptions",
-      "answer": [
-        "1.	አደራ በተሰጠው ዕቃ አላግባብ ማዘዝ (አንቀፅ 14)፣",
-        "2.	 ከባድ እምነት ማጉደል (አንቀፅ 31)፣",
-        "3.	 ከባድ አታላይነት (አንቀፅ 32)፣",
-      ],
+          "15.	 መንግስታዊ ወይም የህዝባዊ ድርጅት ሰነዶችን አስመስሎ ማዘጋጀት፣ ወደ ሐሰት መለወጥ ወይም በሐሰተኛ ሰነድ መገልገል (አንቀፅ 23)፣",
+      "answer": [],
     },
     {
       "question":
-          "Group 4 (ከሐሰተኛ ሰነድ ጋር በተያያዘ) / forged document related corruptions",
-      "answer": [
-        "1.	የመሰወር ወንጀል (አንቀፅ 15)፣",
-        "2.	በህገወጥ መንገድ መሰብሰብ/ማስረከብ (አንቀፅ 17)፣",
-        "3.	የስራ ሚስጥርን መግለፅ (አንቀፅ 22)፣",
-        "4.	በሐሰተኛ ሰነድ መገልገል (አንቀፅ 23)፣",
-        "5.	ሰነዶችን ማጥፋት/ጉዳት ማድረስ (አንቀፅ 24)፣",
-      ],
+          "16.	መንግስታዊ ወይም የህዝባዊ ድርጅት ሰነዶችን ማጥፋት ወይም ጉዳት ማድረስ (አንቀፅ 24)፣",
+      "answer": [],
     },
     {
-      "question": "Group 5 (ሌሎች የሙስና ወንጀሎች)/ Other crimes of corruption",
-      "answer": [
-        "1.	በግል ተሰሚነት መነገድ (አንቀፅ 29)፣",
-        "2.	በምርጫ ለይ የሚሰጥ መደለያ (አንቀፅ 30)፣",
-        "3.	በሙስና ወንጀል የተገኘን ገንዘብ/ንብረት ህጋዊ አስመስሎ ማቅረብ (አንቀፅ 33)፣",
-      ],
+      "question": "17.	ጉቦ ወይም ተገቢ ያልሆነ ጥቅም መስጠት (አንቀፅ 25)፣",
+      "answer": [],
+    },
+    {
+      "question": "18.	ዋጋ ያለውን ነገር ያለክፍያ ወይም ያለበቂ ክፍያ መስጠት (አንቀፅ 26)፣",
+      "answer": [],
+    },
+    {
+      "question": "19.	ማቀባበል (አንቀፅ 27)፣ ",
+      "answer": [],
+    },
+    {
+      "question": "20.	በሌለው ስልጣን መጠቀም (አንቀፅ 28)፣",
+      "answer": [],
+    },
+    {
+      "question": "21.	በግል ተሰሚነት መነገድ (አንቀፅ 29)፣",
+      "answer": [],
+    },
+    {
+      "question": "22.	በምርጫ ለይ የሚሰጥ መደለያ (አንቀፅ 30)፣",
+      "answer": [],
+    },
+    {
+      "question": "23.	ከባድ እምነት ማጉደል (አንቀፅ 31)፣",
+      "answer": [],
+    },
+    {
+      "question": "24.	ከባድ አታላይነት (አንቀፅ 32)፣",
+      "answer": [],
+    },
+    {
+      "question":
+          "25.	በሙስና ወንጀል የተገኘን ገንዘብ ወይም ንብረት ህጋዊ አስመስሎ ማቅረብና በወንጀሉ መርዳት (አንቀፅ 33)፣",
+      "answer": [],
     },
   ];
-
+  dynamic argumentdata = Get.arguments;
+  var reportCategoriesId = "";
   @override
   void onInit() {
     super.onInit();
@@ -192,6 +244,7 @@ class CreateReportController extends GetxController {
   RxList<PlatformFile> selectedFile = <PlatformFile>[].obs;
 
   void report() async {
+    print("hhs ${reportCategoriesId}");
     networkStatus.value = NetworkStatus.LOADING;
 
     GraphQLClient client = graphQLConfiguration.clientToQuery();
@@ -205,8 +258,6 @@ class CreateReportController extends GetxController {
           .timeout(const Duration(seconds: 900));
 
       if (result.hasException) {
-        print("jijijiji");
-
         print("jijijiji${result.exception}");
 
         if (result.exception is ResponseFormatException) {
@@ -284,6 +335,7 @@ class CreateReportController extends GetxController {
             'responsible_person': fullname.text,
 
             'responsible_person_address': address.text,
+            'report_category_id': reportCategoriesId,
 
             'report_place': evidence.text,
             'share_contact': isRefered.value,

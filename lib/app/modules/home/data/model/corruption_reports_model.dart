@@ -1,9 +1,11 @@
-// To parse this JSON data, do
-//
-//     final corruptionReportsModel = corruptionReportsModelFromJson(jsonString);
-
 class CorruptionReportsModel {
+  ReportCategory? reportCategory;
   String id;
+  DateTime createdAt;
+  bool isCorruption;
+  String? firstName;
+  String? fatherName;
+  String? grandFatherName;
   String description;
   String institutionName;
   String responsiblePerson;
@@ -12,12 +14,15 @@ class CorruptionReportsModel {
   bool shareContact;
   dynamic institution;
   String status;
-  List<dynamic> corruptionReportComments;
-  List<dynamic> attachments;
-  List<dynamic> corruptionReportStakeholders;
 
   CorruptionReportsModel({
+    required this.reportCategory,
     required this.id,
+    required this.createdAt,
+    required this.isCorruption,
+    required this.firstName,
+    required this.fatherName,
+    required this.grandFatherName,
     required this.description,
     required this.institutionName,
     required this.responsiblePerson,
@@ -26,14 +31,19 @@ class CorruptionReportsModel {
     required this.shareContact,
     required this.institution,
     required this.status,
-    required this.corruptionReportComments,
-    required this.attachments,
-    required this.corruptionReportStakeholders,
   });
 
   factory CorruptionReportsModel.fromJson(Map<String, dynamic> json) =>
       CorruptionReportsModel(
+        reportCategory: json["reportCategory"] == null
+            ? null
+            : ReportCategory.fromJson(json["reportCategory"]),
         id: json["id"],
+        createdAt: DateTime.parse(json["created_at"]),
+        isCorruption: json["is_corruption"],
+        firstName: json["first_name"],
+        fatherName: json["father_name"],
+        grandFatherName: json["grand_father_name"],
         description: json["description"],
         institutionName: json["institution_name"],
         responsiblePerson: json["responsible_person"],
@@ -42,15 +52,16 @@ class CorruptionReportsModel {
         shareContact: json["share_contact"],
         institution: json["institution"],
         status: json["status"],
-        corruptionReportComments:
-            List<dynamic>.from(json["corruptionReportComments"].map((x) => x)),
-        attachments: List<dynamic>.from(json["attachments"].map((x) => x)),
-        corruptionReportStakeholders: List<dynamic>.from(
-            json["corruptionReportStakeholders"].map((x) => x)),
       );
 
   Map<String, dynamic> toJson() => {
+        "reportCategory": reportCategory?.toJson(),
         "id": id,
+        "created_at": createdAt.toIso8601String(),
+        "is_corruption": isCorruption,
+        "first_name": firstName,
+        "father_name": fatherName,
+        "grand_father_name": grandFatherName,
         "description": description,
         "institution_name": institutionName,
         "responsible_person": responsiblePerson,
@@ -59,10 +70,45 @@ class CorruptionReportsModel {
         "share_contact": shareContact,
         "institution": institution,
         "status": status,
-        "corruptionReportComments":
-            List<dynamic>.from(corruptionReportComments.map((x) => x)),
-        "attachments": List<dynamic>.from(attachments.map((x) => x)),
-        "corruptionReportStakeholders":
-            List<dynamic>.from(corruptionReportStakeholders.map((x) => x)),
+      };
+}
+
+class ReportCategory {
+  ParentCategory parentCategory;
+  String description;
+  String name;
+
+  ReportCategory({
+    required this.parentCategory,
+    required this.description,
+    required this.name,
+  });
+
+  factory ReportCategory.fromJson(Map<String, dynamic> json) => ReportCategory(
+        parentCategory: ParentCategory.fromJson(json["parentCategory"]),
+        description: json["description"],
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "parentCategory": parentCategory.toJson(),
+        "description": description,
+        "name": name,
+      };
+}
+
+class ParentCategory {
+  String name;
+
+  ParentCategory({
+    required this.name,
+  });
+
+  factory ParentCategory.fromJson(Map<String, dynamic> json) => ParentCategory(
+        name: json["name"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "name": name,
       };
 }

@@ -57,15 +57,10 @@ class _ItemFaqState extends State<ItemFaq> {
         ),
         child: Row(
           children: [
-            IconButton(
-              onPressed: () {},
-              icon: SvgPicture.asset(
-                isExpanded
-                    ? Assets.icons.questionmark
-                    : Assets.icons.questionmark,
-                width: CustomSizes.icon_size_6,
-                color: isExpanded ? CustomColors.primery : CustomColors.grey,
-              ),
+            Padding(
+              padding: const EdgeInsets.all(8.0), // Padding around the icon
+              child: Icon(Icons.check_circle_outline,
+                  size: CustomSizes.hSize10 * 0.7, color: CustomColors.primery),
             ),
             SizedBox(
               width: CustomSizes.mp_w_4,
@@ -76,10 +71,10 @@ class _ItemFaqState extends State<ItemFaq> {
                 style: isExpanded
                     ? GoogleFonts.poppins(
                         color: CustomColors.lightBlack,
-                      )
+                        fontSize: CustomSizes.icon_size_6)
                     : GoogleFonts.poppins(
                         color: CustomColors.lightBlack,
-                      ),
+                        fontSize: CustomSizes.icon_size_4),
               ),
             ),
             IconButton(

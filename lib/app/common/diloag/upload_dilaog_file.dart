@@ -2,6 +2,7 @@
 
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class UploadDialogFile extends StatelessWidget {
@@ -9,7 +10,8 @@ class UploadDialogFile extends StatelessWidget {
   final String title;
   final List<String> contentTexts;
 
-  const UploadDialogFile({super.key, 
+  const UploadDialogFile({
+    super.key,
     required this.onUpload,
     required this.title,
     required this.contentTexts,
@@ -77,7 +79,7 @@ class UploadDialogFile extends StatelessWidget {
                 Navigator.pop(context); // Close the dialog
               },
               child: Text(
-                'Cancel',
+                'Cancel'.tr,
                 style: GoogleFonts.poppins(color: CustomColors.white),
               ),
             ),
@@ -90,7 +92,7 @@ class UploadDialogFile extends StatelessWidget {
                 onUpload(); // Call the provided callback function
               },
               child: Text(
-                'Upload',
+                'Upload'.tr,
                 style: GoogleFonts.poppins(color: CustomColors.white),
               ),
             ),

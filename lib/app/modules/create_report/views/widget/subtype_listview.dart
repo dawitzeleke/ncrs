@@ -1,5 +1,6 @@
 // ignore_for_file: must_be_immutable
 
+import 'package:ecis/app/modules/create_report/controllers/create_report_controller.dart';
 import 'package:ecis/app/modules/create_report/data/model/all_report_categories_model.dart';
 import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/config/themes/app_theme.dart';
@@ -10,12 +11,25 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:sizer/sizer.dart';
 
-class SubTypeListView extends StatelessWidget {
+class SubTypeListView extends StatefulWidget {
   final List<ChildCategory> cardTexts;
 
   SubTypeListView({super.key, required this.cardTexts});
 
   late List<bool> termCheckedList;
+  @override
+  State<SubTypeListView> createState() => _MyOrderViewState();
+}
+
+class _MyOrderViewState extends State<SubTypeListView> {
+  late CreateReportController controller;
+
+  @override
+  void initState() {
+    controller = Get.put(CreateReportController());
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -107,11 +121,14 @@ class SubTypeListView extends StatelessWidget {
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: cardTexts.length,
+              itemCount: widget.cardTexts.length,
               itemBuilder: (context, index) {
                 return GestureDetector(
                   onTap: () {
-                    Get.toNamed(Routes.CREATE_REPORT);
+                    controller.reportCategoriesId = widget.cardTexts[index].id;
+                    Get.toNamed(
+                      Routes.CREATE_REPORT,
+                    );
                   },
                   child: Container(
                     margin: const EdgeInsets.symmetric(vertical: 8.0),
@@ -144,7 +161,7 @@ class SubTypeListView extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          cardTexts[index].name,
+                          widget.cardTexts[index].name,
                           style: GoogleFonts.poppins(
                             fontSize: 11.sp,
                             color: CustomColors.black,
@@ -153,8 +170,8 @@ class SubTypeListView extends StatelessWidget {
                         ),
                         const Spacer(),
                         const Padding(
-                          padding: EdgeInsets.all(
-                              8.0), // Padding around the icon
+                          padding:
+                              EdgeInsets.all(8.0), // Padding around the icon
                           child: Icon(
                             Icons.arrow_circle_right_rounded,
                             color: CustomColors.primery,

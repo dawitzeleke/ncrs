@@ -4,6 +4,9 @@ import 'package:ecis/app/data/enums.dart';
 import 'package:ecis/app/data/graphql_common_api.dart';
 
 
+import 'package:flutter/material.dart';
+
+
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 
@@ -16,17 +19,15 @@ import 'package:ecis/app/modules/home/data/quary/reports__quary.dart';
 import 'package:get/get.dart';
 
 
-class HomeController extends GetxController {
+class HomeController extends GetxController with SingleGetTickerProviderMixin {
 
   final count = 0.obs;
 
 
-  final PagingController<int, CorruptionReportsModel> pagingControllerJob =
-
-      PagingController(firstPageKey: 0);
-
-
   void increment() => count.value++;
+
+
+  late TabController tabController;
 
 
   @override
@@ -36,15 +37,10 @@ class HomeController extends GetxController {
     super.onInit();
 
 
-    pagingControllerJob.addPageRequestListener(
+    tabController = TabController(length: 3, vsync: this);
 
-      (pageKey) {
 
-        fetchReports(pageKey);
-
-      },
-
-    );
+    fetchReports();
 
   }
 
@@ -60,58 +56,28 @@ class HomeController extends GetxController {
       List<CorruptionReportsModel>.of([]).obs;
 
 
-  fetchReports(int pageKey) async {
+  fetchReports() async {
 
     networkStatus.value = NetworkStatus.LOADING;
 
 
     try {
 
-      final result = await graphQLCommonApi.query(
+      final result = await graphQLCommonApi
 
-          GetReportQuery.getreport(
-
-            10,
-
-            pageKey,
-
-          ),
-
-          {});
+          .query(GetReportQuery.getreport("NOT_ASSIGNED"), {});
 
 
       if (result != null) {
 
-        corruptionReportsModel.value =
-            (result['corruption_reports']["data"] as List)
-                .map((e) => CorruptionReportsModel.fromJson(e))
-                .toList();
+        corruptionReportsModel.value = (result['my_reports'] as List)
+
+            .map((e) => CorruptionReportsModel.fromJson(e))
+
+            .toList();
 
 
         networkStatus.value = NetworkStatus.SUCCESS;
-
-
-        final isLastPage = corruptionReportsModel.length < 10;
-
-
-        if (isLastPage) {
-
-          pagingControllerJob.appendLastPage(corruptionReportsModel);
-
-        } else {
-
-          final nextPageKey = pageKey + 1;
-
-
-          pagingControllerJob.appendPage(
-
-            corruptionReportsModel,
-
-            nextPageKey,
-
-          );
-
-        }
 
 
         // countLabours.value = getlabour.value.length;

@@ -2,6 +2,7 @@
 import 'package:ecis/app/common/appbar/customappbar.dart';
 import 'package:ecis/app/modules/create_report/controllers/create_report_controller.dart';
 import 'package:ecis/app/modules/create_report/views/widget/tem_faq.dart';
+import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -41,7 +42,8 @@ class _MyOrderViewState extends State<HelpView> {
             SizedBox(
               width: 85.w,
               child: Text(
-                'According to the Proclamation No. 881/2007 issued to regulate the crimes of corruption, the list of the provisions of the crime of corruption:-'.tr,
+                'According to the Proclamation No. 881/2007 issued to regulate the crimes of corruption, the list of the provisions of the crime of corruption:-'
+                    .tr,
                 style: GoogleFonts.poppins(
                   color: CustomColors.primery,
                   fontWeight: FontWeight.bold,
@@ -74,7 +76,9 @@ class _MyOrderViewState extends State<HelpView> {
         // Build your list item here using the data from the 'data' list
         return ItemFaq(
           title: controller.data[index]['question'],
-          subtitle: controller.data[index]['answer'],
+          subtitle: controller.data[index].isEmpty
+              ? controller.data[index]['answer']
+              : [],
         );
       },
     );
@@ -100,12 +104,12 @@ class _MyOrderViewState extends State<HelpView> {
       actions: [
         IconButton(
           icon: Icon(
-            Icons.help,
+            Icons.language,
             size: CustomSizes.icon_size_6,
             color: CustomColors.primery,
           ),
           onPressed: (() {
-            Get.to(const HelpView());
+            Get.toNamed(Routes.LANGUAGE);
           }),
         ),
       ],

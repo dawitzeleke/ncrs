@@ -38,6 +38,10 @@ class MainTranslations extends Translations {
               "Forged document related corruptions",
 
           "Other crimes of corruption": "Other crimes of corruption",
+          "PENDING": "PENDING",
+          "IN PROGRESS": "IN PROGRESS",
+          "CLOSED": "CLOSED",
+          "No report found": "No report found",
 
 //create a report  widgets
           "Types of corruption": "Types of corruption",
@@ -120,6 +124,24 @@ class MainTranslations extends Translations {
           "Too large": "Too large",
           "File Too Large": "File Too Large",
 
+          // /ReportDetailView
+          "Report": "Report",
+          "Status": "Status",
+          "Your Report Status progress": "Your Report Status progress",
+          "Report Placed": "Report Placed",
+          "click here to view report": "click here to view report",
+          "Ethiopian Federal Ethics and Anti-Corruption Commission":
+              "Ethiopian Federal Ethics and Anti-Corruption Commission",
+          "Report reaches the Ethiopian Federal Ethics and Anti-Corruption Commission":
+              "Report reaches the Ethiopian Federal Ethics and Anti-Corruption Commission",
+          "Cancel": "Cancel",
+          "Upload": "Upload",
+
+          "Report Detail": "Report Detail",
+          "Responsible person": "Responsible person",
+          "Institution name": "Institution name",
+          "Description": "Description",
+
           //language
           "Languages": "Languages",
           "Select your preferred language": "Select your preferred language",
@@ -166,6 +188,11 @@ class MainTranslations extends Translations {
           "Committed treason related corruptions": "ከእምነት ማጉደል ጋር በተያያዘ",
           "Forged document related corruptions": "ከሐሰተኛ ሰነድ ጋር በተያያዘ",
           "Other crimes of corruption": "ሌሎች የሙስና ወንጀሎች",
+
+          "PENDING": "በመጠባበቅ ላይ",
+          "IN PROGRESS": "በሂደት ላይ",
+          "CLOSED": "የተዘጋ",
+          "No report found": "ምንም ሪፖርት አልተገኘም።",
 
 //create a report  widgets
           "Types of corruption": "የሙስና ዓይነቶች",
@@ -250,6 +277,24 @@ class MainTranslations extends Translations {
           "Affan Oromo": "አፋን ኦሮሞ",
           "Tigirigna": "ትግርኛ",
           "Somali": "ሱማሊኛ",
+
+          // /ReportDetailView
+          "Report": "ሪፖርት",
+          "Status": "ሁኔታ",
+          "Your Report Status progress": "የሪፖርትህ ሁኔታ እድገት",
+          "Report Placed": "ሪፖርት ተቀምጧል",
+          "click here to view report": "ሪፖርት ለማየት እዚህ ይጫኑ",
+          "Ethiopian Federal Ethics and Anti-Corruption Commission":
+              "የኢትዮጵያ ፌዴራላዊ ሥነ ምግባር እና ሙስና መከላከያ ኮሚሽን",
+          "Report reaches the Ethiopian Federal Ethics and Anti-Corruption Commission":
+              "ሪፖርት ወደ የኢትዮጵያ ፌዴራላዊ ሥነ ምግባር እና ሙስና መከላከያ ኮሚሽን ደርሷል",
+          "Cancel": "ሰርዝ",
+          "Upload": "ፋይል ስቀል",
+
+          "Report Detail": "ዝርዝር ዘገባ",
+          "Responsible person": "የተጠቆመበት ሰው",
+          "Institution name": "የተጠቆመበት ተቋሙ ስም",
+          "Description": "ዝርዝር መግለጫ",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
           //oromogna

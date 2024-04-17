@@ -46,7 +46,7 @@ class TaskItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Bribery',
+                      model.reportCategory?.name ?? "",
                       style: GoogleFonts.robotoSerif(
                         fontSize: CustomSizes.fSize12,
                         fontWeight: FontWeight.w600,
@@ -109,7 +109,7 @@ class TaskItem extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      model.status,
+                      getText(model.status),
                       style: GoogleFonts.poppins(
                         color: CustomColors.white,
                         fontSize: CustomSizes.font_10,
@@ -134,5 +134,16 @@ class TaskItem extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String getText(String status) {
+    if (status == "NOT_ASSIGNED") {
+      return "Not assigned";
+    } else if (status == "IN_PROGRESS") {
+      return "In progress";
+    } else if (status == "CLOSED") {
+      return "Closed";
+    }
+    return "";
   }
 }
