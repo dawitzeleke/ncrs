@@ -110,8 +110,9 @@ class _HomeViewState extends State<HomeView> {
             children: [
 
               SizedBox(height: CustomSizes.vSize4 * 0.6),
-
-              const DateGroup(),
+              DateGroup(
+                controller: controller,
+              ),
 
             ],
 
@@ -135,6 +136,7 @@ class _HomeViewState extends State<HomeView> {
 
 
     onPressed() =>
+
         Get.to(const GridViewCardExample()); // Replace with desired action
 
 

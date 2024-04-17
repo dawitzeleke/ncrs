@@ -1,6 +1,4 @@
 import 'package:ecis/app/common/app_toasts.dart';
-
-
 import 'package:ecis/app/data/enums.dart';
 
 
@@ -11,9 +9,6 @@ import 'package:ecis/app/modules/signup/data/muatation/resendotp_mutation.dart';
 
 
 import 'package:ecis/app/modules/signup/data/muatation/signup_mutuation.dart';
-
-
-import 'package:ecis/app/modules/signup/views/widget/otp_screen.dart';
 
 
 import 'package:ecis/app/routes/app_pages.dart';

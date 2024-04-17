@@ -78,7 +78,7 @@ class SubTypeListView extends StatelessWidget {
             SizedBox(
               width: 85.w,
               child: Text(
-                'Select list of Corruptions',
+                'Select list of Corruptions'.tr,
                 style: GoogleFonts.poppins(
                   color: CustomColors.primery,
                   fontWeight: FontWeight.bold,
@@ -94,7 +94,7 @@ class SubTypeListView extends StatelessWidget {
             SizedBox(
               width: 85.w,
               child: Text(
-                'your report will remain anonymous throw out the process',
+                'your report will remain anonymous throw out the process'.tr,
                 style: GoogleFonts.poppins(
                   color: CustomColors.grey,
                   fontSize: CustomSizes.font_10,
@@ -131,38 +131,35 @@ class SubTypeListView extends StatelessWidget {
                       ],
                     ),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment:
+                          CrossAxisAlignment.center, // Keep vertical centering
                       children: [
                         Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    cardTexts[index].name,
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 11.sp,
-                                      color: CustomColors.black,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                          padding: const EdgeInsets.all(
+                              8.0), // Padding around the icon
+                          child: Icon(
+                            Icons.check_circle_outline,
+                            size: CustomSizes.hSize6 * 0.8,
+                            color: CustomColors.primery.withOpacity(0.4),
                           ),
                         ),
+                        Text(
+                          cardTexts[index].name,
+                          style: GoogleFonts.poppins(
+                            fontSize: 11.sp,
+                            color: CustomColors.black,
+                          ),
+                          textAlign: TextAlign.start, // Align text to the left
+                        ),
+                        const Spacer(),
                         const Padding(
-                          padding: EdgeInsets.all(8.0),
+                          padding: EdgeInsets.all(
+                              8.0), // Padding around the icon
                           child: Icon(
                             Icons.arrow_circle_right_rounded,
                             color: CustomColors.primery,
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),

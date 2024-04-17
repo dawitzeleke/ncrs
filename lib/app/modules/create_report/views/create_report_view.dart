@@ -349,7 +349,12 @@ class CreateReportView extends GetView<CreateReportController> {
                                     height: 2.h,
                                   ),
                                   TextFormBuilder(
-                                    isMandatory: false,
+                                    isMandatory: true,
+                                    validator: ValidationBuilder()
+                                        .required(
+                                            'Residential address is required'
+                                                .tr)
+                                        .build(),
                                     labelText: "Residential address".tr,
                                     controller: controller.address,
                                     hint: '',

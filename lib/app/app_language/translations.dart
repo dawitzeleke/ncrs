@@ -5,7 +5,7 @@ class MainTranslations extends Translations {
   Map<String, Map<String, String>> get keys => {
         'en_US': {
           //splash
-          "ECIS 2024. All rights reserved": "ECIS 2024. All rights reserved",
+          "FEAC 2024. All rights reserved": "FEACC 2024. All rights reserved",
 
           //login
           "Phone number": "Phone number",
@@ -21,18 +21,17 @@ class MainTranslations extends Translations {
 
           //signup
           "Sign up": "Sign up",
-          "Full Name": "Full Name",
           "Confrim Password": "Confrim Password",
           "Sign in": "Sign in",
           "Already have an account ?": "Already have an account ?",
 
           ///home
           "Welcome": "Welcome",
-          "ECIS": "ECIS",
+          "National Corruption Crime Reporting System": "NCCRS",
           "Create Report": "Create Report",
           "Report Page": "Report Page",
           "Bribery related corruptions": "Bribery related corruptions",
-          "Power related corruptions": "Power related corruptions",
+          "Power related corruption": "Power related corruption",
           "Committed treason related corruptions":
               "Committed treason related corruptions",
           "Forged document related corruptions":
@@ -121,137 +120,135 @@ class MainTranslations extends Translations {
           "Too large": "Too large",
           "File Too Large": "File Too Large",
 
-          //lanaguage
+          //language
           "Languages": "Languages",
           "Select your preferred language": "Select your preferred language",
           "Set Language": "Set Language",
-          "Amharic": "Amharic",
+          "Amharic": "አማርኛ",
           "English": "English",
-          "Affan Oromo": "Affan Oromo",
-          "Tigirigna": "Tigirigna",
+          "Afaan Oromo": "Afaan Oromo",
+          "Tigirigna": "Tigrigna",
           "Somali": "Somali",
         },
+
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         //Amharic
         //አማርኛ
         'am': {
           //splash
-          "ECIS 2024. All rights reserved": "ECIS 2024. ሁሉም መብቶች የተጠበቁ ናቸው",
+          "FEACC 2024. All rights reserved": "FEACC 2024. ሁሉም መብቶች የተጠበቁ ናቸው",
 
           //login
           "Phone number": "ስልክ ቁጥር",
           "Please enter your Phone Number": "እባክዎን ስልክ ቁጥርዎን ያስገቡ",
-          "Invalid phone number": "ልክ ያልሆነ ስልክ ቁጥር",
+          "Invalid phone number": "የተሳሳተ ስልክ ቁጥር አስገብተዋል",
           "Password": "የይለፍ ቃል",
           "Please enter your Password": "እባክዎ የይለፍ ቃልዎን ያስገቡ",
-          "Password must be 12 length": "የይለፍ ቃል 12 ርዝመት መሆን አለበት።",
-          "Forgot Password?": "መክፈቻ ቁልፉን ረሳኽው?",
-          "Don't have an account ?": "መለያ የለህም?",
-          "Signup": "መመዝገብ",
-          "Login": "ግባ",
+          "Password must be 8 length": "የይለፍ ቃል ርዝመት 8 መሆን አለበት።",
+          "Forgot Password?": "የይለፍ ቃል ረስተዋል?",
+          "Don't have an account ?": "መለያ የለዎትም?",
+          "Signup": "ይመዝገቡ",
+          "Login": "ይግቡ",
 
           //signup
-          "Sign up": "መመዝገብ ",
-          "Full Name": "ሙሉ ስም",
-          "Confirm Password": "የይለፍ ቃል አረጋግጥ",
-
-          "Already have an account ?": "መለያ አለህ?",
+          "Sign up": "ይመዝገቡ",
+          "Confirm Password": "የይለፍ ቃል ያረጋግጡ",
+          "Sign in": "ይግቡ",
+          "Already have an account ?": "ይህ መለያ ተመዝግቧል?",
 
           ///home
           "Welcome": "እንኳን ደህና መጡ",
-          "ECIS": "ECIS",
-          "Create Report": "ሪፖርት ፍጠር",
+          "FEACC": "ብሔራዊ የሙስና ወንጀል ጥቆማ ማዕከል",
+          "Create Report": "ሪፖርት ይፍጠሩ",
           "Report Page": "ሪፖርት ገጽ",
-          "Power related corruptions": "ስልጣን ጋር በተያያዘ",
           "Bribery related corruptions": "ከጉቦ ጋር በተያያዘ",
-          "Power related corruption": "ስልጣን ጋር በተያያዘ",
+          "Power related corruption": "ከስልጣን ጋር በተያያዘ",
           "Committed treason related corruptions": "ከእምነት ማጉደል ጋር በተያያዘ",
           "Forged document related corruptions": "ከሐሰተኛ ሰነድ ጋር በተያያዘ",
-
           "Other crimes of corruption": "ሌሎች የሙስና ወንጀሎች",
 
 //create a report  widgets
           "Types of corruption": "የሙስና ዓይነቶች",
           "your report will remain anonymous throw out the process":
-              "ሪፖርቱ ማንነቱ ሳይታወቅ ይቀራል",
+              "በጠቆሙት ጥቆማ  ሂደት ላይ ማንነትዎችን በሚስጥር ይያዛል",
           "Select types of Corruptions": "የሙስና ዓይነቶችን ይምረጡ",
           "Abuse of power": "በስልጣን አላግባብ መገልገል ",
           "Trade with no authority": "በሌለው ስልጣን መነገድ",
-          "Delaying the matter inappropriately": "ያላአግባብ ጉዳይን ማጓተት ",
+          "Delaying the matter inappropriately": "ያለአግባብ ጉዳይን ማጓተት ",
           "Use of power with no authority": "በሌለው ስልጣን መጠቀም ",
           "working in an unfavorable manner": "ስራን በማያመች አኳኋን መምራት ",
-          "Improper licensing/approval": "ያላግባብ ፈቃድ መስጠት/ማፅደቅ ",
+          "Improper licensing/approval": "ያለአግባብ ፈቃድ መስጠት/ማፅደቅ ",
 
           "According to the Proclamation No. 881/2007 issued to regulate the crimes of corruption, the list of the provisions of the crime of corruption:-":
               "የሙስና ወንጀሎችን ለመደንገግ በወጣው አዋጅ ቁጥር 881/2007 መሰረት የሙስና ወንጀል ድንጋጌዎች ዝርዝር ፡-",
           "Help Page": "የእገዛ ገጽ",
-          "List of corruptions": "የሙስና ዝርዝር",
-          "Select list of Corruptions": "የሙስና ዝርዝርን ይምረጡ",
+          "List of corruptions": "የሙስና ወንጀሎች ዝርዝር",
+          "Select list of Corruptions": "የሙስና ወንጀል ዝርዝርን ይምረጡ",
 
           //create a report  widgets
-          "State your report": "ሪፖርትህን ግለጽ",
+          "State your report": "በሀተታ ይግለጹ",
 
-          "your Personal profile": "የእርስዎ የግል መገለጫ",
-          "First name": "የመጀመሪያ ስም",
-          "First Name is required": "የመጀመሪያ ስም ያስፈልጋል",
-          "Middle Name is required": "መካከለኛ ስም ያስፈልጋል",
+          "your Personal profile": "የእርስዎ የግል መረጃ ያስገቡ",
+          "First name": "የእርስዎ ስም",
+          "First Name is required": "የእርስዎ ስም ያስፈልጋል",
+          "Middle Name is required": "የአባት ስም ያስፈልጋል",
+
           "Middle name": "የአባት ስም",
-          "Last Name is require": "የአያት ስም ያስፈልጋል",
+          "Last Name is require": "የአያት ስም አስፈላጊ ነው",
           "last name": "የአያት ስም",
 
           "Make sure that what you are Reporting is a crime of corruption":
-              "የሚጠቁሙት የሙስና ወንጀል ስለመሆኑ ያረጋግጡ",
-          "Yes It is": "ነዉ",
+              "የተቆሙት ጥቆማ ከሙስና ጋር የተያያዘ መሆኑን እርግጠኛ ነዎት?",
+          "Yes It is": "አወ እርግጠኛ ነኝ",
           "I am not sure": "እርግጠኛ አይደለሁም",
           "Make sure that the information you indicate is not provided to any other party":
-              "የሚጠቁሙትን መረጃ ለሌላ አካል አለመቅረቡን ያረጋግጡ",
-          "Not Referred": "አልተጠቆመም",
-          "Referred to judicial institutions": "ለፍትህ ተቋማት ተጠቁሟል",
-          "Briefly write the information you Report": "የሚጠቁሙትን መረጃ በአጭሩ ይጻፉ",
-          "Detail is required": "ዝርዝር ያስፈልጋል",
+              "ያመለከቱት መረጃ ለሌላ አካል ከዚህ በፊት ያልተጠቆመ መሆኑን ያረጋግጡ",
+          "Not Referred": "ያልተላለፉ",
+          "Referred to judicial institutions": "ወደ ፍትህ ተቁማት የተላለፉ",
+          "Briefly write the information you Report": "ጥቆማዎን በግልጽ ሃተታ ይጻፉ",
+          "Detail is required": "ዝርዝር አስፈላጊ ነው",
           "Detail": "ዝርዝር",
           "The full name of the person directly concerned with the Report":
-              "ጥቆማዉ ቀጥታ የሚመለከተዉ ግለሰብ ሙሉ ስም",
-          "Full Name is require": "ሙሉ ስም ያስፈልጋል",
+              "ጥቆማው በቀጥታ የሚመለክለተው ሰው ሙሉ ስም ",
+          "Full Name is require": "ሙሉ ስም አስፈላጊ ነው",
           "Full name": "ሙሉ ስም",
 
-          "The address of the person": "የግለሰቡ አድራሻ",
-          "Residential address is required": "የመኖሪያ አድራሻ ያስፈልጋል",
-          "Residential address": "የመኖሪያ አድራሻ",
-          "Workplace/Institution is required": "የስራ ቦታ/ተቋም ያስፈልጋል",
-          "Workplace/Institution": "የሥራ ቦታ / ተቋም",
-          "phone number is required": "ስልክ ቁጥር ያስፈልጋል",
+          "The address of the person": "የተጠቋሚው አድራሻ",
+          "Residential address is required": "የመኖሪያ አድሻ አስፈላጊ ነው",
+          "Residential address": "የመኖሪያ አድሻ",
+          "Workplace/Institution is required": ":የስራ ቦታ/ ተቋም አስፈላጊ ነው",
+          "Workplace/Institution": "የስራ ቦታ/ ተቋም",
+          "phone number is required": "ስልክ ቁጥር አስፈላጊ ነው",
 
           "Indicate where the commission can find physical and documentary or digital evidence":
-              "ኮሚሽኑ የሰዉ እና የሰነድ ወይም የዲጂታል ማስረጃ የሚያገኝበት ቦታ ይጠቁሙ",
-          "I know": "አዉቃለሁ",
-          "I do not know": "አላዉቅም",
-          "evidence is required": "ማስረጃ ያስፈልጋል",
+              "ኮሚሽኑ የአካል እንዲሁም የሰነድ እና የዲጂታል ማስረጃ የሚያገኙበትን ይጠቁሙ ",
+          "I know": "አውቃለሁ",
+          "I do not know": "አላውቅም",
+          "evidence is required": "ማስረጃ ግደታ ነው",
           "Evidence": "ማስረጃ",
           "If there are documents that will help the commission":
-              "ለኮሚሽኑ የሚያግዙ የሰነድ መረጃዎች ካሉ",
-          "Yes": "አዎ",
+              "ኮሚችኑን የሚጠቅሙ ሰነዶች ካሉ",
+          "Yes": "አወ",
           "No": "አይ",
-          "Upload limited to 5 files": "Upload limited to 5 files",
-          "Click to Upload": "ለመጫን ጠቅ ያድርጉ",
-          "Note info:": "Note info:",
+          "Upload limited to 5 files": "መጫን የሚቻለው እስከ 5 ፋይል ብቻ ነው",
+          "Click to Upload": "ፋይል ይጫኑ",
+          "Note info:": "ጠቃሚ መረጃ:",
           "You can send videos, images, audio, files, PDFs, and documents.":
-              "ቪዲዮዎችን፣ ምስሎችን፣ ኦዲዮን፣ ፋይሎችን፣ ፒዲኤፎችን እና ሰነዶችን መላክ ትችላለህ።",
+              "የቪድዮ፣ የምስል፣የድምጽ እና የPDF ፋይሎችን መላክ ይችላሉ",
           "Each file must not exceed 50 MB": "እያንዳንዱ ፋይል ከ50 ሜባ መብለጥ የለበትም",
-          "You can only select up to 5 files.": "እስከ 5 ፋይሎች ብቻ ነው መምረጥ የሚችሉት.",
-          "Submit Report": "ሪፖርት አስገባ",
-          "Too large": "በጣም ትልቅ",
-          "File Too Large": "ፋይል በጣም ትልቅ",
+          "You can only select up to 5 files.": "መምረጥ የሚችሉት 5 ፋይል ብቻ ነው",
+          "'Submit Complaint": "'ጥቆማውን  ያስገቡ",
+          "Too large": " ትልቅ ነው",
+          "File Too Large": "የመረጡት የፋልይ መጠን ትልቅ ነው",
 
           //lanaguage
-          //ቋንቋ
           "Languages": "ቋንቋዎች",
-          "Select your preferred language": "የሚፈልጉትን ቋንቋ  ይምረጡ",
-          "Set Language": "ቋንቋ ያስተካክሉ",
+          "Select your preferred language": "የሚፈልጉትን ቋንቋ ይምረጡ ",
+          "Set Language": "ቋንቋ ያስቀምጡ",
           "Amharic": "አማርኛ",
           "English": "እንግሊዘኛ",
           "Affan Oromo": "አፋን ኦሮሞ",
-          "Tigirigna": "ትግሪኛ",
+          "Tigirigna": "ትግርኛ",
           "Somali": "ሱማሊኛ",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -259,12 +256,92 @@ class MainTranslations extends Translations {
         },
         'or': {
           "ETPoliceApp": "Hirmaannaa Lammii",
+
+          //Afaan Oromoo
+          //Afaan Oromoo
+
+          "FEACC 2024. All rights reserved":
+              "FEACC 2024. Mirgi Iccitii seeraan kan eegame",
+
+          //login  : Seenaa
+          "Phone number": "Lakkofsa Bilbilaa",
+          "Please enter your Phone Number": "lakkofsa bilbilaa keessan galchaa",
+          "Invalid phone number": "Lakkofsa bilbilaa dogoggoraa",
+          "Password": "Jecha darbii",
+          "Please enter your Password": "Jecha darbii keessan galchaa",
+          "Password must be 12 length":
+              "Baayyinni jechi darbii 12 qofa ta’uu qaba",
+          "Forgot Password?": "Jecha darbii dagattanii?",
+          "Don't have an account ?": "Akkawuntii hin qabdanii?",
+          "Signup": "Galmaahaa",
+          "Login": "Seenaa",
+
+          //signup
+          "Sign up": "Galmaahaa",
+          "Confirm Password": "Jecha darbii mirkaneessaa",
+          "Sign in": "Seenaa",
+          "Already have an account ?": "Akkawuntii qabduu?",
+
+          ///home
+          "Welcome": "Baga nagaan dhuftan",
+          "FEACC": "FEACC",
+          "Create Report": "Gabaasaa",
+          "Report Page": "Fuula gabaasaa",
+          "Bribery related corruptions": "Matta’aadhaan kan wal qabate",
+          "Power related corruption": "Aangoodhaan kan wal qabate",
+          "Committed treason related corruptions":
+              "Amanamummaa hir’isuudhaan kan wal qabate",
+          "Forged document related corruptions":
+              "Sanada sobaatiin kan wal qabate",
+
+          "Other crimes of corruption": "Yakkoota malaamaltummaa biroo",
+
+//create a report  widgets
+          "Types of corruption": "Gosoota malaammaltummaa",
+          "your report will remain anonymous throw out the process":
+              "ሪፖርቱ ማንነቱ ሳይታወቅ ይቀራል",
+          "Select types of Corruptions": "Gosoota malaammaltummaa filadhaa",
+          "Abuse of power": "Aangoo seeraan ala fayyadamuu",
+          "Trade with no authority": "Aangoo hin jirren gurguruu",
+          "Delaying the matter inappropriately":
+              "Dhimma hin barbaachife harkisuu",
+          "Use of power with no authority": "Aangoo hin jirre fayyadamuu",
+          "working in an unfavorable manner":
+              "Aangoo hojiif hin taaneen hoogganuu",
+          "Improper licensing/approval":
+              "Eyyama kan hin barbaachisne kennuu /gochuu",
+
+          "According to the Proclamation No. 881/2007 issued to regulate the crimes of corruption, the list of the provisions of the crime of corruption:-":
+              "የሙስና ወንጀሎችን ለመደንገግ በወጣው አዋጅ ቁጥር 881/2007 መሰረት የሙስና ወንጀል ድንጋጌዎች ዝርዝር ፡-",
+          "Help Page": "Fuula Gargaarsa",
+          "List of corruptions": "Tartiiba malaammaltummaa",
+          "Select list of Corruptions": "Tartiiba malaammaltummaa filadhaa",
+
+          //create a report  widgets
+          "State your report": "Gabaasa keessan ibsaa",
+
+          "your Personal profile": "Odeeffannoo Dhunfaa Keessan",
+          "First name": "Maqaa",
+          "First Name is required": "Maqaan barbaachisaa dha",
+          "Middle Name is required": "Maqaan abbaa barbaachisaa dha",
+          "Middle name": "Maqaa Abbaa",
+          "Last Name is require": "Maqaan Akaakayyuu barbaachisaa dha",
+          "last name": "Maqaa Akaakayyuu",
+          "Referred to judicial institutions":
+              "Dhaabbataa qaamolee haqaaf gabaafameera",
+          "Briefly write the information you Report": "የሚጠቁሙትን መረጃ በአጭሩ ይጻፉ",
+          "Detail is required": "Dabalati barbaachisaa dha",
+          "Detail": "Dabalata",
+          "The full name of the person directly concerned with the Report":
+              "ጥቆማዉ ቀጥታ የሚመለከተዉ ግለሰብ ሙሉ ስም",
+          "Full Name is require": "Maqaan guutuu ",
+          "Full name": "Maqaa guutuu",
         },
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         'ti': {},
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         'so': {
           "ETPoliceApp": "Xogta Bulshada",
-        }
+        },
       };
 }

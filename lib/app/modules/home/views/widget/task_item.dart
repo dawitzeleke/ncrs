@@ -1,10 +1,17 @@
+import 'package:ecis/app/modules/home/data/model/corruption_reports_model.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sizer/sizer.dart';
 
 class TaskItem extends StatelessWidget {
-  const TaskItem({super.key});
+  const TaskItem({
+    super.key,
+    required this.model,
+  });
+
+  final CorruptionReportsModel model;
 
   @override
   Widget build(BuildContext context) {
@@ -55,23 +62,32 @@ class TaskItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                Text(
-                  'Receiving an unfair advantage',
-                  style: GoogleFonts.robotoSerif(
-                    fontSize: CustomSizes.fSize10,
-                    color: CustomColors.grey.withOpacity(0.9),
-                    fontWeight: FontWeight.w500,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.business,
+                      size: CustomSizes.hSize6 * 0.8,
+                      color: CustomColors.black,
+                    ),
+                    SizedBox(width: 1.w),
+                    SizedBox(
+                      width: 40.w,
+                      child: Text(
+                        model.institutionName,
+                        maxLines: 2,
+                        overflow: TextOverflow.fade,
+                        style: GoogleFonts.poppins(
+                          fontSize: CustomSizes.fSize10,
+                          color: CustomColors.primery.withOpacity(0.9),
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 3),
-                Text(
-                  'Biniyam musema',
-                  style: GoogleFonts.robotoSerif(
-                    fontSize: CustomSizes.fSize10,
-                    color: CustomColors.grey.withOpacity(0.9),
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
               ],
             ),
           ),
@@ -81,24 +97,19 @@ class TaskItem extends StatelessWidget {
             color: CustomColors.appLightBlue,
           ),
           Padding(
-            padding: EdgeInsets.only(
-              left: CustomSizes.hSize6,
-              right: CustomSizes.hSize4,
-              top: CustomSizes.vSize2 * 0.7,
-              bottom: CustomSizes.vSize2 * 0.7,
-            ),
+            padding: const EdgeInsets.all(8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15.0),
+                    borderRadius: BorderRadius.circular(8.0),
                     color: CustomColors.yellow,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      "Pending",
+                      model.status,
                       style: GoogleFonts.poppins(
                         color: CustomColors.white,
                         fontSize: CustomSizes.font_10,

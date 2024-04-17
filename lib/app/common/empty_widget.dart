@@ -11,7 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 class EmpityWidget extends StatelessWidget {
   final String title;
 
-  EmpityWidget({required this.title});
+  const EmpityWidget({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
