@@ -39,6 +39,10 @@ class MainTranslations extends Translations {
 
           "Other crimes of corruption": "Other crimes of corruption",
           "PENDING": "PENDING",
+          "Pending": "Pending",
+
+          "In progress": "In progress",
+          "Closed": "Closed",
           "IN PROGRESS": "IN PROGRESS",
           "CLOSED": "CLOSED",
           "No report found": "No report found",
@@ -190,6 +194,10 @@ class MainTranslations extends Translations {
           "Other crimes of corruption": "ሌሎች የሙስና ወንጀሎች",
 
           "PENDING": "በመጠባበቅ ላይ",
+          "Pending": "በመጠባበቅ ላይ",
+
+          "In progress": "በሂደት ላይ",
+          "Closed": "የተዘጋ",
           "IN PROGRESS": "በሂደት ላይ",
           "CLOSED": "የተዘጋ",
           "No report found": "ምንም ሪፖርት አልተገኘም።",

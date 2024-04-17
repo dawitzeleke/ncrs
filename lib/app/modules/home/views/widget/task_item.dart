@@ -2,8 +2,10 @@ import 'package:ecis/app/modules/home/data/model/corruption_reports_model.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
+import 'package:timeago/timeago.dart' as timeago;
 
 class TaskItem extends StatelessWidget {
   const TaskItem({
@@ -118,6 +120,18 @@ class TaskItem extends StatelessWidget {
                     ),
                   ),
                 ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      convertToTimeAgo(model.createdAt.toString()),
+                      style: GoogleFonts.robotoSerif(
+                        fontSize: CustomSizes.fSize10,
+                      ),
+                    ),
+                  ],
+                ),
                 Row(
                   children: [
                     Icon(
@@ -136,13 +150,18 @@ class TaskItem extends StatelessWidget {
     );
   }
 
+  String convertToTimeAgo(String dateString) {
+    DateTime dateTime = DateTime.parse(dateString);
+    return timeago.format(dateTime);
+  }
+
   String getText(String status) {
-    if (status == "NOT_ASSIGNED") {
-      return "Not assigned";
+    if (status == "PENDING") {
+      return "Pending".tr;
     } else if (status == "IN_PROGRESS") {
-      return "In progress";
+      return "In progress".tr;
     } else if (status == "CLOSED") {
-      return "Closed";
+      return "Closed".tr;
     }
     return "";
   }

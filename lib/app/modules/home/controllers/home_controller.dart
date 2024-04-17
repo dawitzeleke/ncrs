@@ -7,9 +7,6 @@ import 'package:ecis/app/data/graphql_common_api.dart';
 import 'package:flutter/material.dart';
 
 
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-
-
 import 'package:ecis/app/modules/home/data/model/corruption_reports_model.dart';
 
 
@@ -63,9 +60,8 @@ class HomeController extends GetxController with SingleGetTickerProviderMixin {
 
     try {
 
-      final result = await graphQLCommonApi
-
-          .query(GetReportQuery.getreport("NOT_ASSIGNED"), {});
+      final result =
+          await graphQLCommonApi.query(GetReportQuery.getreport(), {});
 
 
       if (result != null) {

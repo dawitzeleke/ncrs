@@ -5,9 +5,6 @@ import 'package:ecis/app/modules/home/views/widget/task_item.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:sizer/sizer.dart';
-import 'package:timeago/timeago.dart' as timeago;
 
 class DateGroup extends StatelessWidget {
   const DateGroup({
@@ -49,22 +46,6 @@ class DateGroup extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Text(
-                      convertToTimeAgo(model.createdAt.toString()),
-                      style: GoogleFonts.robotoSerif(
-                        fontSize: CustomSizes.fSize10,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: CustomSizes.hSize4),
               Expanded(
                 child: Column(
                   children: [
@@ -78,10 +59,5 @@ class DateGroup extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String convertToTimeAgo(String dateString) {
-    DateTime dateTime = DateTime.parse(dateString);
-    return timeago.format(dateTime);
   }
 }

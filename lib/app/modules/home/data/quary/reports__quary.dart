@@ -1,11 +1,9 @@
 class GetReportQuery {
-  static dynamic getreport(
-    String status,
-  ) {
+  static dynamic getreport() {
     return '''
 query
 {
-  my_reports(status:$status)
+  my_reports
   {
  reportCategory
  {

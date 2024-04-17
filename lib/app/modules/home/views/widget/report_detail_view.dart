@@ -123,12 +123,12 @@ class ReportDetailView extends StatelessWidget {
           MyTimeLineTiles(
             isFirst: false,
             isLast: true,
-            isPast: false,
+            isPast: model.status != "Closed" ? false : true,
             eventchild: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  model.status,
+                  getText(model.status),
                   style: GoogleFonts.poppins(
                     color: CustomColors.white,
                     fontWeight: FontWeight.bold,
@@ -141,6 +141,17 @@ class ReportDetailView extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String getText(String status) {
+    if (status == "PENDING") {
+      return "Pending".tr;
+    } else if (status == "IN_PROGRESS") {
+      return "In progress".tr;
+    } else if (status == "CLOSED") {
+      return "Closed".tr;
+    }
+    return "";
   }
 
   void showUploadDialog(BuildContext context) {
