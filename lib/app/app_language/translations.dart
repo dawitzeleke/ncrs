@@ -27,6 +27,8 @@ class MainTranslations extends Translations {
 
           ///home
           "Welcome": "Welcome",
+
+          "ECIS": "ECIS",
           "National Corruption Crime Reporting System": "NCCRS",
           "Create Report": "Create Report",
           "Report Page": "Report Page",
@@ -79,6 +81,7 @@ class MainTranslations extends Translations {
           "Middle name": "Middle name",
           "Last Name is require": "Last Name is require",
           "last name": "last name",
+          "Submit Report": "Submit Report",
 
           "Make sure that what you are Reporting is a crime of corruption":
               "Make sure that what you are Reporting is a crime of corruption",
@@ -154,7 +157,13 @@ class MainTranslations extends Translations {
           "English": "English",
           "Afaan Oromo": "Afaan Oromo",
           "Tigirigna": "Tigrigna",
-          "Somali": "Somali",
+
+          //logout
+          "Log out": "Log out",
+          "Are you sure you want to log out?":
+              "Are you sure you want to log out?",
+          "cancel": "cancel",
+          "ok": "ok",
         },
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -183,9 +192,12 @@ class MainTranslations extends Translations {
           "Already have an account ?": "ይህ መለያ ተመዝግቧል?",
 
           ///home
-          "Welcome": "እንኳን ደህና መጡ",
+          "Welcome": "እንኳን ወደ ",
+
+          "ECIS": "ECIS ደህና መጡ",
+
           "FEACC": "ብሔራዊ የሙስና ወንጀል ጥቆማ ማዕከል",
-          "Create Report": "ሪፖርት ይፍጠሩ",
+          "Create Report": "ሪፖርት ይላኩ",
           "Report Page": "ሪፖርት ገጽ",
           "Bribery related corruptions": "ከጉቦ ጋር በተያያዘ",
           "Power related corruption": "ከስልጣን ጋር በተያያዘ",
@@ -223,7 +235,7 @@ class MainTranslations extends Translations {
           //create a report  widgets
           "State your report": "በሀተታ ይግለጹ",
 
-          "your Personal profile": "የእርስዎ የግል መረጃ ያስገቡ",
+          "your Personal profile": "የእርስዎን የግል መረጃ ያስገቡ",
           "First name": "የእርስዎ ስም",
           "First Name is required": "የእርስዎ ስም ያስፈልጋል",
           "Middle Name is required": "የአባት ስም ያስፈልጋል",
@@ -231,9 +243,10 @@ class MainTranslations extends Translations {
           "Middle name": "የአባት ስም",
           "Last Name is require": "የአያት ስም አስፈላጊ ነው",
           "last name": "የአያት ስም",
+          "Submit Report": "ሪፖርት ይላኩ",
 
           "Make sure that what you are Reporting is a crime of corruption":
-              "የተቆሙት ጥቆማ ከሙስና ጋር የተያያዘ መሆኑን እርግጠኛ ነዎት?",
+              "የጠቆሙት ጥቆማ ከሙስና ጋር የተያያዘ መሆኑን እርግጠኛ ነዎት?",
           "Yes It is": "አወ እርግጠኛ ነኝ",
           "I am not sure": "እርግጠኛ አይደለሁም",
           "Make sure that the information you indicate is not provided to any other party":
@@ -303,6 +316,12 @@ class MainTranslations extends Translations {
           "Responsible person": "የተጠቆመበት ሰው",
           "Institution name": "የተጠቆመበት ተቋሙ ስም",
           "Description": "ዝርዝር መግለጫ",
+
+          //logout
+          "Log out": "ዘግተህ ውጣ",
+          "Are you sure you want to log out?": "እርግጠኛ ነህ ዘግተህ መውጣት ትፈልጋለህ?",
+          "cancel": "ሰርዝ",
+          "ok": "እሺ",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
           //oromogna

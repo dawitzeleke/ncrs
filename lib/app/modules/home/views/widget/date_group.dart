@@ -9,10 +9,10 @@ import 'package:get/get.dart';
 class DateGroup extends StatelessWidget {
   const DateGroup({
     Key? key,
-    this.controller,
+    this.list,
   }) : super(key: key);
 
-  final HomeController? controller;
+  final RxList<CorruptionReportsModel>? list;
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +20,9 @@ class DateGroup extends StatelessWidget {
       separatorBuilder: (context, index) => const Divider(
         height: 1.0,
       ),
-      itemCount: controller!.corruptionReportsModel.length,
+      itemCount: list!.length,
       itemBuilder: (context, index) {
-        var item = controller!.corruptionReportsModel[index];
+        var item = list![index];
         // Build your list item here using the data from the 'data' list
         return _buildTaskItem(
           model: item,

@@ -70,8 +70,8 @@ class _ItemFaqState extends State<ItemFaq> {
                 widget.title,
                 style: isExpanded
                     ? GoogleFonts.poppins(
-                        color: CustomColors.lightBlack,
-                        fontSize: CustomSizes.icon_size_6)
+                        color: CustomColors.primery,
+                        fontSize: CustomSizes.icon_size_4)
                     : GoogleFonts.poppins(
                         color: CustomColors.lightBlack,
                         fontSize: CustomSizes.icon_size_4),

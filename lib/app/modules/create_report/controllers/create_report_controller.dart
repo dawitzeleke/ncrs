@@ -12,6 +12,7 @@ import 'package:ecis/app/modules/create_report/data/model/all_report_categories_
 import 'package:ecis/app/modules/create_report/data/mutation/report_mutuation.dart';
 
 import 'package:ecis/app/modules/create_report/data/quary/report_categories_quary.dart';
+import 'package:ecis/app/modules/home/controllers/home_controller.dart';
 import 'package:ecis/app/routes/app_pages.dart';
 
 import 'package:ecis/main.dart';
@@ -227,16 +228,17 @@ class CreateReportController extends GetxController {
     }
   }
 
-  void check() {
+  bool check() {
     final isValid = complainFromKey.currentState!.validate();
 
     if (!isValid) {
-      return;
+      return false;
     }
 
     complainFromKey.currentState!.save();
-
     report(); // Call report() when the form is valid
+
+    return true;
   }
 
   List<http.MultipartFile> docFiles = [];
@@ -313,6 +315,8 @@ class CreateReportController extends GetxController {
     phone.clear();
 
     AppToasts.showSuccess(successMessage);
+
+    Get.find<HomeController>().fetchReports();
 
     Get.toNamed(Routes.MAIN_PAGE);
   }

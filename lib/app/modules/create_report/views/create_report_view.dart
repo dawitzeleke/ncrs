@@ -150,19 +150,32 @@ class CreateReportView extends GetView<CreateReportController> {
                                   SizedBox(
                                     height: 2.h,
                                   ),
-                                  SizedBox(
-                                    width: 85.w,
-                                    child: Text(
-                                      'Make sure that what you are Reporting is a crime of corruption'
-                                          .tr,
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.primery,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: CustomSizes.font_12,
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      SizedBox(
+                                        width: 57.w,
+                                        child: Text(
+                                          'Make sure that what you are Reporting is a crime of corruption'
+                                              .tr,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.primery,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                          maxLines: 4,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                       ),
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
+                                      Text(
+                                        "*",
+                                        style: TextStyle(
+                                            color: CustomColors.darkRed,
+                                            fontSize: CustomSizes.font_14),
+                                      ),
+                                    ],
                                   ),
                                   FormBuilderRadioGroup(
                                     name: 'my_language',
@@ -208,19 +221,32 @@ class CreateReportView extends GetView<CreateReportController> {
                                   SizedBox(
                                     height: 2.h,
                                   ),
-                                  SizedBox(
-                                    width: 85.w,
-                                    child: Text(
-                                      'Make sure that the information you indicate is not provided to any other party'
-                                          .tr,
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.primery,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: CustomSizes.font_12,
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      SizedBox(
+                                        width: 57.w,
+                                        child: Text(
+                                          'Make sure that the information you indicate is not provided to any other party'
+                                              .tr,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.primery,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                          maxLines: 4,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                       ),
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
+                                      Text(
+                                        "*",
+                                        style: TextStyle(
+                                            color: CustomColors.darkRed,
+                                            fontSize: CustomSizes.font_14),
+                                      ),
+                                    ],
                                   ),
                                   FormBuilderRadioGroup(
                                     name: 'Referred',
@@ -394,19 +420,32 @@ class CreateReportView extends GetView<CreateReportController> {
                                   SizedBox(
                                     height: 2.h,
                                   ),
-                                  SizedBox(
-                                    width: 85.w,
-                                    child: Text(
-                                      'Indicate where the commission can find physical and documentary or digital evidence'
-                                          .tr,
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.primery,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: CustomSizes.font_12,
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      SizedBox(
+                                        width: 57.w,
+                                        child: Text(
+                                          'Indicate where the commission can find physical and documentary or digital evidence'
+                                              .tr,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.primery,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                          maxLines: 4,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                       ),
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
+                                      Text(
+                                        "*",
+                                        style: TextStyle(
+                                            color: CustomColors.darkRed,
+                                            fontSize: CustomSizes.font_14),
+                                      ),
+                                    ],
                                   ),
                                   SizedBox(
                                     height: 2.h,
@@ -664,16 +703,10 @@ class CreateReportView extends GetView<CreateReportController> {
           horizontal: CustomSizes.mp_w_6,
         ),
         onPressed: () {
-          controller.check();
-          // if (controller.complaintTypevalue.value != null) {
-
-          //   controller.check();
-
-          // } else {
-
-          //   AppToasts.showError("please select a complaint type \nand Country");
-
-          // }
+          if (!controller.check()) {
+            // Form is valid, proceed with actions
+            AppToasts.showError("Please fill all the required fields".tr);
+          }
         },
       ),
     );

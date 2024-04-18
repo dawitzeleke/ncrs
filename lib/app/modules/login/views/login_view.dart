@@ -139,7 +139,7 @@ class LoginView extends GetView<LoginController> {
           ),
           child: Center(
             child: Text(
-              "Sign up".tr,
+              "Login".tr,
               style: GoogleFonts.poppins(
                 color: CustomColors.white,
                 fontSize: CustomSizes.font_12 * 1.2,
@@ -199,7 +199,7 @@ class LoginView extends GetView<LoginController> {
             ),
           ),
           TextSpan(
-            text: "Signup".tr,
+            text: "Sign up".tr,
             style: GoogleFonts.robotoSerif(
               color: CustomColors.primery,
               fontSize: CustomSizes.font_12,

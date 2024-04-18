@@ -106,7 +106,9 @@ class TaskItem extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8.0),
-                    color: CustomColors.yellow,
+                    color: model.status != "CLOSED"
+                        ? CustomColors.yellow
+                        : CustomColors.green,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),

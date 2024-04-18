@@ -98,11 +98,13 @@ class _HomeViewState extends State<HomeView> {
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.done) {
                         // Check for data availability after the delay
-                        if (controller.corruptionReportsModel.isNotEmpty) {
+                        if (controller
+                            .corruptionReportsModelPending.isNotEmpty) {
                           // Data is available, show DateGroup
                           return Padding(
                             padding: const EdgeInsets.all(12.0),
-                            child: DateGroup(controller: controller),
+                            child: DateGroup(
+                                list: controller.corruptionReportsModelPending),
                           );
                         } else {
                           // No data, show text
@@ -114,15 +116,59 @@ class _HomeViewState extends State<HomeView> {
                       }
                     },
                   ),
-                  const SizedBox(),
-                  const SizedBox(),
+                  FutureBuilder<void>(
+                    future: Future.delayed(const Duration(seconds: 1)),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        // Check for data availability after the delay
+                        if (controller
+                            .corruptionReportsModelInprogress.isNotEmpty) {
+                          // Data is available, show DateGroup
+                          return Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: DateGroup(
+                                  list: (controller
+                                      .corruptionReportsModelInprogress)));
+                        } else {
+                          // No data, show text
+                          return buildReportButton();
+                        }
+                      } else {
+                        // Still waiting for data, show loading
+                        return const Center(child: CustomLoadingWidget());
+                      }
+                    },
+                  ),
+                  FutureBuilder<void>(
+                    future: Future.delayed(const Duration(seconds: 1)),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        // Check for data availability after the delay
+                        if (controller
+                            .corruptionReportsModelClosed.isNotEmpty) {
+                          // Data is available, show DateGroup
+                          return Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: DateGroup(
+                                list: controller.corruptionReportsModelClosed),
+                          );
+                        } else {
+                          // No data, show text
+                          return buildReportButton();
+                        }
+                      } else {
+                        // Still waiting for data, show loading
+                        return const Center(child: CustomLoadingWidget());
+                      }
+                    },
+                  ),
                 ],
               ),
             ),
           ],
         ),
         floatingActionButton: Obx(
-          () => controller.corruptionReportsModel.isEmpty
+          () => controller.allList.isEmpty
               ? const SizedBox()
               : buildCustomFAB(context),
         ) // Add custom FAB

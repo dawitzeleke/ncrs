@@ -123,7 +123,7 @@ class ReportDetailView extends StatelessWidget {
           MyTimeLineTiles(
             isFirst: false,
             isLast: true,
-            isPast: model.status != "Closed" ? false : true,
+            isPast: model.status != "CLOSED" ? false : true,
             eventchild: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

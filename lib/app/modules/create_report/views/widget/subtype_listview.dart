@@ -156,23 +156,24 @@ class _MyOrderViewState extends State<SubTypeListView> {
                               8.0), // Padding around the icon
                           child: Icon(
                             Icons.check_circle_outline,
-                            size: CustomSizes.hSize6 * 0.8,
+                            size: CustomSizes.hSize8 * 0.8,
                             color: CustomColors.primery.withOpacity(0.4),
                           ),
                         ),
                         Text(
                           widget.cardTexts[index].name,
                           style: GoogleFonts.poppins(
-                            fontSize: 11.sp,
+                            fontSize: 13.sp,
                             color: CustomColors.black,
                           ),
                           textAlign: TextAlign.start, // Align text to the left
                         ),
                         const Spacer(),
-                        const Padding(
+                        Padding(
                           padding:
                               EdgeInsets.all(8.0), // Padding around the icon
                           child: Icon(
+                            size: CustomSizes.hSize8 * 0.8,
                             Icons.arrow_circle_right_rounded,
                             color: CustomColors.primery,
                           ),

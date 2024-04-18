@@ -75,24 +75,21 @@ class CorruptionReportsModel {
 
 class ReportCategory {
   ParentCategory parentCategory;
-  String description;
+
   String name;
 
   ReportCategory({
     required this.parentCategory,
-    required this.description,
     required this.name,
   });
 
   factory ReportCategory.fromJson(Map<String, dynamic> json) => ReportCategory(
         parentCategory: ParentCategory.fromJson(json["parentCategory"]),
-        description: json["description"],
         name: json["name"],
       );
 
   Map<String, dynamic> toJson() => {
         "parentCategory": parentCategory.toJson(),
-        "description": description,
         "name": name,
       };
 }
