@@ -229,7 +229,7 @@ class CreateReportController extends GetxController {
   }
 
   bool check() {
-    final isValid = complainFromKey.currentState!.validate();
+    final isValid = complainFromKey.currentState!.saveAndValidate();
 
     if (!isValid) {
       return false;
@@ -246,7 +246,6 @@ class CreateReportController extends GetxController {
   RxList<PlatformFile> selectedFile = <PlatformFile>[].obs;
 
   void report() async {
-    print("hhs ${reportCategoriesId}");
     networkStatus.value = NetworkStatus.LOADING;
 
     GraphQLClient client = graphQLConfiguration.clientToQuery();
@@ -256,39 +255,25 @@ class CreateReportController extends GetxController {
     try {
       docFiles = await uploadFilesDoc(selectedFile);
 
-      final result = await sendReportMutation(client, docFiles)
-          .timeout(const Duration(seconds: 900));
+      if (docFiles != null) {
+        // Upload successful, proceed with sending the report
+        final result = await sendReportMutation(client, docFiles);
+        if (result.hasException) {
+          hasExceptions(result);
+        } else {
+          // Handle success
 
-      if (result.hasException) {
-        print("jijijiji${result.exception}");
+          networkStatus.value = NetworkStatus.SUCCESS;
 
-        if (result.exception is ResponseFormatException) {
-          // Handle the non-JSON response (e.g., log it)
+          handleSuccess("Report Sent".tr);
 
-          final responseFormatException =
-              result.exception as ResponseFormatException;
-
-          print(
-              'Non-JSON Response: ${responseFormatException.originalException}');
-
-          handleError("Unexpected response from the server.".tr);
-        } else if (result.exception is GraphQLError) {
-          // Handle GraphQL errors
-
-          final graphQLError = result.exception as GraphQLError;
-
-          print('GraphQL Error: ${graphQLError.message}');
-
-          handleError("GraphQL Error: ${graphQLError.message}");
+          // navigateToReports();
         }
       } else {
-        // Handle success
+        networkStatus.value = NetworkStatus.ERROR;
+        handleError("Error uploading document files".tr);
 
-        networkStatus.value = NetworkStatus.SUCCESS;
-
-        handleSuccess("Report Sent".tr);
-
-        // navigateToReports();
+        // Upload failed, handle the error
       }
     } catch (e) {
       print(e);
@@ -301,7 +286,9 @@ class CreateReportController extends GetxController {
     }
   }
 
-  void handleError(String errorMessage) {}
+  void handleError(String errorMessage) {
+    AppToasts.showError(errorMessage);
+  }
 
   void handleSuccess(String successMessage) {
     firstName.clear();
@@ -333,22 +320,17 @@ class CreateReportController extends GetxController {
         variables: <String, dynamic>{
           'input': {
             'description': detail.text,
-
             'institution_name': workplace.text,
-
             'responsible_person': fullname.text,
-
             'responsible_person_address': address.text,
             'report_category_id': reportCategoriesId,
-
-            'report_place': evidence.text,
+            'report_place': isevidenceAvailable.value ? evidence.text : "null",
             'share_contact': isRefered.value,
             'is_corruption': isCorrupation.value,
             'first_name': firstName.text,
             'father_name': middleName.text,
             'grand_father_name': lastName.text,
-
-            // 'attachments': {"files": docFiles},
+            'attachments': docFiles,
           }
         },
       ),
@@ -357,35 +339,44 @@ class CreateReportController extends GetxController {
 
   Future<List<http.MultipartFile>> uploadFilesDoc(
       List<PlatformFile> files) async {
+    // Initialize an empty list for uploaded files
     List<http.MultipartFile> uploadedFiles = [];
 
+    // Iterate through each PlatformFile representing a selected file
     for (PlatformFile platformFile in files) {
+      // Convert PlatformFile to a File object
       final File file = File(platformFile.path!);
 
+      // Check if file exists
       if (!file.existsSync()) {
-        print('File does not exist: ${file.path}');
-
-        continue;
+        continue; // Skip to next file if this one doesn't exist
       }
 
+      // Extract file name
       final fileName = file.path.split('/').last;
 
+      // Lookup MIME type
       final mimeType = lookupMimeType(file.path);
 
       if (mimeType != null) {
         try {
+          // Open the file for reading in binary mode
           final fileStream = http.ByteStream(file.openRead());
 
+          // Get the file length (optional: useful for progress tracking)
           final fileLength = await file.length();
 
+          // Create an http.MultipartFile for upload
           final uploadedFile = http.MultipartFile(
-            'files',
+            'files', // Field name in the multipart form data (server-side expectation)
             fileStream,
-            fileLength,
+            fileLength, // Can be omitted if not required by the server
             filename: fileName,
-            contentType: MediaType.parse(mimeType),
+            contentType: MediaType.parse(
+                mimeType), // MIME type for content identification
           );
 
+          // Add the uploadedFile to the list
           uploadedFiles.add(uploadedFile);
         } catch (e) {
           print('Error processing file: $fileName - $e');
@@ -395,7 +386,31 @@ class CreateReportController extends GetxController {
       }
     }
 
+    // Return the list of uploaded files (or an empty list on failure)
     return uploadedFiles;
+  }
+
+  void hasExceptions(QueryResult<Object?> result) {
+    if (result.exception is ResponseFormatException) {
+      // Handle the non-JSON response (e.g., log it)
+
+      final responseFormatException =
+          result.exception as ResponseFormatException;
+
+      print('Non-JSON Response: ${responseFormatException.originalException}');
+
+      handleError("Unexpected response from the server.".tr);
+      networkStatus.value = NetworkStatus.ERROR;
+    } else if (result.exception is GraphQLError) {
+      // Handle GraphQL errors
+
+      final graphQLError = result.exception as GraphQLError;
+
+      print('GraphQL Error: ${graphQLError.message}');
+
+      handleError("GraphQL Error: ${graphQLError.message}");
+      networkStatus.value = NetworkStatus.ERROR;
+    }
   }
 }
 

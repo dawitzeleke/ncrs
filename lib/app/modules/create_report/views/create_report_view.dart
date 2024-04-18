@@ -45,6 +45,7 @@ class CreateReportView extends GetView<CreateReportController> {
             : FormBuilder(
                 key: controller.complainFromKey,
                 autovalidateMode: AutovalidateMode.disabled,
+                clearValueOnUnregister: false,
                 child: Column(
                   children: [
                     Expanded(
