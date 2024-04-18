@@ -164,6 +164,30 @@ class MainTranslations extends Translations {
               "Are you sure you want to log out?",
           "cancel": "cancel",
           "ok": "ok",
+
+          //Notifications
+          "Notifications": "Notifications",
+          "My": "My",
+          "Notification": "Notification",
+          "No Notification Found": "No Notification Found",
+          //Settings
+          "Settings": "Settings",
+          "Account": "Account",
+          "Manage your Account": "Manage your Account",
+          "Help": "Help",
+          "Read the FAQs": "Read the FAQs",
+          "About us": "About us",
+          "Learn more about us": "Learn more about us",
+          "Contact us": "Contact us",
+          "Get in touch with us": "Get in touch with us",
+          "Terms and Conditions": "Terms and Conditions",
+          "Read the terms and conditions": "Read the terms and conditions",
+          "Privacy Policy": "Privacy Policy",
+          "View our privacy policy": "View our privacy policy",
+          "Rate us": "Rate us",
+          "Leave a rating and review": "Leave a rating and review",
+          "Logout": "Logout",
+          "Sign out of your account": "Sign out of your account",
         },
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -322,6 +346,39 @@ class MainTranslations extends Translations {
           "Are you sure you want to log out?": "እርግጠኛ ነህ ዘግተህ መውጣት ትፈልጋለህ?",
           "cancel": "ሰርዝ",
           "ok": "እሺ",
+
+          "Language": "ቋንቋ",
+          "Change Language": "ቋንቋ ለውጥ",
+          "Account": "መለያ ቁልፍ",
+          "Manage your Account": "መለያዎን ያስተዳድሩ",
+          "About us": "ስለ እና",
+          "Learn more about us": "ስለኛ የበለጠ ይወቁ",
+          "Contact us": "ያግኙን",
+          "Get in touch with us": "ከእኛ ጋር ይገናኙ",
+          "Terms and Conditions": "አተገባበርና ​​መመሪያ",
+          "Read the terms and conditions": "ውሎችን እና ሁኔታዎችን ያንብቡ",
+          "Privacy Policy": "የግላዊነት ፖሊሲ",
+          "View our privacy policy": "የግላዊነት ውሉን ይመልከቱ",
+          "Rate us": "ይመዝኑን",
+          "Leave a rating and review": "ደረጃ ይተዉ እና ይገምግሙ",
+          "Logout": "ውጣ",
+          "Sign out of your account": "ከመለያዎ ይውጡ",
+
+          //Account
+          //መለያ
+          "Account Status": "የመለያ ሁኔታ",
+          "Profile": "ግለ ታሪክ",
+          "Change Pin": "የይለፍ ቃል ይቀይሩ",
+          "Remove Acccount": "መለያ ያስወግዱ",
+
+          //help
+          "Help": "እገዛ",
+          "Read the FAQs": "የሚጠየቁ ጥያቄዎችን ያንብቡ",
+
+          "You have no notifications": "የአሳውቁኝ መልዕክት አልደረስዎትም",
+          "Notification": "ምሳወቂያ",
+          "my": "የእኔ",
+          "Settings": "ቅንብሮች",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
           //oromogna

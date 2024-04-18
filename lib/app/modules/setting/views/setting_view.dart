@@ -36,7 +36,7 @@ class _MyOrderViewState extends State<SettingView> {
     return Scaffold(
       backgroundColor: CustomColors.white,
       appBar: CustomAppBar(
-        title: 'My'.tr,
+        title: ''.tr,
         title2: 'Settings'.tr,
         showActions: false,
         showLeading: false,
@@ -65,7 +65,7 @@ class _MyOrderViewState extends State<SettingView> {
             _buildSettingCard(
               icon: Icons.question_mark_outlined,
               title: 'Help'.tr,
-              subtitle: 'Read the  FAQs'.tr,
+              subtitle: 'Read the FAQs'.tr,
               ontaps: () {
                 // Get.toNamed(
 
