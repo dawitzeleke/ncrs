@@ -6,6 +6,8 @@ import 'package:ecis/app/common/loading/custom_loading_widget.dart';
 import 'package:ecis/app/modules/create_report/views/widget/types_grid_view.dart';
 
 import 'package:ecis/app/modules/home/views/widget/date_group.dart';
+import 'package:ecis/app/modules/home/views/widget/featured_news_item.dart';
+import 'package:ecis/app/modules/home/views/widget/news_carousel_slider.dart';
 
 import 'package:ecis/app/routes/app_pages.dart';
 
@@ -59,6 +61,10 @@ class _HomeViewState extends State<HomeView> {
         ),
         body: Column(
           children: [
+            SizedBox(
+              height: 2.h,
+            ),
+            __buildBanner(),
             TabBar(
               controller: controller.tabController,
               tabAlignment: TabAlignment.center,
@@ -272,6 +278,30 @@ class _HomeViewState extends State<HomeView> {
           ],
         ),
       ),
+    );
+  }
+
+  __buildBanner() {
+    controller.featuredNews = controller.images
+        .map(
+          (e) => FeaturedNewsItem(
+            imageUrl: e,
+            newsDescription:
+                'ከሙሰና የፀዳ የመንግስት ንብረት አስተዳደር ስርዓት ለማስፈን የህግ ማዕቀፎች ላይ አተኩሮ መስራት ይገባል - ምክትል ኮሚሽነር አሰፋ ቶላ',
+            date: 'Apr 19',
+            locationCity: 'Addis Ababa',
+          ),
+        )
+        .toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        BannerCarouselSlider(
+          items: controller.featuredNews,
+          showIndicator: true,
+        ),
+      ],
     );
   }
 }
