@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:ecis/app/common/app_toasts.dart';
 import 'package:ecis/app/common/button/custom_normal_button.dart';
 import 'package:ecis/app/common/diloag/upload_dilaog_file.dart';
+import 'package:ecis/app/common/form/phone_number_input.dart';
 
 import 'package:ecis/app/common/form/text_input_with_builder.dart';
 import 'package:ecis/app/common/loading/custom_loading_widget.dart';
@@ -108,11 +109,13 @@ class CreateReportView extends GetView<CreateReportController> {
                                 children: [
                                   TextFormBuilder(
                                     isMandatory: false,
+                                    maxlength: 30,
+                                    inputFormatters: <TextInputFormatter>[
+                                      FilteringTextInputFormatter.deny(
+                                          RegExp('[0-9]')),
+                                    ],
                                     labelText: "First name".tr,
                                     controller: controller.firstName,
-                                    inputFormatters: [
-                                      NoNumberInputFormatter(),
-                                    ],
                                     hint: 'First name'.tr,
                                     showClearButton: false,
                                     autoFocus: false,
@@ -123,11 +126,13 @@ class CreateReportView extends GetView<CreateReportController> {
                                   ),
                                   TextFormBuilder(
                                     isMandatory: false,
+                                    maxlength: 30,
+                                    inputFormatters: <TextInputFormatter>[
+                                      FilteringTextInputFormatter.deny(
+                                          RegExp('[0-9]')),
+                                    ],
                                     labelText: "Middle name".tr,
                                     controller: controller.middleName,
-                                    inputFormatters: [
-                                      NoNumberInputFormatter(),
-                                    ],
                                     hint: 'Middle name'.tr,
                                     showClearButton: false,
                                     autoFocus: false,
@@ -138,11 +143,13 @@ class CreateReportView extends GetView<CreateReportController> {
                                   ),
                                   TextFormBuilder(
                                     isMandatory: false,
+                                    maxlength: 30,
+                                    inputFormatters: <TextInputFormatter>[
+                                      FilteringTextInputFormatter.deny(
+                                          RegExp('[0-9]')),
+                                    ],
                                     labelText: "last name".tr,
                                     controller: controller.lastName,
-                                    inputFormatters: [
-                                      NoNumberInputFormatter(),
-                                    ],
                                     hint: 'last name'.tr,
                                     showClearButton: false,
                                     autoFocus: false,
@@ -346,9 +353,14 @@ class CreateReportView extends GetView<CreateReportController> {
                                   ),
                                   TextFormBuilder(
                                     isMandatory: true,
+                                    maxlength: 30,
                                     validator: ValidationBuilder()
                                         .required('Full Name is required'.tr)
                                         .build(),
+                                    inputFormatters: <TextInputFormatter>[
+                                      FilteringTextInputFormatter.deny(
+                                          RegExp('[0-9]')),
+                                    ],
                                     labelText: "Full name".tr,
                                     controller: controller.fullname,
                                     hint: 'Full name'.tr,
@@ -382,6 +394,7 @@ class CreateReportView extends GetView<CreateReportController> {
                                             'Residential address is required'
                                                 .tr)
                                         .build(),
+                                    maxlength: 30,
                                     labelText: "Residential address".tr,
                                     controller: controller.address,
                                     hint: '',
@@ -394,6 +407,7 @@ class CreateReportView extends GetView<CreateReportController> {
                                   ),
                                   TextFormBuilder(
                                     isMandatory: true,
+                                    maxlength: 30,
                                     validator: ValidationBuilder()
                                         .required(
                                             'Workplace/Institution is required'
@@ -411,6 +425,11 @@ class CreateReportView extends GetView<CreateReportController> {
                                   ),
                                   TextFormBuilder(
                                     isMandatory: false,
+                                    maxlength: 30,
+                                    keyboardType: TextInputType.number,
+                                    inputFormatters: [
+                                      PhoneNumberInputFormatter(maxLength: 30),
+                                    ],
                                     labelText: "Phone number".tr,
                                     controller: controller.phone,
                                     hint: '',
@@ -458,6 +477,7 @@ class CreateReportView extends GetView<CreateReportController> {
                                         controller.isevidenceAvailable.value =
                                             true;
                                       } else {
+                                        controller.evidence.clear();
                                         controller.isevidenceAvailable.value =
                                             false;
                                       }
@@ -494,24 +514,30 @@ class CreateReportView extends GetView<CreateReportController> {
                                   SizedBox(
                                     height: 2.h,
                                   ),
-                                  Obx(() =>
-                                      controller.isevidenceAvailable.isTrue
-                                          ? TextFormBuilder(
-                                              isMandatory: true,
-                                              validator: ValidationBuilder()
+                                  Obx(() => controller
+                                          .isevidenceAvailable.isTrue
+                                      ? TextFormBuilder(
+                                          isMandatory: controller
+                                                  .isevidenceAvailable.value
+                                              ? true
+                                              : false,
+                                          validator: controller
+                                                  .isevidenceAvailable.value
+                                              ? ValidationBuilder()
                                                   .required(
                                                       'evidence is required'.tr)
-                                                  .build(),
-                                              labelText: "Evidence".tr,
-                                              controller: controller.evidence,
-                                              maxlength: 100,
-                                              maxline: 3,
-                                              hint: '',
-                                              showClearButton: false,
-                                              autoFocus: false,
-                                              onChanged: (value) {},
-                                            )
-                                          : const SizedBox()),
+                                                  .build()
+                                              : null,
+                                          labelText: "Evidence".tr,
+                                          controller: controller.evidence,
+                                          maxlength: 100,
+                                          maxline: 3,
+                                          hint: '',
+                                          showClearButton: false,
+                                          autoFocus: false,
+                                          onChanged: (value) {},
+                                        )
+                                      : const SizedBox()),
                                   SizedBox(
                                     height: 2.h,
                                   ),
@@ -704,9 +730,14 @@ class CreateReportView extends GetView<CreateReportController> {
           horizontal: CustomSizes.mp_w_6,
         ),
         onPressed: () {
-          if (!controller.check()) {
-            // Form is valid, proceed with actions
-            AppToasts.showError("Please fill all the required fields".tr);
+          if (controller.isDocumnatAvailable.value &&
+              controller.selectedFile.isEmpty) {
+            AppToasts.showError("Please add Documnats".tr);
+          } else {
+            if (!controller.check()) {
+              // Form is valid, proceed with actions
+              AppToasts.showError("Please fill all the required fields".tr);
+            }
           }
         },
       ),

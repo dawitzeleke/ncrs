@@ -115,7 +115,9 @@ class TaskItem extends StatelessWidget {
                     child: Text(
                       getText(model.status),
                       style: GoogleFonts.poppins(
-                        color: CustomColors.white,
+                        color: model.status != "CLOSED"
+                            ? CustomColors.black
+                            : CustomColors.white,
                         fontSize: CustomSizes.font_10,
                       ),
                       textAlign: TextAlign.center,

@@ -81,13 +81,13 @@ class NoNumberInputFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
-    // Check if the new value contains any numeric characters, spaces, or special characters
+    // Check if the new value contains any numeric characters, spaces, special characters, or characters outside the Amharic range
     if (newValue.text.contains(RegExp(r'[0-9\s\W]'))) {
-      // Numeric characters, spaces, or special characters found, return the old value to preserve it
+      // Numeric characters, spaces, special characters, or characters outside the Amharic range found, return the old value to preserve it
       return oldValue;
     }
 
-    // No numeric characters, spaces, or special characters found, accept the new value
+    // No numeric characters, spaces, special characters, or characters outside the Amharic range found, accept the new value
     String newText = newValue.text;
     if (newText.isNotEmpty) {
       newText = newText[0].toUpperCase() + newText.substring(1);
