@@ -10,7 +10,7 @@ class ItemFaq extends StatefulWidget {
   const ItemFaq({super.key, required this.title, required this.subtitle});
 
   final String title;
-  final List<String> subtitle;
+  final String subtitle;
 
   @override
   State<ItemFaq> createState() => _ItemFaqState();
@@ -139,31 +139,11 @@ class _ItemFaqState extends State<ItemFaq> {
   }
 
   buildAnswer() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ListView.separated(
-          separatorBuilder: (context, index) {
-            return SizedBox(
-              height: CustomSizes.mp_v_4 * 0.8,
-            );
-          },
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: widget.subtitle.length,
-          itemBuilder: (context, index) => _buildListItem(index),
-        ),
-      ],
-    );
-  }
-
-  _buildListItem(int index) {
-    return Text(
-      widget.subtitle[index],
+    return Expanded(
+        child: Text(
+      widget.subtitle,
       style: GoogleFonts.poppins(
-        color: CustomColors.black,
-      ),
-    );
+          color: CustomColors.lightBlack, fontSize: CustomSizes.icon_size_4),
+    ));
   }
 }

@@ -9,12 +9,14 @@ import 'package:sizer/sizer.dart';
 class ReportDialogFile extends StatelessWidget {
   final String title;
   final String responsible_person;
+  final String id;
   final String institution_name;
   final String description;
 
   const ReportDialogFile({
     super.key,
     required this.title,
+    required this.id,
     required this.responsible_person,
     required this.institution_name,
     required this.description,
@@ -34,6 +36,31 @@ class ReportDialogFile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
+          SizedBox(
+            height: 2.h,
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Case number".tr,
+                style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+              ),
+              SizedBox(
+                height: 1.h,
+              ),
+              Text(
+                id,
+                style: GoogleFonts.poppins(fontWeight: FontWeight.normal),
+              ),
+            ],
+          ),
+          const Divider(
+            height: 1,
+            thickness: 1.1,
+            color: CustomColors.appLightBlue,
+          ),
           SizedBox(
             height: 2.h,
           ),

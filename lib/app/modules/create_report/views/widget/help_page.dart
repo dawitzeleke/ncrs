@@ -76,9 +76,7 @@ class _MyOrderViewState extends State<HelpView> {
         // Build your list item here using the data from the 'data' list
         return ItemFaq(
           title: controller.data[index]['question'],
-          subtitle: controller.data[index].isEmpty
-              ? controller.data[index]['answer']
-              : [],
+          subtitle: controller.data[index]['answer'],
         );
       },
     );

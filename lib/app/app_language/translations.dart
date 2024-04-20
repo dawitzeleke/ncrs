@@ -28,7 +28,7 @@ class MainTranslations extends Translations {
           ///home
           "Welcome": "Welcome",
 
-          "ECIS": "ECIS",
+          "NCCRS": "NCCRS",
           "National Corruption Crime Reporting System": "NCCRS",
           "Create Report": "Create Report",
           "Report Page": "Report Page",
@@ -137,10 +137,10 @@ class MainTranslations extends Translations {
           "Your Report Status progress": "Your Report Status progress",
           "Report Placed": "Report Placed",
           "click here to view report": "click here to view report",
-          "Ethiopian Federal Ethics and Anti-Corruption Commission":
-              "Ethiopian Federal Ethics and Anti-Corruption Commission",
-          "Report reaches the Ethiopian Federal Ethics and Anti-Corruption Commission":
-              "Report reaches the Ethiopian Federal Ethics and Anti-Corruption Commission",
+          "The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia.":
+              "The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia.",
+          "It is being investigated whether the suggestion is a crime of corruption.":
+              "It is being investigated whether the suggestion is a crime of corruption.",
           "Cancel": "Cancel",
           "Upload": "Upload",
 
@@ -148,6 +148,13 @@ class MainTranslations extends Translations {
           "Responsible person": "Responsible person",
           "Institution name": "Institution name",
           "Description": "Description",
+          "Case number": "Case number",
+
+          "The suggestion reached the Ministry of Justice A decision has been made.":
+              "The suggestion reached the Ministry of Justice A decision has been made.",
+          "Thank you for your Report.": "Thank you for your Report.",
+          "The suggestion has been received by the Ethiopian Federal Police and is under investigation.":
+              "The suggestion has been received by the Ethiopian Federal Police and is under investigation.",
 
           //language
           "Languages": "Languages",
@@ -218,7 +225,7 @@ class MainTranslations extends Translations {
           ///home
           "Welcome": "እንኳን ወደ ",
 
-          "ECIS": "ECIS ደህና መጡ",
+          "NCCRS": "NCCRS ደህና መጡ",
 
           "FEACC": "ብሔራዊ የሙስና ወንጀል ጥቆማ ማዕከል",
           "Create Report": "ሪፖርት ይላኩ",
@@ -329,10 +336,10 @@ class MainTranslations extends Translations {
           "Your Report Status progress": "የሪፖርትህ ሁኔታ እድገት",
           "Report Placed": "ሪፖርት ተቀምጧል",
           "click here to view report": "ሪፖርት ለማየት እዚህ ይጫኑ",
-          "Ethiopian Federal Ethics and Anti-Corruption Commission":
-              "የኢትዮጵያ ፌዴራላዊ ሥነ ምግባር እና ሙስና መከላከያ ኮሚሽን",
-          "Report reaches the Ethiopian Federal Ethics and Anti-Corruption Commission":
-              "ሪፖርት ወደ የኢትዮጵያ ፌዴራላዊ ሥነ ምግባር እና ሙስና መከላከያ ኮሚሽን ደርሷል",
+          "The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia.":
+              "ጉዳዩ የኢትዮጵያ ፌደራላዊ ሥነ ምግባርና ፀረ ሙስና ኮሚሽን ደርሷል",
+          "It is being investigated whether the suggestion is a crime of corruption.":
+              "ጥቆማው የሙስና ወንጀል ስለመሆኑ በማጣራት ላይ ነው።",
           "Cancel": "ሰርዝ",
           "Upload": "ፋይል ስቀል",
 
@@ -340,6 +347,13 @@ class MainTranslations extends Translations {
           "Responsible person": "የተጠቆመበት ሰው",
           "Institution name": "የተጠቆመበት ተቋሙ ስም",
           "Description": "ዝርዝር መግለጫ",
+          "Case number": "የጉዳይ ቁጥር",
+
+          "The suggestion reached the Ministry of Justice A decision has been made.":
+              "ጥቆማው ፍትህ ሚኒስቴር ደርሶውሳኔ ተሰጥቶበታል።",
+          "Thank you for your Report.": "ስለ ሰጡን ጥቆማ እናመሰግናለን",
+          "The suggestion has been received by the Ethiopian Federal Police and is under investigation.":
+              "ጥቆማው የኢትዮጵያ ፌደራል ፖሊስ ደርሶ በምርመራ ላይ ነው።",
 
           //logout
           "Log out": "ዘግተህ ውጣ",
@@ -374,11 +388,13 @@ class MainTranslations extends Translations {
           //help
           "Help": "እገዛ",
           "Read the FAQs": "የሚጠየቁ ጥያቄዎችን ያንብቡ",
-
+          //Notifications
           "You have no notifications": "የአሳውቁኝ መልዕክት አልደረስዎትም",
-          "Notification": "ምሳወቂያ",
+          "Notification": "ማሳወቂያ",
           "my": "የእኔ",
           "Settings": "ቅንብሮች",
+
+          "No Notification Found": "ምንም አይነት ማሳወቂያ የለም።",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
           //oromogna

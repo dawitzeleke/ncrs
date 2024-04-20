@@ -33,20 +33,22 @@ class ReportDetailView extends StatelessWidget {
           showActions: true,
           showLeading: true,
           actionIcon: SizedBox()),
-      body: Column(
-        children: [
-          SizedBox(
-            height: 2.h,
-          ),
-          Text(
-            'Your Report Status progress'.tr,
-            style: GoogleFonts.robotoSerif(
-              color: CustomColors.grey,
-              fontSize: CustomSizes.font_14,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 2.h,
             ),
-          ),
-          buildStatus(context),
-        ],
+            Text(
+              'Your Report Status progress'.tr,
+              style: GoogleFonts.robotoSerif(
+                color: CustomColors.grey,
+                fontSize: CustomSizes.font_14,
+              ),
+            ),
+            buildStatus(context),
+          ],
+        ),
       ),
     );
   }
@@ -76,7 +78,7 @@ class ReportDetailView extends StatelessWidget {
                         style: GoogleFonts.poppins(
                           color: CustomColors.white,
                           fontWeight: FontWeight.bold,
-                          fontSize: CustomSizes.font_14,
+                          fontSize: CustomSizes.font_12,
                         ),
                       ),
                       SvgPicture.asset(
@@ -105,15 +107,16 @@ class ReportDetailView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Ethiopian Federal Ethics and Anti-Corruption Commission".tr,
+                  "The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia."
+                      .tr,
                   style: GoogleFonts.poppins(
                     color: CustomColors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: CustomSizes.font_14,
+                    fontSize: CustomSizes.font_12,
                   ),
                 ),
                 Text(
-                  "Report reaches the Ethiopian Federal Ethics and Anti-Corruption Commission"
+                  "It is being investigated whether the suggestion is a crime of corruption."
                       .tr,
                   style: GoogleFonts.poppins(color: CustomColors.white),
                 ),
@@ -122,7 +125,50 @@ class ReportDetailView extends StatelessWidget {
           ),
           MyTimeLineTiles(
             isFirst: false,
+            isLast: false,
+            isPast: true,
+            eventchild: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "The suggestion reached the Ministry of Justice A decision has been made."
+                      .tr,
+                  style: GoogleFonts.poppins(
+                    color: CustomColors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: CustomSizes.font_12,
+                  ),
+                ),
+                Text(
+                  "Thank you for your Report.".tr,
+                  style: GoogleFonts.poppins(color: CustomColors.white),
+                ),
+              ],
+            ),
+          ),
+          MyTimeLineTiles(
+            isFirst: false,
+            isLast: false,
+            isPast: true,
+            eventchild: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "The suggestion has been received by the Ethiopian Federal Police and is under investigation."
+                      .tr,
+                  style: GoogleFonts.poppins(
+                    color: CustomColors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: CustomSizes.font_12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          MyTimeLineTiles(
+            isFirst: false,
             isLast: true,
+            isrejected: false,
             isPast: model.status != "CLOSED" ? false : true,
             eventchild: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,7 +178,7 @@ class ReportDetailView extends StatelessWidget {
                   style: GoogleFonts.poppins(
                     color: CustomColors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: CustomSizes.font_14,
+                    fontSize: CustomSizes.font_12,
                   ),
                 ),
               ],
@@ -160,6 +206,7 @@ class ReportDetailView extends StatelessWidget {
       builder: (BuildContext context) {
         return ReportDialogFile(
             title: 'Report Detail'.tr,
+            id: model.id,
             responsible_person: model.responsiblePerson,
             institution_name: model.institutionName,
             description: model.description);

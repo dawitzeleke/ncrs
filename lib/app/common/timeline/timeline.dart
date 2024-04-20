@@ -29,7 +29,7 @@ class MyTimeLineTiles extends StatelessWidget {
         color: isPast ? primaryColor : CustomColors.lightGrey,
       ),
       indicatorStyle: IndicatorStyle(
-        width: 40,
+        width: 30,
         color: isPast ? primaryColor : CustomColors.lightGrey,
         iconStyle: IconStyle(
           iconData: Icons.done,

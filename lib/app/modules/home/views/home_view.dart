@@ -47,7 +47,7 @@ class _HomeViewState extends State<HomeView> {
         backgroundColor: CustomColors.white,
         appBar: CustomAppBar(
           title: 'Welcome'.tr,
-          title2: "ECIS".tr,
+          title2: "NCCRS".tr,
           logo: null,
           showActions: true,
           actionIcon: const Icon(
@@ -114,7 +114,7 @@ class _HomeViewState extends State<HomeView> {
                           );
                         } else {
                           // No data, show text
-                          return buildReportButton();
+                          return buildReportButton("በመጠባበቅ ላይ ያለ ጥቆማ የለም");
                         }
                       } else {
                         // Still waiting for data, show loading
@@ -137,7 +137,7 @@ class _HomeViewState extends State<HomeView> {
                                       .corruptionReportsModelInprogress)));
                         } else {
                           // No data, show text
-                          return buildReportButton();
+                          return buildReportButton("በሂደት ላይ ያለ ጥቆማ የለም");
                         }
                       } else {
                         // Still waiting for data, show loading
@@ -160,7 +160,7 @@ class _HomeViewState extends State<HomeView> {
                           );
                         } else {
                           // No data, show text
-                          return buildReportButton();
+                          return buildReportButton("የተዘጋ ጥቆማ የለም");
                         }
                       } else {
                         // Still waiting for data, show loading
@@ -205,7 +205,7 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
-  Widget buildReportButton() {
+  Widget buildReportButton(String s) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -213,68 +213,15 @@ class _HomeViewState extends State<HomeView> {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('No report found'.tr,
+            SvgPicture.asset(
+              Assets.icons.empty,
+              width: CustomSizes.icon_size_12,
+            ),
+            SizedBox(height: 2.h),
+            Text(s.tr,
                 style: GoogleFonts.poppins(
                   color: CustomColors.grey,
                 )),
-            SizedBox(height: 2.h),
-            Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: GestureDetector(
-                onTap: () {
-                  Get.to(const GridViewCardExample());
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20.0),
-                      border: Border.all(
-                        color: CustomColors.lightGrey.withOpacity(0.9),
-                      ),
-                      color: Colors.transparent),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(12.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              "Create Report".tr,
-                              style: GoogleFonts.poppins(
-                                fontSize: 12.sp,
-                                color: CustomColors.black,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(12.0),
-                        child: Container(
-                          width: 8.w,
-                          height: 8.w,
-                          decoration: BoxDecoration(
-                            color: CustomColors
-                                .primery, // Specify the color of the background
-                            borderRadius: BorderRadius.circular(
-                                40), // Make the container circular
-                          ),
-                          child: const ClipOval(
-                            child: Icon(
-                              Icons.add,
-                              color: CustomColors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            )
           ],
         ),
       ),

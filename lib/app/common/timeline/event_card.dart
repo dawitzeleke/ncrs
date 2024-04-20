@@ -17,11 +17,12 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Color primaryColor =
-        isrejected == true ? CustomColors.darkRed : CustomColors.primery;
+    Color primaryColor = isrejected == true
+        ? CustomColors.darkRed
+        : CustomColors.primery.withOpacity(0.8);
     return Container(
-      margin: const EdgeInsets.all(25),
-      padding: const EdgeInsets.all(25),
+      margin: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
           color: isPast ? primaryColor : CustomColors.lightGrey,
           borderRadius: BorderRadius.circular(8)),
