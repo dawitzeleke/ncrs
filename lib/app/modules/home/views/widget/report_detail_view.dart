@@ -131,17 +131,13 @@ class ReportDetailView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "The suggestion reached the Ministry of Justice A decision has been made."
+                  "The suggestion has been received by the Ethiopian Federal Police and is under investigation."
                       .tr,
                   style: GoogleFonts.poppins(
                     color: CustomColors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: CustomSizes.font_12,
                   ),
-                ),
-                Text(
-                  "Thank you for your Report.".tr,
-                  style: GoogleFonts.poppins(color: CustomColors.white),
                 ),
               ],
             ),
@@ -154,13 +150,17 @@ class ReportDetailView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "The suggestion has been received by the Ethiopian Federal Police and is under investigation."
+                  "The suggestion reached the Ministry of Justice A decision has been made."
                       .tr,
                   style: GoogleFonts.poppins(
                     color: CustomColors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: CustomSizes.font_12,
                   ),
+                ),
+                Text(
+                  "Thank you for your Report.".tr,
+                  style: GoogleFonts.poppins(color: CustomColors.white),
                 ),
               ],
             ),
