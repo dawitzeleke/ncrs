@@ -131,6 +131,10 @@ class MainTranslations extends Translations {
           "Too large": "Too large",
           "File Too Large": "File Too Large",
 
+          "Associated parties": "Associated parties",
+          "Names and addresses of other associated parties to whom the suggestion of corruption applies":
+              "Names and addresses of other associated parties to whom the suggestion of corruption applies",
+
           // /ReportDetailView
           "Report": "Report",
           "Status": "Status",
@@ -319,6 +323,10 @@ class MainTranslations extends Translations {
           "'Submit Complaint": "'ጥቆማውን  ያስገቡ",
           "Too large": " ትልቅ ነው",
           "File Too Large": "የመረጡት የፋልይ መጠን ትልቅ ነው",
+
+          "Associated parties": "ሌሎች ተባባሪ አካላት",
+          "Names and addresses of other associated parties to whom the suggestion of corruption applies":
+              "የሙስና ጥቆማ የሚመለከታቸዉ ሌሎች ተባባሪ አካላት ስምና አድራሻ",
 
           //lanaguage
           "Languages": "ቋንቋዎች",

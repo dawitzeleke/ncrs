@@ -448,6 +448,44 @@ class CreateReportView extends GetView<CreateReportController> {
                                       SizedBox(
                                         width: 57.w,
                                         child: Text(
+                                          'Names and addresses of other associated parties to whom the suggestion of corruption applies'
+                                              .tr,
+                                          style: GoogleFonts.poppins(
+                                            color: CustomColors.primery,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: CustomSizes.font_12,
+                                          ),
+                                          maxLines: 4,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: 2.h,
+                                  ),
+                                  TextFormBuilder(
+                                    isMandatory: false,
+                                    labelText: "Associated parties".tr,
+                                    controller: controller.associated,
+                                    maxlength: 100,
+                                    maxline: 3,
+                                    hint: '',
+                                    showClearButton: false,
+                                    autoFocus: false,
+                                    onChanged: (value) {},
+                                  ),
+                                  SizedBox(
+                                    height: 2.h,
+                                  ),
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      SizedBox(
+                                        width: 57.w,
+                                        child: Text(
                                           'Indicate where the commission can find physical and documentary or digital evidence'
                                               .tr,
                                           style: GoogleFonts.poppins(
