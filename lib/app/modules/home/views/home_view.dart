@@ -44,141 +44,135 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: CustomColors.white,
-        appBar: CustomAppBar(
-          title: 'Welcome'.tr,
-          title2: "NCCRS".tr,
-          logo: null,
-          showActions: true,
-          actionIcon: const Icon(
-            Icons.language,
-            color: CustomColors.primery,
-          ),
-          routeName: () {
-            Get.toNamed(Routes.LANGUAGE);
-          },
-          showLeading: false,
+      backgroundColor: CustomColors.white,
+      appBar: CustomAppBar(
+        title: 'Welcome'.tr,
+        title2: "NCCRS".tr,
+        logo: null,
+        showActions: true,
+        actionIcon: const Icon(
+          Icons.language,
+          color: CustomColors.primery,
         ),
-        body: Column(
-          children: [
-            SizedBox(
-              height: 2.h,
-            ),
-            __buildBanner(),
-            TabBar(
+        routeName: () {
+          Get.toNamed(Routes.LANGUAGE);
+        },
+        showLeading: false,
+      ),
+      body: Column(
+        children: [
+          SizedBox(
+            height: 2.h,
+          ),
+          __buildBanner(),
+          TabBar(
+            controller: controller.tabController,
+            tabAlignment: TabAlignment.center,
+            isScrollable: true,
+            labelStyle: GoogleFonts.poppins(
+                fontSize: CustomSizes.font_10, color: CustomColors.primery),
+            tabs: [
+              Tab(
+                  text: 'PENDING'.tr,
+                  icon: SvgPicture.asset(
+                    Assets.icons.time,
+                    color: CustomColors.primery,
+                    fit: BoxFit.contain,
+                  )),
+              Tab(
+                  text: 'IN PROGRESS'.tr,
+                  icon: SvgPicture.asset(
+                    Assets.icons.work,
+                    color: CustomColors.yellow,
+                    fit: BoxFit.contain,
+                  )),
+              Tab(
+                  text: 'CLOSED'.tr,
+                  icon: SvgPicture.asset(
+                    Assets.icons.check,
+                    color: CustomColors.green,
+                    fit: BoxFit.contain,
+                  )),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
               controller: controller.tabController,
-              tabAlignment: TabAlignment.center,
-              isScrollable: true,
-              labelStyle: GoogleFonts.poppins(
-                  fontSize: CustomSizes.font_10, color: CustomColors.primery),
-              tabs: [
-                Tab(
-                    text: 'PENDING'.tr,
-                    icon: SvgPicture.asset(
-                      Assets.icons.time,
-                      color: CustomColors.primery,
-                      fit: BoxFit.contain,
-                    )),
-                Tab(
-                    text: 'IN PROGRESS'.tr,
-                    icon: SvgPicture.asset(
-                      Assets.icons.work,
-                      color: CustomColors.yellow,
-                      fit: BoxFit.contain,
-                    )),
-                Tab(
-                    text: 'CLOSED'.tr,
-                    icon: SvgPicture.asset(
-                      Assets.icons.check,
-                      color: CustomColors.green,
-                      fit: BoxFit.contain,
-                    )),
+              children: [
+                FutureBuilder<void>(
+                  future: Future.delayed(const Duration(seconds: 1)),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.done) {
+                      // Check for data availability after the delay
+                      if (controller.corruptionReportsModelPending.isNotEmpty) {
+                        // Data is available, show DateGroup
+                        return Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: DateGroup(
+                              list: controller.corruptionReportsModelPending),
+                        );
+                      } else {
+                        // No data, show text
+                        return buildReportButton("በመጠባበቅ ላይ ያለ ጥቆማ የለም");
+                      }
+                    } else {
+                      // Still waiting for data, show loading
+                      return const Center(child: CustomLoadingWidget());
+                    }
+                  },
+                ),
+                FutureBuilder<void>(
+                  future: Future.delayed(const Duration(seconds: 1)),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.done) {
+                      // Check for data availability after the delay
+                      if (controller
+                          .corruptionReportsModelInprogress.isNotEmpty) {
+                        // Data is available, show DateGroup
+                        return Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: DateGroup(
+                                list: (controller
+                                    .corruptionReportsModelInprogress)));
+                      } else {
+                        // No data, show text
+                        return buildReportButton("በሂደት ላይ ያለ ጥቆማ የለም");
+                      }
+                    } else {
+                      // Still waiting for data, show loading
+                      return const Center(child: CustomLoadingWidget());
+                    }
+                  },
+                ),
+                FutureBuilder<void>(
+                  future: Future.delayed(const Duration(seconds: 1)),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.done) {
+                      // Check for data availability after the delay
+                      if (controller.corruptionReportsModelClosed.isNotEmpty) {
+                        // Data is available, show DateGroup
+                        return Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: DateGroup(
+                              list: controller.corruptionReportsModelClosed),
+                        );
+                      } else {
+                        // No data, show text
+                        return buildReportButton("የተዘጋ ጥቆማ የለም");
+                      }
+                    } else {
+                      // Still waiting for data, show loading
+                      return const Center(child: CustomLoadingWidget());
+                    }
+                  },
+                ),
               ],
             ),
-            Expanded(
-              child: TabBarView(
-                controller: controller.tabController,
-                children: [
-                  FutureBuilder<void>(
-                    future: Future.delayed(const Duration(seconds: 1)),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        // Check for data availability after the delay
-                        if (controller
-                            .corruptionReportsModelPending.isNotEmpty) {
-                          // Data is available, show DateGroup
-                          return Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: DateGroup(
-                                list: controller.corruptionReportsModelPending),
-                          );
-                        } else {
-                          // No data, show text
-                          return buildReportButton("በመጠባበቅ ላይ ያለ ጥቆማ የለም");
-                        }
-                      } else {
-                        // Still waiting for data, show loading
-                        return const Center(child: CustomLoadingWidget());
-                      }
-                    },
-                  ),
-                  FutureBuilder<void>(
-                    future: Future.delayed(const Duration(seconds: 1)),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        // Check for data availability after the delay
-                        if (controller
-                            .corruptionReportsModelInprogress.isNotEmpty) {
-                          // Data is available, show DateGroup
-                          return Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: DateGroup(
-                                  list: (controller
-                                      .corruptionReportsModelInprogress)));
-                        } else {
-                          // No data, show text
-                          return buildReportButton("በሂደት ላይ ያለ ጥቆማ የለም");
-                        }
-                      } else {
-                        // Still waiting for data, show loading
-                        return const Center(child: CustomLoadingWidget());
-                      }
-                    },
-                  ),
-                  FutureBuilder<void>(
-                    future: Future.delayed(const Duration(seconds: 1)),
-                    builder: (context, snapshot) {
-                      if (snapshot.connectionState == ConnectionState.done) {
-                        // Check for data availability after the delay
-                        if (controller
-                            .corruptionReportsModelClosed.isNotEmpty) {
-                          // Data is available, show DateGroup
-                          return Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: DateGroup(
-                                list: controller.corruptionReportsModelClosed),
-                          );
-                        } else {
-                          // No data, show text
-                          return buildReportButton("የተዘጋ ጥቆማ የለም");
-                        }
-                      } else {
-                        // Still waiting for data, show loading
-                        return const Center(child: CustomLoadingWidget());
-                      }
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        floatingActionButton: Obx(
-          () => controller.allList.isEmpty
-              ? const SizedBox()
-              : buildCustomFAB(context),
-        ) // Add custom FAB
-        );
+          ),
+        ],
+      ),
+      floatingActionButton: buildCustomFAB(context), // Add custom FAB
+    );
   }
 
   Widget buildCustomFAB(BuildContext context) {

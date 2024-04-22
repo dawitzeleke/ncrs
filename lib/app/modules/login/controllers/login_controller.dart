@@ -47,7 +47,7 @@ class LoginController extends GetxController {
         },
       ),
     );
-
+    print(result);
     if (!result.hasException) {
       await handleLoginSuccess(result);
     } else {
