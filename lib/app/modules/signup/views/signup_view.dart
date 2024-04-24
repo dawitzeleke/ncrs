@@ -615,19 +615,24 @@ class HeaderContainer extends StatelessWidget {
 
         children: <Widget>[
 
-          Center(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 19.0),
 
-              child: Image.asset(
+            child: Center(
 
-            width: 30.h,
+                child: Image.asset(
 
-            height: 30.h,
+              width: 30.h,
 
-            Assets.images.logo2.path,
+              height: 30.h,
 
-            fit: BoxFit.contain,
+              Assets.images.logo2.path,
 
-          )),
+              fit: BoxFit.contain,
+
+            )),
+
+          ),
 
         ],
 

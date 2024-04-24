@@ -3,6 +3,7 @@ import 'package:ecis/app/common/appbar/customappbar.dart';
 
 import 'package:ecis/app/modules/logout/views/logout_view.dart';
 
+
 import 'package:ecis/app/routes/app_pages.dart';
 
 
@@ -119,13 +120,11 @@ class _MyOrderViewState extends State<SettingView> {
 
               ontaps: () {
 
-                // Get.toNamed(
+                Get.toNamed(
 
+                  Routes.HELP_PAGE,
 
-                //   Routes.HELP,
-
-
-                // );
+                );
 
               },
 
@@ -149,37 +148,7 @@ class _MyOrderViewState extends State<SettingView> {
 
               ontaps: () {
 
-                // Get.toNamed(Routes.ABOUT_US, arguments: {
-
-
-                //   "ConfigModel": controller.configurationClassModel
-
-
-                // });
-
-              },
-
-            ),
-
-
-            SizedBox(
-
-              height: 1.h,
-
-            ),
-
-
-            _buildSettingCard(
-
-              icon: Icons.message,
-
-              title: 'Contact us'.tr,
-
-              subtitle: 'Get in touch with us'.tr,
-
-              ontaps: () {
-
-                // Get.toNamed(Routes.CONTACT_US);
+                Get.toNamed(Routes.ABOUT_US);
 
               },
 
@@ -203,13 +172,7 @@ class _MyOrderViewState extends State<SettingView> {
 
               ontaps: () {
 
-                // Get.toNamed(Routes.TERMS_AND_CONDITIONS, arguments: {
-
-
-                //   "ConfigModel": controller.configurationClassModel
-
-
-                // });
+                Get.toNamed(Routes.TERMS_AND_CONDITIONS);
 
               },
 
@@ -233,13 +196,7 @@ class _MyOrderViewState extends State<SettingView> {
 
               ontaps: () {
 
-                // Get.toNamed(Routes.PRIVACY_POLICY, arguments: {
-
-
-                //   "ConfigModel": controller.configurationClassModel
-
-
-                // });
+                Get.toNamed(Routes.PRIVACY_POLICY);
 
               },
 

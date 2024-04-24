@@ -39,10 +39,14 @@ class GraphQLCommonApi {
 
         return result.data;
       } else {
-        print("API RESPONSE => CALLED ${result.exception}");
-        if (result.exception.toString().contains('JWTExpired')) {
-          final LogoutController logoutController = Get.put(LogoutController());
+        print("API RESPONSE => CALLED ${result.exception!.graphqlErrors}");
 
+        // Check for specific errors (JWT expired & Unauthenticated)
+        if (result.exception!.graphqlErrors
+            .toString()
+            .contains('Unauthenticated')) {
+          // Logout user if conditions met
+          final LogoutController logoutController = Get.put(LogoutController());
           logoutController.logout();
         }
       }
@@ -74,10 +78,15 @@ class GraphQLCommonApi {
 
         return result.data;
       } else {
-        print("API RESPONSE => CALLED ${result.exception}");
-        if (result.exception.toString().contains('JWTExpired')) {
-          final LogoutController logoutController = Get.put(LogoutController());
+        // Print error message
+        print("API RESPONSE => CALLED ${result.exception!.graphqlErrors}");
 
+        // Check for specific errors (JWT expired & Unauthenticated)
+        if (result.exception!.graphqlErrors
+            .toString()
+            .contains('Unauthenticated')) {
+          // Logout user if conditions met
+          final LogoutController logoutController = Get.put(LogoutController());
           logoutController.logout();
         }
       }

@@ -20,6 +20,10 @@ abstract class Routes {
   static const ACCOUNT = _Paths.ACCOUNT;
   static const CHANGE_PASSWORD = _Paths.CHANGE_PASSWORD;
   static const REMOVE_ACCOUNT = _Paths.REMOVE_ACCOUNT;
+  static const HELP_PAGE = _Paths.HELP_PAGE;
+  static const ABOUT_US = _Paths.ABOUT_US;
+  static const PRIVACY_POLICY = _Paths.PRIVACY_POLICY;
+  static const TERMS_AND_CONDITIONS = _Paths.TERMS_AND_CONDITIONS;
 }
 
 abstract class _Paths {
@@ -39,4 +43,8 @@ abstract class _Paths {
   static const ACCOUNT = '/account';
   static const CHANGE_PASSWORD = '/change-password';
   static const REMOVE_ACCOUNT = '/remove-account';
+  static const HELP_PAGE = '/help-page';
+  static const ABOUT_US = '/about-us';
+  static const PRIVACY_POLICY = '/privacy-policy';
+  static const TERMS_AND_CONDITIONS = '/terms-and-conditions';
 }

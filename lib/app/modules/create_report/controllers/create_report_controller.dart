@@ -79,7 +79,7 @@ class CreateReportController extends GetxController {
   final TextEditingController workplace = TextEditingController();
 
   final TextEditingController phone = TextEditingController();
-  final TextEditingController associated  = TextEditingController();
+  final TextEditingController associated = TextEditingController();
 
   var isCorrupation = false.obs;
 

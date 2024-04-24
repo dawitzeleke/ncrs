@@ -17,14 +17,14 @@ import 'package:sizer/sizer.dart';
 import '../controllers/change_password_controller.dart';
 
 class ChangePasswordView extends GetView<ChangePasswordController> {
-  const ChangePasswordView({Key? key}) : super(key: key);
+  const ChangePasswordView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
         routeName: null,
-        title: 'Change Pin'.tr,
+        title: 'Change Password'.tr,
         title2: '',
       ),
       body: buildChangepin(),

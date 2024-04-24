@@ -49,7 +49,7 @@ class MainTranslations extends Translations {
           "CLOSED": "CLOSED",
           "No report found": "No report found",
 
-//create a report  widgets
+          //create a report  widgets
           "Types of corruption": "Types of corruption",
           "your report will remain anonymous throw out the process":
               "your report will remain anonymous throw out the process",
@@ -135,7 +135,7 @@ class MainTranslations extends Translations {
           "Names and addresses of other associated parties to whom the suggestion of corruption applies":
               "Names and addresses of other associated parties to whom the suggestion of corruption applies",
 
-          // /ReportDetailView
+          // ReportDetailView
           "Report": "Report",
           "Status": "Status",
           "Your Report Status progress": "Your Report Status progress",
@@ -220,6 +220,10 @@ class MainTranslations extends Translations {
           "Too many notifications": "Too many notifications",
           "Difficulty using the app": "Difficulty using the app",
           "Other": "Other",
+
+          //help
+          "How to send a report": "How to send a report",
+          "How to follow a report status": "How to follow a report status",
         },
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -394,7 +398,7 @@ class MainTranslations extends Translations {
           "Change Language": "ቋንቋ ለውጥ",
           "Account": "መለያ",
           "Manage your Account": "መለያዎን ያስተዳድሩ",
-          "About us": "ስለ እና",
+          "About us": "ስለ እኛ",
           "Learn more about us": "ስለኛ የበለጠ ይወቁ",
           "Contact us": "ያግኙን",
           "Get in touch with us": "ከእኛ ጋር ይገናኙ",
@@ -445,6 +449,10 @@ class MainTranslations extends Translations {
           "Too many notifications": "በጣም ብዙ ማሳወቂያዎች",
           "Difficulty using the app": "መተግበሪያውን ለመጠቀም አስቸጋሪነት",
           "Other": "ሌላ",
+
+          //help
+          "How to send a report": "ሪፖርት እንዴት እንደሚላክ",
+          "How to follow a report status": "የሪፖርት ሁኔታን እንዴት መከተል እንደሚቻል",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
           //oromogna
