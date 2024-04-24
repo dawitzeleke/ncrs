@@ -16,7 +16,6 @@ import 'package:ecis/gen/assets.gen.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 
-import 'package:ecis/config/utils/validator_util.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

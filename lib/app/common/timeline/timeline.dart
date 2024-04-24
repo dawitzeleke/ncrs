@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_typing_uninitialized_variables
+
 import 'package:ecis/app/common/timeline/event_card.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +21,7 @@ class MyTimeLineTiles extends StatelessWidget {
     required this.eventchild,
   });
 
+  @override
   Widget build(BuildContext context) {
     Color primaryColor =
         isrejected == true ? CustomColors.darkRed : CustomColors.primery;

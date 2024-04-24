@@ -1,4 +1,4 @@
-// ignore_for_file: must_be_immutable
+// ignore_for_file: must_be_immutable, non_constant_identifier_names
 
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:flutter/material.dart';

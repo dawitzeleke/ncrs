@@ -171,7 +171,7 @@ class _MyOrderViewState extends State<SubTypeListView> {
                         const Spacer(),
                         Padding(
                           padding:
-                              EdgeInsets.all(8.0), // Padding around the icon
+                              const EdgeInsets.all(8.0), // Padding around the icon
                           child: Icon(
                             size: CustomSizes.hSize8 * 0.8,
                             Icons.arrow_circle_right_rounded,

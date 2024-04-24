@@ -17,6 +17,9 @@ abstract class Routes {
   static const OTP = _Paths.OTP;
   static const LOGOUT = _Paths.LOGOUT;
   static const REPORT_DETAIL = _Paths.REPORT_DETAIL;
+  static const ACCOUNT = _Paths.ACCOUNT;
+  static const CHANGE_PASSWORD = _Paths.CHANGE_PASSWORD;
+  static const REMOVE_ACCOUNT = _Paths.REMOVE_ACCOUNT;
 }
 
 abstract class _Paths {
@@ -33,4 +36,7 @@ abstract class _Paths {
   static const OTP = '/otp';
   static const LOGOUT = '/logout';
   static const REPORT_DETAIL = '/report-detail';
+  static const ACCOUNT = '/account';
+  static const CHANGE_PASSWORD = '/change-password';
+  static const REMOVE_ACCOUNT = '/remove-account';
 }

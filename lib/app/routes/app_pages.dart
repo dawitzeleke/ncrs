@@ -1,6 +1,14 @@
 import 'package:get/get.dart';
 
 
+import '../modules/account/bindings/account_binding.dart';
+
+import '../modules/account/views/account_view.dart.dart';
+
+import '../modules/change_password/bindings/change_password_binding.dart';
+
+import '../modules/change_password/views/change_password_view.dart';
+
 import '../modules/create_report/bindings/create_report_binding.dart';
 
 import '../modules/create_report/views/create_report_view.dart';
@@ -29,6 +37,9 @@ import '../modules/notification/bindings/notification_binding.dart';
 
 import '../modules/notification/views/notification_view.dart';
 
+import '../modules/remove_account/bindings/remove_account_binding.dart';
+
+import '../modules/remove_account/views/remove_account_view.dart';
 
 import '../modules/setting/bindings/setting_binding.dart';
 
@@ -156,6 +167,36 @@ class AppPages {
       page: () => LogoutView(),
 
       binding: LogoutBinding(),
+
+    ),
+
+    GetPage(
+
+      name: _Paths.ACCOUNT,
+
+      page: () => const AccountView(),
+
+      binding: AccountBinding(),
+
+    ),
+
+    GetPage(
+
+      name: _Paths.CHANGE_PASSWORD,
+
+      page: () => const ChangePasswordView(),
+
+      binding: ChangePasswordBinding(),
+
+    ),
+
+    GetPage(
+
+      name: _Paths.REMOVE_ACCOUNT,
+
+      page: () => RemoveAccountView(),
+
+      binding: RemoveAccountBinding(),
 
     ),
 

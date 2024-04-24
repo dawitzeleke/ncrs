@@ -199,6 +199,27 @@ class MainTranslations extends Translations {
           "Leave a rating and review": "Leave a rating and review",
           "Logout": "Logout",
           "Sign out of your account": "Sign out of your account",
+
+          //change password
+
+          "New Password": "New Password",
+          "Old Password": "Old Password",
+          "Confirm Password": "Confirm Password",
+          "Update Password": "Update Password",
+          "Change Password": "Change Password",
+          "Please enter your old Password and a new Password":
+              "Please enter your old Password and a new Password",
+
+          //remove accounts
+          "Remove Account": "Remove Account",
+          "Select the reason for deleting your account":
+              "Select the reason for deleting your account",
+          "No longer needed": "No longer needed",
+          "Privacy concern": "Privacy concern",
+          "Account security concerns": "Account security concerns",
+          "Too many notifications": "Too many notifications",
+          "Difficulty using the app": "Difficulty using the app",
+          "Other": "Other",
         },
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -371,7 +392,7 @@ class MainTranslations extends Translations {
 
           "Language": "ቋንቋ",
           "Change Language": "ቋንቋ ለውጥ",
-          "Account": "መለያ ቁልፍ",
+          "Account": "መለያ",
           "Manage your Account": "መለያዎን ያስተዳድሩ",
           "About us": "ስለ እና",
           "Learn more about us": "ስለኛ የበለጠ ይወቁ",
@@ -403,6 +424,27 @@ class MainTranslations extends Translations {
           "Settings": "ቅንብሮች",
 
           "No Notification Found": "ምንም አይነት ማሳወቂያ የለም።",
+
+          //change password
+
+          "New Password": "አዲስ የይለፍ ቃል",
+          "Old Password": "የድሮ የይለፍ ቃል",
+
+          "Update Password": "የይለፍ ቃል አዘምን",
+          "Change Password": "የሚስጥር ቁልፍ ይቀይሩ",
+          "Please enter your old Password and a new Password":
+              "የድሮ የይለፍ ቃልህን እና አዲስ የይለፍ ቃልህን አስገባ",
+
+          //remove accounts
+          "Remove Account": "መለያ አስወግድ",
+          "Select the reason for deleting your account":
+              "መለያዎን የሚሰርዙበትን ምክንያት ይምረጡ",
+          "No longer needed": "ከእንግዲህ አያስፈልግም",
+          "Privacy concern": "የግላዊነት ስጋት",
+          "Account security concerns": "የመለያ ደህንነት ስጋቶች",
+          "Too many notifications": "በጣም ብዙ ማሳወቂያዎች",
+          "Difficulty using the app": "መተግበሪያውን ለመጠቀም አስቸጋሪነት",
+          "Other": "ሌላ",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
           //oromogna
