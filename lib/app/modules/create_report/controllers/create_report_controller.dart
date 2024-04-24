@@ -231,7 +231,8 @@ class CreateReportController extends GetxController {
   }
 
   bool check() {
-    final isValid = complainFromKey.currentState!.saveAndValidate();
+    // Might not need final here
+    var isValid = complainFromKey.currentState!.validate();
 
     if (!isValid) {
       return false;
@@ -243,48 +244,45 @@ class CreateReportController extends GetxController {
     return true;
   }
 
+// Consider adding a comment explaining what report() does
+
   List<http.MultipartFile> docFiles = [];
 
   RxList<PlatformFile> selectedFile = <PlatformFile>[].obs;
 
   void report() async {
     networkStatus.value = NetworkStatus.LOADING;
-
     GraphQLClient client = graphQLConfiguration.clientToQuery();
 
     // Check if arrays are empty
 
     try {
-      docFiles = await uploadFilesDoc(selectedFile);
-
       if (docFiles != null) {
+        docFiles = await uploadFilesDoc(selectedFile);
         // Upload successful, proceed with sending the report
-        final result = await sendReportMutation(client, docFiles);
-        if (result.hasException) {
-          hasExceptions(result);
-        } else {
-          // Handle success
-
-          networkStatus.value = NetworkStatus.SUCCESS;
-
-          handleSuccess("Report Sent".tr);
-
-          // navigateToReports();
-        }
-      } else {
+      }
+      final result = await sendReportMutation(client, docFiles);
+      if (result.hasException) {
+        handleError(result.exception.toString());
+        print(result.exception);
         networkStatus.value = NetworkStatus.ERROR;
-        handleError("Error uploading document files".tr);
+        // hasExceptions(result);
+      } else {
+        // Handle success
 
-        // Upload failed, handle the error
+        networkStatus.value = NetworkStatus.SUCCESS;
+
+        handleSuccess("Report Sent".tr);
+
+        // navigateToReports();
       }
     } catch (e) {
+      networkStatus.value = NetworkStatus.ERROR;
       print(e);
 
       handleError("An unexpected error occurred. Please try again later.".tr);
 
       print("Error: An unexpected error occurred. Please try again later.");
-    } finally {
-      networkStatus.value = NetworkStatus.ERROR;
     }
   }
 
@@ -394,6 +392,7 @@ class CreateReportController extends GetxController {
 
   void hasExceptions(QueryResult<Object?> result) {
     if (result.exception is ResponseFormatException) {
+      networkStatus.value = NetworkStatus.ERROR;
       // Handle the non-JSON response (e.g., log it)
 
       final responseFormatException =
@@ -402,8 +401,8 @@ class CreateReportController extends GetxController {
       print('Non-JSON Response: ${responseFormatException.originalException}');
 
       handleError("Unexpected response from the server.".tr);
-      networkStatus.value = NetworkStatus.ERROR;
     } else if (result.exception is GraphQLError) {
+      networkStatus.value = NetworkStatus.ERROR;
       // Handle GraphQL errors
 
       final graphQLError = result.exception as GraphQLError;
@@ -411,7 +410,6 @@ class CreateReportController extends GetxController {
       print('GraphQL Error: ${graphQLError.message}');
 
       handleError("GraphQL Error: ${graphQLError.message}");
-      networkStatus.value = NetworkStatus.ERROR;
     }
   }
 }
