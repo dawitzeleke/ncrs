@@ -65,17 +65,15 @@ class _ItemFaqState extends State<ItemFaq> {
             SizedBox(
               width: CustomSizes.mp_w_4,
             ),
-            Expanded(
-              child: Text(
-                widget.title,
-                style: isExpanded
-                    ? GoogleFonts.poppins(
-                        color: CustomColors.primery,
-                        fontSize: CustomSizes.icon_size_4)
-                    : GoogleFonts.poppins(
-                        color: CustomColors.lightBlack,
-                        fontSize: CustomSizes.icon_size_4),
-              ),
+            Text(
+              widget.title,
+              style: isExpanded
+                  ? GoogleFonts.poppins(
+                      color: CustomColors.primery,
+                      fontSize: CustomSizes.icon_size_4)
+                  : GoogleFonts.poppins(
+                      color: CustomColors.lightBlack,
+                      fontSize: CustomSizes.icon_size_4),
             ),
             IconButton(
               onPressed: () {
@@ -139,11 +137,10 @@ class _ItemFaqState extends State<ItemFaq> {
   }
 
   buildAnswer() {
-    return Expanded(
-        child: Text(
+    return Text(
       widget.subtitle,
       style: GoogleFonts.poppins(
           color: CustomColors.lightBlack, fontSize: CustomSizes.icon_size_4),
-    ));
+    );
   }
 }
