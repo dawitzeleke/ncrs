@@ -69,7 +69,7 @@ class _MyOrderViewState extends State<HelpView> {
   ListView buildFaqList() {
     return ListView.separated(
       separatorBuilder: (context, index) => const Divider(
-        height: 1.0,
+        height: 2.0,
       ),
       itemCount: controller.data.length,
       itemBuilder: (context, index) {

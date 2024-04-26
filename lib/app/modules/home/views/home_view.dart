@@ -47,7 +47,7 @@ class _HomeViewState extends State<HomeView> {
       backgroundColor: CustomColors.white,
       appBar: CustomAppBar(
         title: 'Welcome'.tr,
-        title2: "NCCRS".tr,
+        title2: "".tr,
         logo: null,
         showActions: true,
         actionIcon: const Icon(

@@ -5,7 +5,7 @@ class MainTranslations extends Translations {
   Map<String, Map<String, String>> get keys => {
         'en_US': {
           //splash
-          "NCCRS 2024. All rights reserved": "NCRS 2024. All rights reserved",
+          "NCRS 2024. All rights reserved": "NCRS 2024. All rights reserved",
 
           //login
           "Phone number": "Phone number",
@@ -30,7 +30,7 @@ class MainTranslations extends Translations {
           "Welcome": "Welcome",
 
           "NCRS": "NCRS",
-          "National Corruption Crime Reporting System": "NCCRS",
+          "National Corruption Crime Reporting System": "NCRS",
           "Create Report": "Create Report",
           "Report Page": "Report Page",
           "Bribery related corruptions": "Bribery related corruptions",
@@ -255,8 +255,6 @@ class MainTranslations extends Translations {
 
           ///home
           "Welcome": "እንኳን ደህና መጡ ",
-
-          "NCRS": "እንኳን ወደ  NCRS በደህና መጡ",
 
           "NCRS": "ብሔራዊ የሙስና ወንጀል ጥቆማ ማዕከል",
           "Create Report": "ጥቆማ ይላኩ",

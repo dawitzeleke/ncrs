@@ -46,7 +46,7 @@ class AboutUsView extends GetView<AboutUsController> {
 
               ProfileHeader(
 
-                title: "NCCRS".tr,
+                title: "NCRS".tr,
 
                 subtitle: "National Corruption Crime Reporting System".tr,
 

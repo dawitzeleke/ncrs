@@ -5,6 +5,7 @@ import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:sizer/sizer.dart';
 
 class ItemFaq extends StatefulWidget {
   const ItemFaq({super.key, required this.title, required this.subtitle});
@@ -51,29 +52,30 @@ class _ItemFaqState extends State<ItemFaq> {
         });
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: CustomSizes.mp_w_6,
-          vertical: CustomSizes.mp_v_1,
-        ),
+        padding: const EdgeInsets.all(8.0),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0), // Padding around the icon
-              child: Icon(Icons.check_circle_outline,
-                  size: CustomSizes.hSize10 * 0.7, color: CustomColors.primery),
-            ),
+            Icon(Icons.receipt,
+                size: CustomSizes.hSize10 * 0.5, color: CustomColors.primery),
             SizedBox(
               width: CustomSizes.mp_w_4,
             ),
-            Text(
-              widget.title,
-              style: isExpanded
-                  ? GoogleFonts.poppins(
-                      color: CustomColors.primery,
-                      fontSize: CustomSizes.icon_size_4)
-                  : GoogleFonts.poppins(
-                      color: CustomColors.lightBlack,
-                      fontSize: CustomSizes.icon_size_4),
+            SizedBox(
+              width: 65.w,
+              child: Text(
+                widget.title,
+                style: isExpanded
+                    ? GoogleFonts.poppins(
+                        color: CustomColors.primery,
+                        fontSize: CustomSizes.icon_size_4)
+                    : GoogleFonts.poppins(
+                        color: CustomColors.lightBlack,
+                        fontSize: CustomSizes.icon_size_4),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 4,
+              ),
             ),
             IconButton(
               onPressed: () {
