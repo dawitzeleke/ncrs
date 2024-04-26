@@ -5,7 +5,7 @@ class MainTranslations extends Translations {
   Map<String, Map<String, String>> get keys => {
         'en_US': {
           //splash
-          "NCCRS 2024. All rights reserved": "NCCRS 2024. All rights reserved",
+          "NCCRS 2024. All rights reserved": "NCRS 2024. All rights reserved",
 
           //login
           "Phone number": "Phone number",
@@ -29,7 +29,7 @@ class MainTranslations extends Translations {
           ///home
           "Welcome": "Welcome",
 
-          "NCCRS": "NCCRS",
+          "NCRS": "NCRS",
           "National Corruption Crime Reporting System": "NCCRS",
           "Create Report": "Create Report",
           "Report Page": "Report Page",
@@ -232,9 +232,9 @@ class MainTranslations extends Translations {
         //አማርኛ
         'am': {
           //splash
-          "NCCRS 2024. All rights reserved": "NCCRS 2024. ሁሉም መብቶች የተጠበቁ ናቸው",
+          "NCRS 2024. All rights reserved": "NCRS 2024. ሁሉም መብቶች የተጠበቁ ናቸው",
 
-          //login
+          //መግቢያ
           "Phone number": "ስልክ ቁጥር",
           "Please enter your Phone Number": "እባክዎን ስልክ ቁጥርዎን ያስገቡ",
           "Invalid phone number": "የተሳሳተ ስልክ ቁጥር አስገብተዋል",
@@ -254,13 +254,13 @@ class MainTranslations extends Translations {
           "Already have an account ?": "ይህ መለያ ተመዝግቧል?",
 
           ///home
-          "Welcome": "እንኳን ወደ ",
+          "Welcome": "እንኳን ደህና መጡ ",
 
-          "NCCRS": "NCCRS ደህና መጡ",
+          "NCRS": "እንኳን ወደ  NCRS በደህና መጡ",
 
-          "FEACC": "ብሔራዊ የሙስና ወንጀል ጥቆማ ማዕከል",
+          "NCRS": "ብሔራዊ የሙስና ወንጀል ጥቆማ ማዕከል",
           "Create Report": "ጥቆማ ይላኩ",
-          "Report Page": "ሪፖርት ገጽ",
+          "Report Page": "የጥቆማ ገጽ",
           "Bribery related corruptions": "ከጉቦ ጋር በተያያዘ",
           "Power related corruption": "ከስልጣን ጋር በተያያዘ",
           "Committed treason related corruptions": "ከእምነት ማጉደል ጋር በተያያዘ",
@@ -274,12 +274,12 @@ class MainTranslations extends Translations {
           "Closed": "የተዘጋ",
           "IN PROGRESS": "በሂደት ላይ",
           "CLOSED": "የተዘጋ",
-          "No report found": "ምንም ሪፖርት አልተገኘም።",
+          "No report found": "ምንም ጥቆማ የለም።",
 
 //create a report  widgets
-          "Types of corruption": "የሙስና ዓይነቶች",
+          "Types of corruption": "የሙስና ወንጀል ዓይነቶችን ይምረጡ",
           "your report will remain anonymous throw out the process":
-              "በጠቆሙት ጥቆማ  ሂደት ላይ ማንነትዎችን በሚስጥር ይያዛል",
+              "በጠቆሙት ጥቆማ ላይ ማንነትዎችን በሚስጥር ይያዛል",
           "Select types of Corruptions": "የሙስና ዓይነቶችን ይምረጡ",
           "Abuse of power": "በስልጣን አላግባብ መገልገል ",
           "Trade with no authority": "በሌለው ስልጣን መነገድ",
@@ -295,29 +295,29 @@ class MainTranslations extends Translations {
           "Select list of Corruptions": "የሙስና ወንጀል ዝርዝርን ይምረጡ",
 
           //create a report  widgets
-          "State your report": "በሀተታ ይግለጹ",
+          "State your report": "ስለሚልኩት የሙስና ወንጀል መረጃዎችን ይሙሉ",
 
           "your Personal profile": "የእርስዎን የግል መረጃ ያስገቡ",
-          "First name": "የእርስዎ ስም",
-          "First Name is required": "የእርስዎ ስም ያስፈልጋል",
-          "Middle Name is required": "የአባት ስም ያስፈልጋል",
+          "First name": "የእርስዎን ስም ያስገቡ",
+          "First Name is required": "የእርስዎን ስም ያስገቡ",
+          "Middle Name is required": "የአባት ስም ያስገቡ",
 
-          "Middle name": "የአባት ስም",
-          "Last Name is require": "የአያት ስም አስፈላጊ ነው",
-          "last name": "የአያት ስም",
+          "Middle name": "የአባት ስም ያስገቡ",
+          "Last Name is require": "የአያት ስም ያስገቡ",
+          "last name": "የአያት ስም ስም ያስገቡ",
           "Submit Report": "ጥቆማ ይላኩ",
 
           "Make sure that what you are Reporting is a crime of corruption":
               "የጠቆሙት ጥቆማ ከሙስና ጋር የተያያዘ መሆኑን እርግጠኛ ነዎት?",
-          "Yes It is": "አወ እርግጠኛ ነኝ",
+          "Yes It is": "አዎ እርግጠኛ ነኝ",
           "I am not sure": "እርግጠኛ አይደለሁም",
           "Make sure that the information you indicate is not provided to any other party":
               "ያመለከቱት መረጃ ለሌላ አካል ከዚህ በፊት ያልተጠቆመ መሆኑን ያረጋግጡ",
-          "Not Referred": "ያልተላለፉ",
-          "Referred to judicial institutions": "ወደ ፍትህ ተቁማት የተላለፉ",
-          "Briefly write the information you Report": "ጥቆማዎን በግልጽ ሃተታ ይጻፉ",
+          "Not Referred": "ያልተላለፈ",
+          "Referred to judicial institutions": "ወደ ፍትህ ተቋማት የተላለፈ",
+          "Briefly write the information you Report": "ጥቆማዎትን በዝርዝር ይጻፉ",
           "Detail is required": "ዝርዝር አስፈላጊ ነው",
-          "Detail": "ዝርዝር",
+          "Detail": "በዝርዝር ይጻፉ",
           "The full name of the person directly concerned with the Report":
               "ጥቆማው በቀጥታ የሚመለክለተው ሰው ሙሉ ስም ",
           "Full Name is require": "ሙሉ ስም አስፈላጊ ነው",
@@ -353,7 +353,7 @@ class MainTranslations extends Translations {
 
           "Associated parties": "ሌሎች ተባባሪ አካላት",
           "Names and addresses of other associated parties to whom the suggestion of corruption applies":
-              "የሙስና ጥቆማ የሚመለከታቸዉ ሌሎች ተባባሪ አካላት ስምና አድራሻ",
+              "የሙስና ጥቆማ የሚመለከታቸዉ ሌሎች ተባባሪ አካላት ካሉ ስምና አድራሻ ይጻፉ",
 
           //lanaguage
           "Languages": "ቋንቋዎች",
@@ -366,33 +366,33 @@ class MainTranslations extends Translations {
           "Somali": "ሱማሊኛ",
 
           // /ReportDetailView
-          "Report": "ሪፖርት",
+          "Report": "ጥቆማ",
           "Status": "ሁኔታ",
-          "Your Report Status progress": "የሪፖርትህ ሁኔታ እድገት",
-          "Report Placed": "ሪፖርት ተቀምጧል",
-          "click here to view report": "ሪፖርት ለማየት እዚህ ይጫኑ",
+          "Your Report Status progress": "የጥቆማ ሁኔታ",
+          "Report Placed": " ጥቆማው ተቀምጧል",
+          "click here to view report": "ጥቆማ ለማየት እዚህ ይጫኑ",
           "The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia.":
-              "ጉዳዩ የኢትዮጵያ ፌደራላዊ ሥነ ምግባርና ፀረ ሙስና ኮሚሽን ደርሷል",
+              "ጥቆማው ሥነ ምግባርና ፀረ ሙስና ኮሚሽን ደርሷል",
           "It is being investigated whether the suggestion is a crime of corruption.":
               "ጥቆማው የሙስና ወንጀል ስለመሆኑ በማጣራት ላይ ነው።",
           "Cancel": "ሰርዝ",
-          "Upload": "ፋይል ስቀል",
+          "Upload": "መረጃ ያስቀምጡ",
 
-          "Report Detail": "ዝርዝር ዘገባ",
-          "Responsible person": "የተጠቆመበት ሰው",
-          "Institution name": "የተጠቆመበት ተቋሙ ስም",
+          "Report Detail": "የጥቆማ ዝርዝር",
+          "Responsible person": "ጥቆማ የቀረበበት ሰው ስም",
+          "Institution name": "ጥቆማ የቀረበበት ተቋም ስም",
           "Description": "ዝርዝር መግለጫ",
-          "Case number": "የጉዳይ ቁጥር",
+          "Case number": "የጥቆማ መለያ ቁጥር",
 
           "The suggestion reached the Ministry of Justice A decision has been made.":
-              "ጥቆማው ፍትህ ሚኒስቴር ደርሶውሳኔ ተሰጥቶበታል።",
+              "ጥቆማው ፍትህ ሚኒስቴር ደርሶ  ውሳኔ ተሰጥቶበታል።",
           "Thank you for your Report.": "ስለ ሰጡን ጥቆማ እናመሰግናለን",
           "The suggestion has been received by the Ethiopian Federal Police and is under investigation.":
               "ጥቆማው የኢትዮጵያ ፌደራል ፖሊስ ደርሶ በምርመራ ላይ ነው።",
 
           //logout
           "Log out": "ዘግተህ ውጣ",
-          "Are you sure you want to log out?": "እርግጠኛ ነህ ዘግተህ መውጣት ትፈልጋለህ?",
+          "Are you sure you want to log out?": "እርግጠኛ ነዎት ዘግተው መውጣት ይፈልጋሉ?",
           "cancel": "ሰርዝ",
           "ok": "እሺ",
 
@@ -409,8 +409,8 @@ class MainTranslations extends Translations {
           "Privacy Policy": "የግላዊነት ፖሊሲ",
           "View our privacy policy": "የግላዊነት ውሉን ይመልከቱ",
           "Rate us": "ይመዝኑን",
-          "Leave a rating and review": "ደረጃ ይተዉ እና ይገምግሙ",
-          "Logout": "ውጣ",
+          "Leave a rating and review": "ደረጃ ይስጡ",
+          "Logout": "ይውጡ",
           "Sign out of your account": "ከመለያዎ ይውጡ",
 
           //Account
@@ -418,13 +418,13 @@ class MainTranslations extends Translations {
           "Account Status": "የመለያ ሁኔታ",
           "Profile": "ግለ ታሪክ",
           "Change Pin": "የይለፍ ቃል ይቀይሩ",
-          "Remove Acccount": "መለያ ያስወግዱ",
+          "Remove Acccount": "መለያ ያጥፉ",
 
           //help
           "Help": "እገዛ",
           "Read the FAQs": "የሚጠየቁ ጥያቄዎችን ያንብቡ",
           //Notifications
-          "You have no notifications": "የአሳውቁኝ መልዕክት አልደረስዎትም",
+          "You have no notifications": "የአሳውቁኝ መልዕክት የለዎትም",
           "Notification": "ማሳወቂያ",
           "my": "የእኔ",
           "Settings": "ቅንብሮች",
@@ -434,12 +434,12 @@ class MainTranslations extends Translations {
           //change password
 
           "New Password": "አዲስ የይለፍ ቃል",
-          "Old Password": "የድሮ የይለፍ ቃል",
+          "Old Password": "ነባር የይለፍ ቃል",
 
-          "Update Password": "የይለፍ ቃል አዘምን",
+          "Update Password": "የይለፍ ቃል ይቀይሩ",
           "Change Password": "የሚስጥር ቁልፍ ይቀይሩ",
           "Please enter your old Password and a new Password":
-              "የድሮ የይለፍ ቃልህን እና አዲስ የይለፍ ቃልህን አስገባ",
+              "ነባር እና አዲስ የይለፍ ቃልዎን ያስገቡ",
 
           //remove accounts
           "Remove Account": "መለያ አስወግድ",
@@ -447,14 +447,14 @@ class MainTranslations extends Translations {
               "መለያዎን የሚሰርዙበትን ምክንያት ይምረጡ",
           "No longer needed": "ከእንግዲህ አያስፈልግም",
           "Privacy concern": "የግላዊነት ስጋት",
-          "Account security concerns": "የመለያ ደህንነት ስጋቶች",
-          "Too many notifications": "በጣም ብዙ ማሳወቂያዎች",
-          "Difficulty using the app": "መተግበሪያውን ለመጠቀም አስቸጋሪነት",
-          "Other": "ሌላ",
+          "Account security concerns": "በደህንነት ስጋቶች ምክንያት",
+          "Too many notifications": "በጣም ብዙ ማሳወቂያዎች ስለሚመጡ",
+          "Difficulty using the app": "መተግበሪያውን ለመጠቀም አስቸጋሪነት ስለሆነ",
+          "Other": "ሌሎች ምክንያቶች",
 
           //help
-          "How to send a report": "ሪፖርት እንዴት እንደሚላክ",
-          "How to follow a report status": "የሪፖርት ሁኔታን እንዴት መከተል እንደሚቻል",
+          "How to send a report": "ጥቆማ እንዴት እንደሚላክ",
+          "How to follow a report status": "የጥቆማ ሁኔታን እንዴት መከታተል እንደሚቻል",
 
           /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
           //oromogna

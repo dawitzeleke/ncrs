@@ -46,9 +46,9 @@ class AboutUsView extends GetView<AboutUsController> {
 
               ProfileHeader(
 
-                title: "NCCRS",
+                title: "NCCRS".tr,
 
-                subtitle: "",
+                subtitle: "National Corruption Crime Reporting System".tr,
 
                 actions: <Widget>[
 
@@ -192,9 +192,9 @@ class UserInfo extends StatelessWidget {
 
             alignment: Alignment.topLeft,
 
-            child: const Text(
+            child: Text(
 
-              "Informations",
+              "Informations".tr,
 
               style: TextStyle(
 
@@ -250,7 +250,7 @@ class UserInfo extends StatelessWidget {
 
                             title: Text(
 
-                              "Location",
+                              "Location".tr,
 
                               style: GoogleFonts.poppins(
 
@@ -290,7 +290,7 @@ class UserInfo extends StatelessWidget {
 
                             title: Text(
 
-                              "Email",
+                              "Email".tr,
 
                               style: GoogleFonts.poppins(
 
@@ -330,7 +330,7 @@ class UserInfo extends StatelessWidget {
 
                             title: Text(
 
-                              "Phone",
+                              "Phone".tr,
 
                               style: GoogleFonts.poppins(
 
@@ -370,7 +370,7 @@ class UserInfo extends StatelessWidget {
 
                             title: Text(
 
-                              "About us",
+                              "About us".tr,
 
                               style: GoogleFonts.poppins(
 
