@@ -5,7 +5,7 @@ class MainTranslations extends Translations {
   Map<String, Map<String, String>> get keys => {
         'en_US': {
           //splash
-          "FEAC 2024. All rights reserved": "FEACC 2024. All rights reserved",
+          "NCCRS 2024. All rights reserved": "NCCRS 2024. All rights reserved",
 
           //login
           "Phone number": "Phone number",
@@ -23,6 +23,7 @@ class MainTranslations extends Translations {
           "Sign up": "Sign up",
           "Confrim Password": "Confrim Password",
           "Sign in": "Sign in",
+          "Full Name": "Full Name",
           "Already have an account ?": "Already have an account ?",
 
           ///home
@@ -231,7 +232,7 @@ class MainTranslations extends Translations {
         //አማርኛ
         'am': {
           //splash
-          "FEACC 2024. All rights reserved": "FEACC 2024. ሁሉም መብቶች የተጠበቁ ናቸው",
+          "NCCRS 2024. All rights reserved": "NCCRS 2024. ሁሉም መብቶች የተጠበቁ ናቸው",
 
           //login
           "Phone number": "ስልክ ቁጥር",
@@ -249,6 +250,7 @@ class MainTranslations extends Translations {
           "Sign up": "ይመዝገቡ",
           "Confirm Password": "የይለፍ ቃል ያረጋግጡ",
           "Sign in": "ይግቡ",
+          "Full Name": "ሙሉ ስም",
           "Already have an account ?": "ይህ መለያ ተመዝግቧል?",
 
           ///home
@@ -257,7 +259,7 @@ class MainTranslations extends Translations {
           "NCCRS": "NCCRS ደህና መጡ",
 
           "FEACC": "ብሔራዊ የሙስና ወንጀል ጥቆማ ማዕከል",
-          "Create Report": "ሪፖርት ይላኩ",
+          "Create Report": "ጥቆማ ይላኩ",
           "Report Page": "ሪፖርት ገጽ",
           "Bribery related corruptions": "ከጉቦ ጋር በተያያዘ",
           "Power related corruption": "ከስልጣን ጋር በተያያዘ",
@@ -303,7 +305,7 @@ class MainTranslations extends Translations {
           "Middle name": "የአባት ስም",
           "Last Name is require": "የአያት ስም አስፈላጊ ነው",
           "last name": "የአያት ስም",
-          "Submit Report": "ሪፖርት ይላኩ",
+          "Submit Report": "ጥቆማ ይላኩ",
 
           "Make sure that what you are Reporting is a crime of corruption":
               "የጠቆሙት ጥቆማ ከሙስና ጋር የተያያዘ መሆኑን እርግጠኛ ነዎት?",
@@ -335,11 +337,11 @@ class MainTranslations extends Translations {
           "evidence is required": "ማስረጃ ግደታ ነው",
           "Evidence": "ማስረጃ",
           "If there are documents that will help the commission":
-              "ኮሚችኑን የሚጠቅሙ ሰነዶች ካሉ",
+              "ኮሚሽኑን የሚጠቅሙ ሰነዶች ካሉ",
           "Yes": "አወ",
           "No": "አይ",
           "Upload limited to 5 files": "መጫን የሚቻለው እስከ 5 ፋይል ብቻ ነው",
-          "Click to Upload": "ፋይል ይጫኑ",
+          "Click to Upload": "ማስረጃ ይጫኑ",
           "Note info:": "ጠቃሚ መረጃ:",
           "You can send videos, images, audio, files, PDFs, and documents.":
               "የቪድዮ፣ የምስል፣የድምጽ እና የPDF ፋይሎችን መላክ ይችላሉ",

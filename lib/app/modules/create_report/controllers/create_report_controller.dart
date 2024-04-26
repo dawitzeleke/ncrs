@@ -290,7 +290,8 @@ class CreateReportController extends GetxController {
     AppToasts.showError(errorMessage);
   }
 
-  void handleSuccess(String successMessage) {
+  void handleSuccess(String successMessage) async {
+    Get.find<HomeController>().fetchReports();
     firstName.clear();
     middleName.clear();
     lastName.clear();
@@ -300,12 +301,15 @@ class CreateReportController extends GetxController {
     address.clear();
     workplace.clear();
     phone.clear();
-
+    docFiles.clear();
+    selectedFile.clear();
     AppToasts.showSuccess(successMessage);
+    await Get.offNamed(Routes.MAIN_PAGE);
 
-    Get.find<HomeController>().fetchReports();
-
-    Get.toNamed(Routes.MAIN_PAGE);
+    if (complainFromKey.currentState != null) {
+      complainFromKey.currentState!
+          .reset(); // Assuming your form has a GlobalKey
+    }
   }
 
   Future<QueryResult> sendReportMutation(

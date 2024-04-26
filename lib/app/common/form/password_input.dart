@@ -65,8 +65,11 @@ class _TextInputLoginState extends State<Passwordinput> {
       children: [
         TextFormField(
           inputFormatters: [
-            FilteringTextInputFormatter.deny(RegExp(r'\s')), // Deny spaces
+            if (widget.isPassword)
+              FilteringTextInputFormatter.deny(
+                  RegExp(r'\s')), // Deny spaces only if isPassword is true
           ],
+
           maxLength: widget.maxLength,
           cursorColor: CustomColors.primery,
           controller: widget.controller,

@@ -155,23 +155,29 @@ class _MyOrderViewState extends State<SubTypeListView> {
                           padding: const EdgeInsets.all(
                               8.0), // Padding around the icon
                           child: Icon(
-                            Icons.check_circle_outline,
+                            Icons.receipt,
                             size: CustomSizes.hSize8 * 0.8,
-                            color: CustomColors.primery.withOpacity(0.4),
+                            color: CustomColors.primery.withOpacity(0.7),
                           ),
                         ),
-                        Text(
-                          widget.cardTexts[index].name,
-                          style: GoogleFonts.poppins(
-                            fontSize: 13.sp,
-                            color: CustomColors.black,
+                        SizedBox(
+                          width: 65.w,
+                          child: Text(
+                            widget.cardTexts[index].name,
+                            style: GoogleFonts.poppins(
+                              fontSize: 13.sp,
+                              color: CustomColors.black,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
+                            textAlign:
+                                TextAlign.start, // Align text to the left
                           ),
-                          textAlign: TextAlign.start, // Align text to the left
                         ),
                         const Spacer(),
                         Padding(
-                          padding:
-                              const EdgeInsets.all(8.0), // Padding around the icon
+                          padding: const EdgeInsets.all(
+                              8.0), // Padding around the icon
                           child: Icon(
                             size: CustomSizes.hSize8 * 0.8,
                             Icons.arrow_circle_right_rounded,
