@@ -24,6 +24,7 @@ abstract class Routes {
   static const ABOUT_US = _Paths.ABOUT_US;
   static const PRIVACY_POLICY = _Paths.PRIVACY_POLICY;
   static const TERMS_AND_CONDITIONS = _Paths.TERMS_AND_CONDITIONS;
+  static const TRIP_DETAIL = _Paths.TRIP_DETAIL;
 }
 
 abstract class _Paths {
@@ -47,4 +48,5 @@ abstract class _Paths {
   static const ABOUT_US = '/about-us';
   static const PRIVACY_POLICY = '/privacy-policy';
   static const TERMS_AND_CONDITIONS = '/terms-and-conditions';
+  static const TRIP_DETAIL = '/trip-detail';
 }

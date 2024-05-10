@@ -248,7 +248,6 @@ class SignupView extends GetView<SignupController> {
             text: "Already have an account ?".tr,
             style: GoogleFonts.robotoSerif(
               color: CustomColors.black,
-              letterSpacing: 10,
               fontSize: CustomSizes.font_12,
               fontWeight: FontWeight.w600,
             ),

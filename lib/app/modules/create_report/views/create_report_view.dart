@@ -145,9 +145,9 @@ class CreateReportView extends GetView<CreateReportController> {
                                   FilteringTextInputFormatter.deny(
                                       RegExp('[0-9]')),
                                 ],
-                                labelText: "last name".tr,
+                                labelText: "Last name".tr,
                                 controller: controller.lastName,
-                                hint: 'last name'.tr,
+                                hint: 'Last name'.tr,
                                 showClearButton: false,
                                 autoFocus: false,
                                 onChanged: (value) {},
@@ -478,9 +478,9 @@ class CreateReportView extends GetView<CreateReportController> {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   SizedBox(
-                                    width: 57.w,
+                                    width: 65.w,
                                     child: Text(
-                                      'Indicate where the commission can find physical and documentary or digital evidence'
+                                      'Indicate where the commission can find physical and documented evidence'
                                           .tr,
                                       style: GoogleFonts.poppins(
                                         color: CustomColors.primery,
