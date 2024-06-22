@@ -49,11 +49,14 @@ class MainTranslations extends Translations {
           "IN PROGRESS": "IN PROGRESS",
           "CLOSED": "CLOSED",
           "No report found": "No report found",
+          "There are no pending Report": "There are no pending Report",
+          "There are no Inprogress Report": "There are no Inprogress Report",
+          "There are no closed Report": "There are no closed Report",
 
           //create a report  widgets
           "Types of corruption": "Types of corruption",
-          "your report will remain anonymous throw out the process":
-              "your report will remain anonymous throw out the process",
+          "your report will remain anonymous throughout  the process":
+              "your report will remain anonymous throughout the process",
           "Select types of Corruptions": "Select types of Corruptions",
           "Abuse of power": "Abuse of power",
           "Trade with no authority": "Trade with no authority",
@@ -67,10 +70,57 @@ class MainTranslations extends Translations {
           "According to the Proclamation No. 881/2007 issued to regulate the crimes of corruption, the list of the provisions of the crime of corruption:-":
               "According to the Proclamation No. 881/2007 issued to regulate the crimes of corruption, the list of the provisions of the crime of corruption:-",
           "Help Page": "Help Page",
+          "1. Abuse of power (Article 9),": "1. Abuse of power (Article 9),",
+          "2. Accepting bribes (Article 10);":
+              "2. Accepting bribes (Article 10);",
+          "3. Receiving undue advantage (Article 11),":
+              "3. Receiving undue advantage (Article 11),",
+          "4. Crimes of accepting bribes committed by influential elders and others (Article 12),":
+              "4. Crimes of accepting bribes committed by influential elders and others (Article 12),",
+          "5. Directing the work of a government or public organization in an unauthorized manner (Article 13),":
+              "5. Directing the work of a government or public organization in an unauthorized manner (Article 13),",
+          "6. Misappropriation of entrusted property (Article 14),":
+              "6. Misappropriation of entrusted property (Article 14),",
+          "7. Crimes of theft and concealment in the course of employment (Article 15)":
+              "7. Crimes of theft and concealment in the course of employment (Article 15)",
+          "8. Acting under false authority (Article 16),":
+              "8. Acting under false authority (Article 16),",
+          "9. Illegal assembly or incitement (Article 17),":
+              "9. Illegal assembly or incitement (Article 17),",
+          "10. Evading legal issues (Article 18),":
+              "10. Evading legal issues (Article 18),",
+          "11. Acquiring valuable things without payment or at an insufficient price (Article 19),":
+              "11. Acquiring valuable things without payment or at an insufficient price (Article 19),",
+          "12. Granting or denying permission illegally (Article 20)":
+              "12. Granting or denying permission illegally (Article 20)",
+          "13. Laundering of property or money of unknown origin (Article 21),":
+              "13. Laundering of property or money of unknown origin (Article 21),",
+          "14. Disclosing work secrets (Article 22),":
+              "14. Disclosing work secrets (Article 22),",
+          "15. Presenting money or property found in crime as legal and aiding in the crime (Article 33),":
+              "15. Presenting money or property found in crime as legal and aiding in the crime (Article 33),",
+          "16. Destroying or damaging documents of a government or public organization (Article 24),":
+              "16. Destroying or damaging documents of a government or public organization (Article 24),",
+          "17. Giving bribes or undue advantage (Article 25),":
+              "17. Giving bribes or undue advantage (Article 25),",
+          "18. Providing valuable things without payment or at an insufficient price (Article 26),":
+              "18. Providing valuable things without payment or at an insufficient price (Article 26),",
+          "19. Acceptance (Article 27),": "19. Acceptance (Article 27),",
+          "20. Using non-existent authority (Article 28),":
+              "20. Using non-existent authority (Article 28),",
+          "21. Acting in personal interest (Article 29),":
+              "21. Acting in personal interest (Article 29),",
+          "22. Giving preferential treatment in elections (Article 30),":
+              "22. Giving preferential treatment in elections (Article 30),",
+          "23. Severe faith betrayal (Article 31),":
+              "23. Severe faith betrayal (Article 31),",
+          "24. Severe negligence (Article 32),":
+              "24. Severe negligence (Article 32),",
+          "25. Presenting money or property found in crime as legal and aiding in the crime (Article 33),":
+              "25. Presenting money or property found in crime as legal and aiding in the crime (Article 33),",
+
           "List of corruptions": "List of corruptions",
           "Select list of Corruptions": "Select list of Corruptions",
-          "'your report will remain anonymous throw out the process":
-              "'your report will remain anonymous throw out the process",
 
           //create a report  widgets
           "State your report": "State your report",
@@ -110,8 +160,8 @@ class MainTranslations extends Translations {
           "Workplace/Institution": "Workplace/Institution",
           "phone number is required": "phone number is required",
 
-          "Indicate where the commission can find physical and documentary or digital evidence":
-              "Indicate where the commission can find physical and documentary or digital evidence",
+          "Indicate where the commission can find physical and documented or digital evidence":
+              "Indicate where the commission can find physical and documented or digital evidence",
           "I know": "I know",
           "I do not know": "I do not know",
           "evidence is required": "evidence is required",
@@ -274,9 +324,13 @@ class MainTranslations extends Translations {
           "CLOSED": "የተዘጋ",
           "No report found": "ምንም ጥቆማ የለም።",
 
+          "There are no pending Report": "በመጠባበቅ ላይ ያለ ጥቆማ የለም",
+          "There are no Inprogress Report": "የሂደት ላይ ያለ ጥቆማ የለም",
+          "There are no closed Report": "የተዘጋ ላይ ያለ ጥቆማ የለም",
+
 //create a report  widgets
           "Types of corruption": "የሙስና ወንጀል ዓይነቶችን ይምረጡ",
-          "your report will remain anonymous throw out the process":
+          "your report will remain anonymous throughout the process":
               "በጠቆሙት ጥቆማ ላይ ማንነትዎችን በሚስጥር ይያዛል",
           "Select types of Corruptions": "የሙስና ዓይነቶችን ይምረጡ",
           "Abuse of power": "በስልጣን አላግባብ መገልገል ",
@@ -285,10 +339,57 @@ class MainTranslations extends Translations {
           "Use of power with no authority": "በሌለው ስልጣን መጠቀም ",
           "working in an unfavorable manner": "ስራን በማያመች አኳኋን መምራት ",
           "Improper licensing/approval": "ያለአግባብ ፈቃድ መስጠት/ማፅደቅ ",
-
+//help page
           "According to the Proclamation No. 881/2007 issued to regulate the crimes of corruption, the list of the provisions of the crime of corruption:-":
               "የሙስና ወንጀሎችን ለመደንገግ በወጣው አዋጅ ቁጥር 881/2007 መሰረት የሙስና ወንጀል ድንጋጌዎች ዝርዝር ፡-",
           "Help Page": "የእገዛ ገጽ",
+          "1. Abuse of power (Article 9),": "1.	በስልጣን አላግባብ መገልገል (አንቀፅ 9)፣",
+          "2. Accepting bribes (Article 10);": "2.	ጉቦ መቀበል (አንቀፅ 10)፣",
+          "3. Receiving undue advantage (Article 11),":
+              "3.	የማይገባ ጥቅም መቀበል (አንቀፅ 11)፣",
+          "4. Crimes of accepting bribes committed by influential elders and others (Article 12),":
+              "4.	አስታራቂ ሽማግሌዎችና ሌሎች ሰዎች የሚፈፅሙት ጉቦ የመቀበል ወንጀል (አንቀፅ 12)፣",
+          "5. Directing the work of a government or public organization in an unauthorized manner (Article 13),":
+              "5.	የመንግስት ወይም የህዝባዊ ድርጅት ስራን በማያመች አኳኋን መምራት (አንቀፅ 13)፣",
+          "6. Misappropriation of entrusted property (Article 14),":
+              "6.	አደራ በተሰጠው ዕቃ አላግባብ ማዘዝ (አንቀፅ 14)፣",
+          "7. Crimes of theft and concealment in the course of employment (Article 15),":
+              "7.	በስራ ተግባር የሚፈፀም የመውሰድና የመሰወር ወንጀል (አንቀፅ 15)፣",
+          "8. Acting under false authority (Article 16),":
+              "8.	በሌለው ስልጣን መነገድ (አንቀፅ 16)፣",
+          "9. Illegal assembly or incitement (Article 17),":
+              "9.	በህገወጥ መንገድ መሰብሰብ ወይም ማስረከብ (አንቀፅ 17)፣",
+          "10. Evading legal issues (Article 18),":
+              "10.	ያላአግባብ ጉዳይን ማጓተት (አንቀፅ 18)፣",
+          "11. Acquiring valuable things without payment or at an insufficient price (Article 19),":
+              "11.	ዋጋ ያለውን ነገር ያለክፍያ ወይም ያለበቂ ክፍያ ማግኘት (አንቀፅ 19)፣",
+          "12. Granting or denying permission illegally (Article 20),":
+              "12.	ያላግባብ ፈቃድ መስጠት ወይም ማፅደቅ (አንቀፅ 20)፣",
+          "13. Laundering of property or money of unknown origin (Article 21),":
+              "13.	ምንጩ ያልታወቀ ንብረት ወይም ገንዘብ ማፍራት (አንቀፅ 21)፣",
+          "14. Disclosing work secrets (Article 22),":
+              "14.	የስራ ሚስጥርን መግለፅ (አንቀፅ 22)፣",
+          "15. Presenting money or property found in crime as legal and aiding in the crime (Article 33),":
+              "15.	በሙስና ወንጀል የተገኘን ገንዘብ ወይም ንብረት ህጋዊ አስመስሎ ማቅረብና በወንጀሉ መርዳት (አንቀፅ 33)፣",
+          "16. Destroying or damaging documents of a government or public organization (Article 24),":
+              "16.	መንግስታዊ ወይም የህዝባዊ ድርጅት ሰነዶችን ማጥፋት ወይም ጉዳት ማድረስ (አንቀፅ 24)፣",
+          "17. Giving bribes or undue advantage (Article 25),":
+              "17.	ጉቦ ወይም ተገቢ ያልሆነ ጥቅም መስጠት (አንቀፅ 25)፣",
+          "18. Providing valuable things without payment or at an insufficient price (Article 26),":
+              "18.	ዋጋ ያለውን ነገር ያለክፍያ ወይም ያለበቂ ክፍያ መስጠት (አንቀፅ 26)፣",
+          "19. Acceptance (Article 27),": "19.	ማቀባበል (አንቀፅ 27)፣ ",
+          "20. Using non-existent authority (Article 28),":
+              "20.	በሌለው ስልጣን መጠቀም (አንቀፅ 28)፣",
+          "21. Acting in personal interest (Article 29),":
+              "21.	በግል ተሰሚነት መነገድ (አንቀፅ 29)፣",
+          "22. Giving preferential treatment in elections (Article 30),":
+              "22.	በምርጫ ለይ የሚሰጥ መደለያ (አንቀፅ 30)፣",
+          "23. Severe faith betrayal (Article 31),":
+              "23.	ከባድ እምነት ማጉደል (አንቀፅ 31)፣",
+          "24. Severe negligence (Article 32),": "24.	ከባድ አታላይነት (አንቀፅ 32)፣",
+          "25. Presenting money or property found in crime as legal and aiding in the crime (Article 33),":
+              "25.	በሙስና ወንጀል የተገኘን ገንዘብ ወይም ንብረት ህጋዊ አስመስሎ ማቅረብና በወንጀሉ መርዳት (አንቀፅ 33)፣",
+
           "List of corruptions": "የሙስና ወንጀሎች ዝርዝር",
           "Select list of Corruptions": "የሙስና ወንጀል ዝርዝርን ይምረጡ",
 
@@ -328,7 +429,7 @@ class MainTranslations extends Translations {
           "Workplace/Institution": "የስራ ቦታ/ ተቋም",
           "phone number is required": "ስልክ ቁጥር አስፈላጊ ነው",
 
-          "Indicate where the commission can find physical and documentary or digital evidence":
+          "Indicate where the commission can find physical and documented evidence":
               "ኮሚሽኑ የአካል እንዲሁም የሰነድ እና የዲጂታል ማስረጃ የሚያገኙበትን ይጠቁሙ ",
           "I know": "አውቃለሁ",
           "I do not know": "አላውቅም",
@@ -445,7 +546,7 @@ class MainTranslations extends Translations {
               "መለያዎን የሚሰርዙበትን ምክንያት ይምረጡ",
           "No longer needed": "ከእንግዲህ አያስፈልግም",
           "Privacy concern": "የግላዊነት ስጋት",
-          "Account security concerns": "በደህንነት ስጋቶች ምክንያት",
+          "Account security concerns": "በደህ`ንነት ስጋቶች ምክንያት",
           "Too many notifications": "በጣም ብዙ ማሳወቂያዎች ስለሚመጡ",
           "Difficulty using the app": "መተግበሪያውን ለመጠቀም አስቸጋሪነት ስለሆነ",
           "Other": "ሌሎች ምክንያቶች",
@@ -458,8 +559,6 @@ class MainTranslations extends Translations {
           //oromogna
         },
         'or': {
-          "ETPoliceApp": "Hirmaannaa Lammii",
-
           //Afaan Oromoo
           //Afaan Oromoo
 
@@ -499,10 +598,23 @@ class MainTranslations extends Translations {
 
           "Other crimes of corruption": "Yakkoota malaamaltummaa biroo",
 
+          "PENDING": "Eeggannoo keessa",
+          "Pending": "Eeggannoo keessa",
+
+          "In progress": "Itti fufaa jira",
+          "Closed": "Cufame",
+          "IN PROGRESS": "Itti fufaa jira",
+          "CLOSED": "Cufame",
+          "No report found": "Gabaasni tokkollee hin argamne.",
+
+          "There are no pending Report": "Gabaasni eeggamaa hin jiru",
+          "There are no Inprogress Report": "Gabaasni itti fufaa hin jiru",
+          "There are no closed Report": "Gabaasni cufame hin jiru",
+
 //create a report  widgets
           "Types of corruption": "Gosoota malaammaltummaa",
-          "your report will remain anonymous throw out the process":
-              "ሪፖርቱ ማንነቱ ሳይታወቅ ይቀራል",
+          "your report will remain anonymous throughout the process":
+              "Gabaasa keessan keessatti maqaa keessan hin ibsamu",
           "Select types of Corruptions": "Gosoota malaammaltummaa filadhaa",
           "Abuse of power": "Aangoo seeraan ala fayyadamuu",
           "Trade with no authority": "Aangoo hin jirren gurguruu",
@@ -522,7 +634,8 @@ class MainTranslations extends Translations {
 
           //create a report  widgets
           "State your report": "Gabaasa keessan ibsaa",
-
+          "Make sure that what you are Reporting is a crime of corruption":
+              "Isin gabaastan keessatti malaammaltummaan wal qabatee akka ta'e mirkaneessaa",
           "your Personal profile": "Odeeffannoo Dhunfaa Keessan",
           "First name": "Maqaa",
           "First Name is required": "Maqaan barbaachisaa dha",
@@ -530,6 +643,8 @@ class MainTranslations extends Translations {
           "Middle name": "Maqaa Abbaa",
           "Last Name is require": "Maqaan Akaakayyuu barbaachisaa dha",
           "last name": "Maqaa Akaakayyuu",
+          "Yes It is": "Eeyyee, isa dha",
+          "I am not sure": "Ani mirkaneessa hin qabu",
           "Referred to judicial institutions":
               "Dhaabbataa qaamolee haqaaf gabaafameera",
           "Briefly write the information you Report": "የሚጠቁሙትን መረጃ በአጭሩ ይጻፉ",
@@ -543,8 +658,6 @@ class MainTranslations extends Translations {
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         'ti': {},
         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        'so': {
-          "ETPoliceApp": "Xogta Bulshada",
-        },
+        'so': {},
       };
 }

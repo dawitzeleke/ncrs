@@ -74,7 +74,7 @@ class CreateReportView extends GetView<CreateReportController> {
                         SizedBox(
                           width: 85.w,
                           child: Text(
-                            'your report will remain anonymous throw out the process'
+                            'your report will remain anonymous throughout the process'
                                 .tr,
                             style: GoogleFonts.poppins(
                               color: CustomColors.grey,
@@ -145,9 +145,9 @@ class CreateReportView extends GetView<CreateReportController> {
                                   FilteringTextInputFormatter.deny(
                                       RegExp('[0-9]')),
                                 ],
-                                labelText: "Last name".tr,
+                                labelText: "last name".tr,
                                 controller: controller.lastName,
-                                hint: 'Last name'.tr,
+                                hint: 'last name'.tr,
                                 showClearButton: false,
                                 autoFocus: false,
                                 onChanged: (value) {},

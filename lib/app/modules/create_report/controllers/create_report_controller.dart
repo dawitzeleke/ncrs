@@ -87,108 +87,118 @@ class CreateReportController extends GetxController {
 
   List<Map<String, dynamic>> data = [
     {
-      "question": "1.	በስልጣን አላግባብ መገልገል (አንቀፅ 9)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+      "question": "1. Abuse of power (Article 9),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........".tr,
     },
     {
-      "question": "2.	ጉቦ መቀበል (አንቀፅ 10)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+      "question": "2. Accepting bribes (Article 10);".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........".tr,
     },
     {
-      "question": "3.	የማይገባ ጥቅም መቀበል (አንቀፅ 11)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+      "question": "3. Receiving undue advantage (Article 11),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........".tr,
     },
     {
-      "question": "4.	አስታራቂ ሽማግሌዎችና ሌሎች ሰዎች የሚፈፅሙት ጉቦ የመቀበል ወንጀል (አንቀፅ 12)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+      "question":
+          "4. Crimes of accepting bribes committed by influential elders and others (Article 12),"
+              .tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........".tr,
     },
     {
-      "question": "5.	የመንግስት ወይም የህዝባዊ ድርጅት ስራን በማያመች አኳኋን መምራት (አንቀፅ 13)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+      "question":
+          "5. Directing the work of a government or public organization in an unauthorized manner (Article 13),"
+              .tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........".tr,
     },
     {
-      "question": "6.	አደራ በተሰጠው ዕቃ አላግባብ ማዘዝ (አንቀፅ 14)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "7.	በስራ ተግባር የሚፈፀም የመውሰድና የመሰወር ወንጀል (አንቀፅ 15)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "8.	በሌለው ስልጣን መነገድ (አንቀፅ 16)፣ ",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "9.	በህገወጥ መንገድ መሰብሰብ ወይም ማስረከብ (አንቀፅ 17)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "10.	ያላአግባብ ጉዳይን ማጓተት (አንቀፅ 18)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "11.	ዋጋ ያለውን ነገር ያለክፍያ ወይም ያለበቂ ክፍያ ማግኘት (አንቀፅ 19)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "12.	ያላግባብ ፈቃድ መስጠት ወይም ማፅደቅ (አንቀፅ 20)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "13.	 ምንጩ ያልታወቀ ንብረት ወይም ገንዘብ ማፍራት (አንቀፅ 21)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "14.	 የስራ ሚስጥርን መግለፅ (አንቀፅ 22)፣",
+      "question": "6. Misappropriation of entrusted property (Article 14),".tr,
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
     {
       "question":
-          "15.	 መንግስታዊ ወይም የህዝባዊ ድርጅት ሰነዶችን አስመስሎ ማዘጋጀት፣ ወደ ሐሰት መለወጥ ወይም በሐሰተኛ ሰነድ መገልገል (አንቀፅ 23)፣",
+          "7. Crimes of theft and concealment in the course of employment (Article 15),"
+              .tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "8. Acting under false authority (Article 16), ".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "9. Illegal assembly or incitement (Article 17),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "10. Evading legal issues (Article 18),".tr,
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
     {
       "question":
-          "16.	መንግስታዊ ወይም የህዝባዊ ድርጅት ሰነዶችን ማጥፋት ወይም ጉዳት ማድረስ (አንቀፅ 24)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "17.	ጉቦ ወይም ተገቢ ያልሆነ ጥቅም መስጠት (አንቀፅ 25)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "18.	ዋጋ ያለውን ነገር ያለክፍያ ወይም ያለበቂ ክፍያ መስጠት (አንቀፅ 26)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "19.	ማቀባበል (አንቀፅ 27)፣ ",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "20.	በሌለው ስልጣን መጠቀም (አንቀፅ 28)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "21.	በግል ተሰሚነት መነገድ (አንቀፅ 29)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "22.	በምርጫ ለይ የሚሰጥ መደለያ (አንቀፅ 30)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "23.	ከባድ እምነት ማጉደል (አንቀፅ 31)፣",
-      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
-    },
-    {
-      "question": "24.	ከባድ አታላይነት (አንቀፅ 32)፣",
+          "11. Acquiring valuable things without payment or at an insufficient price (Article 19),"
+              .tr,
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
     {
       "question":
-          "25.	በሙስና ወንጀል የተገኘን ገንዘብ ወይም ንብረት ህጋዊ አስመስሎ ማቅረብና በወንጀሉ መርዳት (አንቀፅ 33)፣",
-      "answer":
-          "በሙስና ወንጀል የተገኘን ገንዘብ ወይም ንብረት ህጋዊ አስመስሎ ማቅረብና በወንጀሉ መርዳት (አንቀፅ 33)፣ ማለት አንድ ሰው ........",
+          "12. Granting or denying permission illegally (Article 20),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question":
+          "13. Laundering of property or money of unknown origin (Article 21),"
+              .tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "14. Disclosing work secrets (Article 22),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question":
+          "15. Presenting money or property found in crime as legal and aiding in the crime (Article 33),"
+              .tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question":
+          "16. Destroying or damaging documents of a government or public organization (Article 24),"
+              .tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "17. Giving bribes or undue advantage (Article 25),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question":
+          "18. Providing valuable things without payment or at an insufficient price (Article 26),"
+              .tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "19. Acceptance (Article 27),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "20. Using non-existent authority (Article 28),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "21. Acting in personal interest (Article 29),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question":
+          "22. Giving preferential treatment in elections (Article 30),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "23. Severe faith betrayal (Article 31),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question": "24. Severe negligence (Article 32),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
   ];
   dynamic argumentdata = Get.arguments;

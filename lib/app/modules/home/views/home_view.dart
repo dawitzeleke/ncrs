@@ -113,7 +113,8 @@ class _HomeViewState extends State<HomeView> {
                         );
                       } else {
                         // No data, show text
-                        return buildReportButton("በመጠባበቅ ላይ ያለ ጥቆማ የለም");
+                        return buildReportButton(
+                            "There are no pending Report".tr);
                       }
                     } else {
                       // Still waiting for data, show loading
@@ -136,7 +137,8 @@ class _HomeViewState extends State<HomeView> {
                                     .corruptionReportsModelInprogress)));
                       } else {
                         // No data, show text
-                        return buildReportButton("በሂደት ላይ ያለ ጥቆማ የለም");
+                        return buildReportButton(
+                            "There are no Inprogress Report".tr);
                       }
                     } else {
                       // Still waiting for data, show loading
@@ -158,7 +160,8 @@ class _HomeViewState extends State<HomeView> {
                         );
                       } else {
                         // No data, show text
-                        return buildReportButton("የተዘጋ ጥቆማ የለም");
+                        return buildReportButton(
+                            "There are no closed Report".tr);
                       }
                     } else {
                       // Still waiting for data, show loading

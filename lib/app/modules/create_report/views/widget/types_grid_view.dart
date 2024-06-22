@@ -60,7 +60,7 @@ class _MyOrderViewState extends State<GridViewCardExample> {
                     SizedBox(
                       width: 85.w,
                       child: Text(
-                        'your report will remain anonymous throw out the process'
+                        'your report will remain anonymous throughout the process'
                             .tr,
                         style: GoogleFonts.poppins(
                           color: CustomColors.grey,

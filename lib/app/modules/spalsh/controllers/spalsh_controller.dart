@@ -26,7 +26,7 @@ class SplashController extends GetxController {
     if (prefs.getString(Constants.userAccessTokenKey) != null) {
       var acc = prefs.getString(Constants.userAccessTokenKey);
 
-      print(acc);
+     
 
       final verifyEmail = prefs.getString(Constants.verifyEmail);
 

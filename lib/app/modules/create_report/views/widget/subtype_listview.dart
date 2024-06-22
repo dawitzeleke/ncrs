@@ -108,7 +108,7 @@ class _MyOrderViewState extends State<SubTypeListView> {
             SizedBox(
               width: 85.w,
               child: Text(
-                'your report will remain anonymous throw out the process'.tr,
+                'your report will remain anonymous throughout the process'.tr,
                 style: GoogleFonts.poppins(
                   color: CustomColors.grey,
                   fontSize: CustomSizes.font_10,
