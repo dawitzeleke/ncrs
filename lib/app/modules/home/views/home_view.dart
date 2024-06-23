@@ -100,7 +100,7 @@ class _HomeViewState extends State<HomeView> {
               controller: controller.tabController,
               children: [
                 FutureBuilder<void>(
-                  future: Future.delayed(const Duration(seconds: 1)),
+                  future: Future.delayed(const Duration(seconds: 2)),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.done) {
                       // Check for data availability after the delay
@@ -123,7 +123,7 @@ class _HomeViewState extends State<HomeView> {
                   },
                 ),
                 FutureBuilder<void>(
-                  future: Future.delayed(const Duration(seconds: 1)),
+                  future: Future.delayed(const Duration(seconds: 2)),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.done) {
                       // Check for data availability after the delay
@@ -147,7 +147,7 @@ class _HomeViewState extends State<HomeView> {
                   },
                 ),
                 FutureBuilder<void>(
-                  future: Future.delayed(const Duration(seconds: 1)),
+                  future: Future.delayed(const Duration(seconds: 2)),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.done) {
                       // Check for data availability after the delay

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-
 class AppDropdown extends StatelessWidget {
   const AppDropdown({
     Key? key,
@@ -30,7 +29,7 @@ class AppDropdown extends StatelessWidget {
       style: GoogleFonts.poppins(
           color: CustomColors.primery,
           fontWeight: FontWeight.normal,
-          fontSize: CustomSizes.font_12),
+          fontSize: CustomSizes.font_10),
       onChanged: onChanged,
 
       decoration: InputDecoration(

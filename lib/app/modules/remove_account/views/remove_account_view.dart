@@ -84,19 +84,17 @@ class RemoveAccountView extends GetView<RemoveAccountController> {
 
                       child: Column(
                         children: [
-                          Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: AppDropdown(
-                                hint: controller.selectedValue.value,
-                                value: controller.selectedValue.value,
-                                items: controller.items,
-                                onChanged: (
-                                  value,
-                                ) {
-                                  controller.selectedValueId.value =
-                                      value.toString();
-                                },
-                              )),
+                          AppDropdown(
+                            hint: controller.selectedValue.value,
+                            value: controller.selectedValue.value,
+                            items: controller.items,
+                            onChanged: (
+                              value,
+                            ) {
+                              controller.selectedValueId.value =
+                                  value.toString();
+                            },
+                          ),
                           SizedBox(
                             height: controller.showTextField.value ? 1.h : 0.h,
                           ),
