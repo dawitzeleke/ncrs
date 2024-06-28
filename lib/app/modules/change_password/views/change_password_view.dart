@@ -237,7 +237,6 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
       onChanged: (value) {
         // Validate password on type
 
-        bool isValid = PagesUtil.validatePassword(value);
 
         // controller.isPasswordValid.value = isValid;
 

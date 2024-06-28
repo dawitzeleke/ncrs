@@ -1,86 +1,73 @@
 import 'package:ecis/app/data/enums.dart';
-
 import 'package:ecis/app/data/graphql_common_api.dart';
-
-import 'package:flutter/material.dart';
-
 import 'package:ecis/app/modules/home/data/model/corruption_reports_model.dart';
-
 import 'package:ecis/app/modules/home/data/quary/reports__quary.dart';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController with SingleGetTickerProviderMixin {
+  static const int tabLength = 3;
+  static const String statusClosed = "CLOSED";
+  static const String statusPending = "PENDING";
+  static const String statusInProgress = "IN_PROGRESS";
+
   final count = 0.obs;
-
-  void increment() => count.value++;
-
-  late TabController tabController;
+  late final TabController tabController;
+  final GraphQLCommonApi graphQLCommonApi = GraphQLCommonApi();
+  final Rx<NetworkStatus> networkStatus = Rx(NetworkStatus.IDLE);
+  final RxList<CorruptionReportsModel> allList = <CorruptionReportsModel>[].obs;
+  final RxList<CorruptionReportsModel> corruptionReportsModelClosed =
+      <CorruptionReportsModel>[].obs;
+  final RxList<CorruptionReportsModel> corruptionReportsModelPending =
+      <CorruptionReportsModel>[].obs;
+  final RxList<CorruptionReportsModel> corruptionReportsModelInprogress =
+      <CorruptionReportsModel>[].obs;
+  List<Widget> featuredNews = [];
+  final List<String> images = [
+    "https://images.unsplash.com/photo-1688989680825-0790dc6488fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+    "https://images.unsplash.com/photo-1664689528330-2d7ad01f8319?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80",
+    "https://images.unsplash.com/photo-1636910054073-ad228600476e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+  ];
 
   @override
   void onInit() {
     super.onInit();
-
-    tabController = TabController(length: 3, vsync: this);
-
+    tabController = TabController(length: tabLength, vsync: this);
     fetchReports();
   }
 
-  RxList<CorruptionReportsModel> allList =
-      List<CorruptionReportsModel>.of([]).obs;
+  void increment() => count.value++;
 
-  GraphQLCommonApi graphQLCommonApi = GraphQLCommonApi();
-
-  Rx<NetworkStatus> networkStatus = Rx(NetworkStatus.IDLE);
-
-  RxList<CorruptionReportsModel> corruptionReportsModelClosed =
-      List<CorruptionReportsModel>.of([]).obs;
-
-  RxList<CorruptionReportsModel> corruptionReportsModelPending =
-      List<CorruptionReportsModel>.of([]).obs;
-
-  RxList<CorruptionReportsModel> corruptionReportsModelInprogress =
-      List<CorruptionReportsModel>.of([]).obs;
-
-  fetchReports() async {
+  Future<void> fetchReports() async {
     networkStatus.value = NetworkStatus.LOADING;
-
     try {
       final result =
           await graphQLCommonApi.query(GetReportQuery.getreport(), {});
-
       if (result != null) {
-        allList.value = (result['my_reports'] as List)
-            .map((e) => CorruptionReportsModel.fromJson(e))
-            .toList();
-
-        corruptionReportsModelClosed.value =
-            allList.where((element) => element.status == "CLOSED").toList();
-
-        corruptionReportsModelPending.value =
-            allList.where((element) => element.status == "PENDING").toList();
-
-        corruptionReportsModelInprogress.value = allList
-            .where((element) => element.status == "IN_PROGRESS")
-            .toList();
-
-        networkStatus.value = NetworkStatus.SUCCESS;
-
-        // countLabours.value = getlabour.value.length;
+        _processReportResult(result);
       }
-    } on Exception catch (e) {
-      print(e);
-
+    } catch (e) {
+      print(e); // Consider using a logging framework for better error handling
       networkStatus.value = NetworkStatus.ERROR;
     }
   }
 
-  List<Widget> featuredNews = [];
+  void _processReportResult(Map<String, dynamic> result) {
+    allList.value = (result['my_reports'] as List)
+        .map((e) => CorruptionReportsModel.fromJson(e))
+        .toList();
 
-  List<String> images = [
-    "https://images.unsplash.com/photo-1688989680825-0790dc6488fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
-    "https://images.unsplash.com/photo-1664689528330-2d7ad01f8319?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80",
-    "https://images.unsplash.com/photo-1636910054073-ad228600476e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
-    "https://images.unsplash.com/photo-1636910054073-ad228600476e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
-  ];
+    _filterReportsByStatus();
+    networkStatus.value = NetworkStatus.SUCCESS;
+  }
+
+  void _filterReportsByStatus() {
+    corruptionReportsModelClosed.value =
+        allList.where((element) => element.status == statusClosed).toList();
+    corruptionReportsModelPending.value =
+        allList.where((element) => element.status == statusPending).toList();
+    corruptionReportsModelInprogress.value =
+        allList.where((element) => element.status == statusInProgress).toList();
+  }
 }
