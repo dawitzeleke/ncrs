@@ -33,7 +33,15 @@ query
         description
       }
       status
-    	
+    	  corruptionReportStakeholders {
+    id
+    stakeholder {
+        id
+        name
+      code
+
+    }
+}
       
     
     

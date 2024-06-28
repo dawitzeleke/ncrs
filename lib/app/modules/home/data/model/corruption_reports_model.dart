@@ -14,6 +14,7 @@ class CorruptionReportsModel {
   bool shareContact;
   dynamic institution;
   String status;
+  List<CorruptionReportStakeholder> corruptionReportStakeholders;
 
   CorruptionReportsModel({
     required this.reportCategory,
@@ -31,6 +32,7 @@ class CorruptionReportsModel {
     required this.shareContact,
     required this.institution,
     required this.status,
+    required this.corruptionReportStakeholders,
   });
 
   factory CorruptionReportsModel.fromJson(Map<String, dynamic> json) =>
@@ -52,6 +54,9 @@ class CorruptionReportsModel {
         shareContact: json["share_contact"],
         institution: json["institution"],
         status: json["status"],
+        corruptionReportStakeholders: List<CorruptionReportStakeholder>.from(
+            json["corruptionReportStakeholders"]
+                .map((x) => CorruptionReportStakeholder.fromMap(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -70,6 +75,8 @@ class CorruptionReportsModel {
         "share_contact": shareContact,
         "institution": institution,
         "status": status,
+        "corruptionReportStakeholders": List<dynamic>.from(
+            corruptionReportStakeholders.map((x) => x.toMap())),
       };
 }
 
@@ -107,5 +114,70 @@ class ParentCategory {
 
   Map<String, dynamic> toJson() => {
         "name": name,
+      };
+}
+
+class CorruptionReportStakeholder {
+  String id;
+  Stakeholder stakeholder;
+
+  CorruptionReportStakeholder({
+    required this.id,
+    required this.stakeholder,
+  });
+
+  CorruptionReportStakeholder copyWith({
+    String? id,
+    Stakeholder? stakeholder,
+  }) =>
+      CorruptionReportStakeholder(
+        id: id ?? this.id,
+        stakeholder: stakeholder ?? this.stakeholder,
+      );
+
+  factory CorruptionReportStakeholder.fromMap(Map<String, dynamic> json) =>
+      CorruptionReportStakeholder(
+        id: json["id"],
+        stakeholder: Stakeholder.fromMap(json["stakeholder"]),
+      );
+
+  Map<String, dynamic> toMap() => {
+        "id": id,
+        "stakeholder": stakeholder.toMap(),
+      };
+}
+
+class Stakeholder {
+  String id;
+  String name;
+  String code;
+
+  Stakeholder({
+    required this.id,
+    required this.name,
+    required this.code,
+  });
+
+  Stakeholder copyWith({
+    String? id,
+    String? name,
+    String? code,
+  }) =>
+      Stakeholder(
+        id: id ?? this.id,
+        name: name ?? this.name,
+        code: code ?? this.code,
+      );
+
+  factory Stakeholder.fromMap(Map<String, dynamic> json) => Stakeholder(
+        id: json["id"],
+        name: json["name"],
+        code: json["code"],
+      );
+
+  Map<String, dynamic> toMap() => {
+        "id": id,
+        "name": name,
+        "code": code,
       };
 }
