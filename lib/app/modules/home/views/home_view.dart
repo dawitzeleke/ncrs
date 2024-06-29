@@ -2,6 +2,7 @@
 
 import 'package:ecis/app/common/appbar/customappbar.dart';
 import 'package:ecis/app/common/loading/custom_loading_widget.dart';
+import 'package:ecis/app/data/enums.dart';
 
 import 'package:ecis/app/modules/create_report/views/widget/types_grid_view.dart';
 
@@ -45,133 +46,167 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: CustomColors.white,
-      appBar: CustomAppBar(
-        title: 'Welcome'.tr,
-        title2: "".tr,
-        logo: null,
-        showActions: true,
-        actionIcon: const Icon(
-          Icons.language,
-          color: CustomColors.primery,
+      appBar: AppBar(
+        backgroundColor: CustomColors.white,
+        elevation: 10,
+        automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: Text(
+          'Welcome'.tr,
+          style: GoogleFonts.robotoSerif(
+            color: CustomColors.primery,
+            fontSize: CustomSizes.font_16,
+          ),
         ),
-        routeName: () {
-          Get.toNamed(Routes.LANGUAGE);
-        },
-        showLeading: false,
-      ),
-      body: Column(
-        children: [
-          SizedBox(
-            height: 2.h,
-          ),
-          __buildBanner(),
-          TabBar(
-            controller: controller.tabController,
-            tabAlignment: TabAlignment.center,
-            isScrollable: true,
-            labelStyle: GoogleFonts.poppins(
-                fontSize: CustomSizes.font_10, color: CustomColors.primery),
-            tabs: [
-              Tab(
-                  text: 'PENDING'.tr,
-                  icon: SvgPicture.asset(
-                    Assets.icons.time,
-                    color: CustomColors.primery,
-                    fit: BoxFit.contain,
-                  )),
-              Tab(
-                  text: 'IN PROGRESS'.tr,
-                  icon: SvgPicture.asset(
-                    Assets.icons.work,
-                    color: CustomColors.yellow,
-                    fit: BoxFit.contain,
-                  )),
-              Tab(
-                  text: 'CLOSED'.tr,
-                  icon: SvgPicture.asset(
-                    Assets.icons.check,
-                    color: CustomColors.green,
-                    fit: BoxFit.contain,
-                  )),
-            ],
-          ),
-          Expanded(
-            child: TabBarView(
-              controller: controller.tabController,
-              children: [
-                FutureBuilder<void>(
-                  future: Future.delayed(const Duration(seconds: 2)),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.done) {
-                      // Check for data availability after the delay
-                      if (controller.corruptionReportsModelPending.isNotEmpty) {
-                        // Data is available, show DateGroup
-                        return Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: DateGroup(
-                              list: controller.corruptionReportsModelPending),
-                        );
-                      } else {
-                        // No data, show text
-                        return buildReportButton(
-                            "There are no pending Report".tr);
-                      }
-                    } else {
-                      // Still waiting for data, show loading
-                      return const Center(child: CustomLoadingWidget());
-                    }
-                  },
-                ),
-                FutureBuilder<void>(
-                  future: Future.delayed(const Duration(seconds: 2)),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.done) {
-                      // Check for data availability after the delay
-                      if (controller
-                          .corruptionReportsModelInprogress.isNotEmpty) {
-                        // Data is available, show DateGroup
-                        return Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: DateGroup(
-                                list: (controller
-                                    .corruptionReportsModelInprogress)));
-                      } else {
-                        // No data, show text
-                        return buildReportButton(
-                            "There are no Inprogress Report".tr);
-                      }
-                    } else {
-                      // Still waiting for data, show loading
-                      return const Center(child: CustomLoadingWidget());
-                    }
-                  },
-                ),
-                FutureBuilder<void>(
-                  future: Future.delayed(const Duration(seconds: 2)),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.done) {
-                      // Check for data availability after the delay
-                      if (controller.corruptionReportsModelClosed.isNotEmpty) {
-                        // Data is available, show DateGroup
-                        return Padding(
-                          padding: const EdgeInsets.all(12.0),
-                          child: DateGroup(
-                              list: controller.corruptionReportsModelClosed),
-                        );
-                      } else {
-                        // No data, show text
-                        return buildReportButton(
-                            "There are no closed Report".tr);
-                      }
-                    } else {
-                      // Still waiting for data, show loading
-                      return const Center(child: CustomLoadingWidget());
-                    }
-                  },
-                ),
-              ],
+        actions: [
+          IconButton(
+            onPressed: () {
+              controller.fetchReports();
+            },
+            icon: Icon(
+              Icons.refresh,
+              color: CustomColors.primery,
+              size: CustomSizes.icon_size_6,
             ),
           ),
+          IconButton(
+            onPressed: () {
+              Get.toNamed(Routes.LANGUAGE);
+            },
+            padding: EdgeInsets.only(right: 5),
+            icon: Icon(
+              Icons.language,
+              color: CustomColors.primery,
+              size: CustomSizes.icon_size_6,
+            ),
+          ),
+        ],
+      ),
+
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              SizedBox(
+                height: 2.h,
+              ),
+              __buildBanner(),
+              TabBar(
+                controller: controller.tabController,
+                tabAlignment: TabAlignment.center,
+                isScrollable: true,
+                labelStyle: GoogleFonts.poppins(
+                    fontSize: CustomSizes.font_10, color: CustomColors.primery),
+                tabs: [
+                  Tab(
+                      text: 'PENDING'.tr,
+                      icon: SvgPicture.asset(
+                        Assets.icons.time,
+                        color: CustomColors.primery,
+                        fit: BoxFit.contain,
+                      )),
+                  Tab(
+                      text: 'IN PROGRESS'.tr,
+                      icon: SvgPicture.asset(
+                        Assets.icons.work,
+                        color: CustomColors.yellow,
+                        fit: BoxFit.contain,
+                      )),
+                  Tab(
+                      text: 'CLOSED'.tr,
+                      icon: SvgPicture.asset(
+                        Assets.icons.check,
+                        color: CustomColors.green,
+                        fit: BoxFit.contain,
+                      )),
+                ],
+              ),
+              Expanded(
+                child: TabBarView(
+                  controller: controller.tabController,
+                  children: [
+                    FutureBuilder<void>(
+                      future: Future.delayed(const Duration(seconds: 2)),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          // Check for data availability after the delay
+                          if (controller
+                              .corruptionReportsModelPending.isNotEmpty) {
+                            // Data is available, show DateGroup
+                            return Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: DateGroup(
+                                  list:
+                                      controller.corruptionReportsModelPending),
+                            );
+                          } else {
+                            // No data, show text
+                            return buildReportButton(
+                                "There are no pending Report".tr);
+                          }
+                        } else {
+                          // Still waiting for data, show loading
+                          return const Center(child: CustomLoadingWidget());
+                        }
+                      },
+                    ),
+                    FutureBuilder<void>(
+                      future: Future.delayed(const Duration(seconds: 2)),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          // Check for data availability after the delay
+                          if (controller
+                              .corruptionReportsModelInprogress.isNotEmpty) {
+                            // Data is available, show DateGroup
+                            return Padding(
+                                padding: const EdgeInsets.all(12.0),
+                                child: DateGroup(
+                                    list: (controller
+                                        .corruptionReportsModelInprogress)));
+                          } else {
+                            // No data, show text
+                            return buildReportButton(
+                                "There are no Inprogress Report".tr);
+                          }
+                        } else {
+                          // Still waiting for data, show loading
+                          return const Center(child: CustomLoadingWidget());
+                        }
+                      },
+                    ),
+                    FutureBuilder<void>(
+                      future: Future.delayed(const Duration(seconds: 2)),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          // Check for data availability after the delay
+                          if (controller
+                              .corruptionReportsModelClosed.isNotEmpty) {
+                            // Data is available, show DateGroup
+                            return Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: DateGroup(
+                                  list:
+                                      controller.corruptionReportsModelClosed),
+                            );
+                          } else {
+                            // No data, show text
+                            return buildReportButton(
+                                "There are no closed Report".tr);
+                          }
+                        } else {
+                          // Still waiting for data, show loading
+                          return const Center(child: CustomLoadingWidget());
+                        }
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Obx(() => controller.networkStatus.value != NetworkStatus.LOADING
+              ? const SizedBox()
+              : const Center(child: CustomLoadingWidget()))
         ],
       ),
       floatingActionButton: buildCustomFAB(context), // Add custom FAB
