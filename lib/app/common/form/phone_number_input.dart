@@ -13,6 +13,7 @@ class PhoneNumberInput extends StatefulWidget {
     required this.controller,
     required this.onChanged,
     this.validator,
+    this.textInputAction,
     this.moreInstructions,
     required this.focusNode,
     required this.isMandatory,
@@ -22,6 +23,7 @@ class PhoneNumberInput extends StatefulWidget {
   final String hint;
   final String labelText;
   final TextEditingController controller;
+  final TextInputAction? textInputAction;
   final String? Function(String?)? validator;
   final FocusNode focusNode;
   final List<String>? moreInstructions;
@@ -40,8 +42,7 @@ class _PhoneNumberInputState extends State<PhoneNumberInput> {
   void initState() {
     super.initState();
     widget.controller.addListener(() {
-      setState(() {
-      });
+      setState(() {});
     });
 
     widget.focusNode.addListener(_onFocusChange);
@@ -70,10 +71,10 @@ class _PhoneNumberInputState extends State<PhoneNumberInput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextFormField(
+          textInputAction: widget.textInputAction,
           cursorColor: CustomColors.primery,
           autofocus: widget.autofocus,
           controller: widget.controller,
-          textInputAction: TextInputAction.next,
           keyboardType: TextInputType.phone,
           inputFormatters: [
             PhoneNumberInputFormatter(

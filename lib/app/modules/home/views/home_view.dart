@@ -1,6 +1,5 @@
 // ignore_for_file: must_be_immutable, deprecated_member_use
 
-import 'package:ecis/app/common/appbar/customappbar.dart';
 import 'package:ecis/app/common/loading/custom_loading_widget.dart';
 import 'package:ecis/app/data/enums.dart';
 

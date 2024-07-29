@@ -87,11 +87,11 @@ class SignupController extends GetxController {
 
       networkStatus.value = NetworkStatus.SUCCESS;
 
-      Get.delete<SignupController>();
+      //  Get.delete<SignupController>();
 
       AppToasts.showSuccess("You have successfully registered".tr);
 
-      Get.toNamed(Routes.LOGIN);
+      Get.offAllNamed(Routes.LOGIN);
 
       // Get.to(OtpScreen(
 

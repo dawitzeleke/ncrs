@@ -17,6 +17,7 @@ class Passwordinput extends StatefulWidget {
     this.moreInstructions,
     required this.autofocus,
     this.focusNode,
+    this.textInputAction,
     this.keyboardType = TextInputType.text,
     this.onChanged, // Added onChanged callback
   });
@@ -26,6 +27,7 @@ class Passwordinput extends StatefulWidget {
   final bool autofocus;
   final int? maxLength;
   final TextEditingController controller;
+  final TextInputAction? textInputAction;
 
   final List<String>? moreInstructions;
 
@@ -64,6 +66,7 @@ class _TextInputLoginState extends State<Passwordinput> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextFormField(
+          textInputAction: widget.textInputAction,
           inputFormatters: [
             if (widget.isPassword)
               FilteringTextInputFormatter.deny(
