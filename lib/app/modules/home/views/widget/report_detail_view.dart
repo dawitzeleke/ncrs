@@ -68,7 +68,7 @@ class ReportDetailView extends StatelessWidget {
               isPast: true,
               eventchild: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: [   
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
