@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 
-
 import '../modules/about_us/bindings/about_us_binding.dart';
 
 import '../modules/about_us/views/about_us_view.dart';
@@ -69,194 +68,100 @@ import '../modules/terms_and_conditions/bindings/terms_and_conditions_binding.da
 
 import '../modules/terms_and_conditions/views/terms_and_conditions_view.dart';
 
-
 // ignore_for_file: constant_identifier_names
-
 
 part 'app_routes.dart';
 
-
 class AppPages {
-
   AppPages._();
-
 
   static const INITIAL = Routes.SPALSH;
 
-
   static final routes = [
-
     GetPage(
-
       name: _Paths.HOME,
-
       page: () => const HomeView(),
-
       binding: HomeBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.SPALSH,
-
       page: () => const SpalshView(),
-
       binding: SpalshBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.LOGIN,
-
       page: () => const LoginView(),
-
       binding: LoginBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.SIGNUP,
-
-      page: () => SignupView(),
-
+      page: () => const SignupView(),
       binding: SignupBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.SETTING,
-
       page: () => const SettingView(),
-
       binding: SettingBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.MAIN_PAGE,
-
       page: () => const MainPageView(),
-
       binding: MainPageBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.NOTIFICATION,
-
       page: () => const NotificationView(),
-
       binding: NotificationBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.CREATE_REPORT,
-
       page: () => const CreateReportView(),
-
       binding: CreateReportBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.LANGUAGE,
-
       page: () => const LanguageView(),
-
       binding: LanguageBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.LOGOUT,
-
       page: () => LogoutView(),
-
       binding: LogoutBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.ACCOUNT,
-
       page: () => const AccountView(),
-
       binding: AccountBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.CHANGE_PASSWORD,
-
       page: () => const ChangePasswordView(),
-
       binding: ChangePasswordBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.REMOVE_ACCOUNT,
-
       page: () => RemoveAccountView(),
-
       binding: RemoveAccountBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.HELP_PAGE,
-
       page: () => const HelpPageView(),
-
       binding: HelpPageBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.ABOUT_US,
-
       page: () => const AboutUsView(),
-
       binding: AboutUsBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.PRIVACY_POLICY,
-
       page: () => const PrivacyPolicyView(),
-
       binding: PrivacyPolicyBinding(),
-
     ),
-
     GetPage(
-
       name: _Paths.TERMS_AND_CONDITIONS,
-
       page: () => const TermsAndConditionsView(),
-
       binding: TermsAndConditionsBinding(),
-
     ),
-
   ];
-
 }
-

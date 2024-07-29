@@ -326,25 +326,7 @@ class CreateReportController extends GetxController {
     GraphQLClient client,
     List<http.MultipartFile> docFiles,
   ) async {
-    // Log the variables and their values before sending the mutation
-    print('Description: ${detail.text}');
-    print('Institution Name: ${workplace.text}');
-    print('Responsible Person: ${fullname.text}');
-    print('Responsible Person Address: ${address.text}');
-    print('Report Category ID: $reportCategoriesId');
-    print(
-        'Report Place: ${isevidenceAvailable.value ? evidence.text : "null"}');
-    print('Share Contact: ${isRefered.value}');
-    print('Is Corruption: ${isCorrupation.value}');
-    print('First Name: ${firstName.text}');
-    print('Father Name: ${middleName.text}');
-    print('Grand Father Name: ${lastName.text}');
-    print('Attachments Count: ${docFiles.length}');
-
-    // If you need to print the file names or other details for debugging
-    for (var file in docFiles) {
-      print('Attachment File Name: ${file.filename}');
-    }
+    // Print the variables and their values
 
     return await client.mutate(
       MutationOptions(

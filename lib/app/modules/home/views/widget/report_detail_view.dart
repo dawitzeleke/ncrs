@@ -32,7 +32,7 @@ class ReportDetailView extends StatelessWidget {
           title2: 'Status'.tr,
           showActions: true,
           showLeading: true,
-          actionIcon: SizedBox()),
+          actionIcon: const SizedBox()),
       body: SingleChildScrollView(
         child: Column(
           children: [
