@@ -1,7 +1,6 @@
 import 'package:ecis/app/common/appbar/customappbar.dart';
 import 'package:ecis/app/common/form/password_input.dart';
 import 'package:ecis/config/themes/app_theme.dart';
-import 'package:ecis/config/utils/pages_util.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

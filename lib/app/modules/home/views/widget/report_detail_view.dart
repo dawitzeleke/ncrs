@@ -99,90 +99,108 @@ class ReportDetailView extends StatelessWidget {
               ),
             ),
           ),
-          MyTimeLineTiles(
-            isFirst: false,
-            isLast: false,
-            isPast: true,
-            eventchild: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia."
-                      .tr,
-                  style: GoogleFonts.poppins(
-                    color: CustomColors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: CustomSizes.font_12,
+
+          //anticorrupation
+
+          //Federal Police
+          ListView.builder(
+            shrinkWrap: true,
+            itemCount: model.corruptionReportStakeholders.length +
+                2, // +2 for the first and last static tiles
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                // First static tile
+                return MyTimeLineTiles(
+                  isFirst: false,
+                  isLast: false,
+                  isPast: true,
+                  eventchild: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia."
+                            .tr,
+                        style: GoogleFonts.poppins(
+                          color: CustomColors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: CustomSizes.font_12,
+                        ),
+                      ),
+                      Text(
+                        "It is being investigated whether the suggestion is a crime of corruption."
+                            .tr,
+                        style: GoogleFonts.poppins(color: CustomColors.white),
+                      ),
+                    ],
                   ),
-                ),
-                Text(
-                  "It is being investigated whether the suggestion is a crime of corruption."
-                      .tr,
-                  style: GoogleFonts.poppins(color: CustomColors.white),
-                ),
-              ],
-            ),
-          ),
-          MyTimeLineTiles(
-            isFirst: false,
-            isLast: false,
-            isPast: true,
-            eventchild: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "The suggestion has been received by the Ethiopian Federal Police and is under investigation."
-                      .tr,
-                  style: GoogleFonts.poppins(
-                    color: CustomColors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: CustomSizes.font_12,
+                );
+              } else if (index ==
+                  model.corruptionReportStakeholders.length + 1) {
+                // Last static tile
+                return MyTimeLineTiles(
+                  isFirst: false,
+                  isLast: true,
+                  isPast: model.status != "CLOSED" ? false : true,
+                  eventchild: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        getText(model.status),
+                        style: GoogleFonts.poppins(
+                          color: CustomColors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: CustomSizes.font_12,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
-          ),
-          MyTimeLineTiles(
-            isFirst: false,
-            isLast: false,
-            isPast: true,
-            eventchild: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "The suggestion reached the Ministry of Justice A decision has been made."
-                      .tr,
-                  style: GoogleFonts.poppins(
-                    color: CustomColors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: CustomSizes.font_12,
+                );
+              } else {
+                // Dynamic tiles based on corruptionReportStakeholders
+                // Inside ListView.builder itemBuilder, within the else block for dynamic tiles
+                final stakeholder = model.corruptionReportStakeholders[
+                    index - 1]; // Adjust index for the first static tile
+                return MyTimeLineTiles(
+                  isFirst: false,
+                  isLast: false,
+                  isPast: stakeholder.stakeholder.code == "FEDERAL_POLICE" ||
+                      stakeholder.stakeholder.code == "MINISTRY_OF_JUSTICE" ||
+                      stakeholder.stakeholder.code == "PRIME_MINISTER_OFFICE",
+                  eventchild: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        stakeholder.stakeholder.code == "FEDERAL_POLICE"
+                            ? "The suggestion has been received by the Ethiopian Federal Police and is under investigation."
+                                .tr
+                            : stakeholder.stakeholder.code ==
+                                    "MINISTRY_OF_JUSTICE"
+                                ? "The suggestion reached the Ministry of Justice A decision has been made."
+                                    .tr
+                                : stakeholder.stakeholder.code ==
+                                        "PRIME_MINISTER_OFFICE"
+                                    ? "The suggestion has been escalated to the Office of the Prime Minister."
+                                        .tr
+                                    : "", // Default or error case
+                        style: GoogleFonts.poppins(
+                          color: CustomColors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: CustomSizes.font_12,
+                        ),
+                      ),
+                      if (stakeholder.stakeholder.code ==
+                              "MINISTRY_OF_JUSTICE" ||
+                          stakeholder.stakeholder.code ==
+                              "PRIME_MINISTER_OFFICE")
+                        Text(
+                          "Thank you for your Report.".tr,
+                          style: GoogleFonts.poppins(color: CustomColors.white),
+                        ),
+                    ],
                   ),
-                ),
-                Text(
-                  "Thank you for your Report.".tr,
-                  style: GoogleFonts.poppins(color: CustomColors.white),
-                ),
-              ],
-            ),
-          ),
-          MyTimeLineTiles(
-            isFirst: false,
-            isLast: true,
-            isrejected: false,
-            isPast: model.status != "CLOSED" ? false : true,
-            eventchild: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  getText(model.status),
-                  style: GoogleFonts.poppins(
-                    color: CustomColors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: CustomSizes.font_12,
-                  ),
-                ),
-              ],
-            ),
+                );
+              }
+            },
           ),
         ],
       ),

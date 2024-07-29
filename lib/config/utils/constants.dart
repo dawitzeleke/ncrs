@@ -2,7 +2,7 @@
 
 class Constants {
   //base url
-  static const String baseStagingUrl = 'http://196.189.21.165:8012/graphql';
+  static const String baseStagingUrl = 'https://ncrs.feacc.gov.et/graphql';
 
   static const String userAccessTokenKey = 'access_token';
   static const String refreshTokenKey = 'refresh_token';
