@@ -2,7 +2,6 @@ import 'package:ecis/app/data/enums.dart';
 import 'package:ecis/app/data/graphql_common_api.dart';
 import 'package:ecis/app/modules/home/data/model/corruption_reports_model.dart';
 import 'package:ecis/app/modules/home/data/quary/reports__quary.dart';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -57,17 +56,20 @@ class HomeController extends GetxController with SingleGetTickerProviderMixin {
     allList.value = (result['my_reports'] as List)
         .map((e) => CorruptionReportsModel.fromJson(e))
         .toList();
-
     _filterReportsByStatus();
     networkStatus.value = NetworkStatus.SUCCESS;
   }
 
   void _filterReportsByStatus() {
     corruptionReportsModelClosed.value =
-        allList.where((element) => element.status == statusClosed).toList();
+        _filterReportsByStatusType(statusClosed);
     corruptionReportsModelPending.value =
-        allList.where((element) => element.status == statusPending).toList();
+        _filterReportsByStatusType(statusPending);
     corruptionReportsModelInprogress.value =
-        allList.where((element) => element.status == statusInProgress).toList();
+        _filterReportsByStatusType(statusInProgress);
+  }
+
+  List<CorruptionReportsModel> _filterReportsByStatusType(String status) {
+    return allList.where((element) => element.status == status).toList();
   }
 }

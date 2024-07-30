@@ -40,7 +40,7 @@ class CreateReportView extends GetView<CreateReportController> {
     return Scaffold(
         appBar: buildAppBar(),
         body: FormBuilder(
-          key: controller.complainFromKey,
+          key: controller.complainFormKey,
           autovalidateMode: AutovalidateMode.disabled,
           clearValueOnUnregister: false,
           child: Stack(children: [
@@ -202,9 +202,9 @@ class CreateReportView extends GetView<CreateReportController> {
                                 ),
                                 onChanged: (value) {
                                   if (value == "Yes It is".tr) {
-                                    controller.isCorrupation.value = true;
+                                    controller.isCorruption.value = true;
                                   } else {
-                                    controller.isCorrupation.value = false;
+                                    controller.isCorruption.value = false;
                                   }
                                 },
                                 options: [
@@ -273,9 +273,9 @@ class CreateReportView extends GetView<CreateReportController> {
                                 ),
                                 onChanged: (value) {
                                   if (value == "Not Referred".tr) {
-                                    controller.isRefered.value = true;
+                                    controller.isReferred.value = true;
                                   } else {
-                                    controller.isRefered.value = false;
+                                    controller.isReferred.value = false;
                                   }
                                 },
                                 options: [
@@ -358,7 +358,7 @@ class CreateReportView extends GetView<CreateReportController> {
                                       RegExp('[0-9]')),
                                 ],
                                 labelText: "Full name".tr,
-                                controller: controller.fullname,
+                                controller: controller.fullName,
                                 hint: 'Full name'.tr,
                                 showClearButton: false,
                                 autoFocus: false,
@@ -506,10 +506,10 @@ class CreateReportView extends GetView<CreateReportController> {
                                 name: 'evidence',
                                 onChanged: (value) {
                                   if (value == "I know".tr) {
-                                    controller.isevidenceAvailable.value = true;
+                                    controller.isEvidenceAvailable.value = true;
                                   } else {
                                     controller.evidence.clear();
-                                    controller.isevidenceAvailable.value =
+                                    controller.isEvidenceAvailable.value =
                                         false;
                                   }
                                 },
@@ -545,14 +545,14 @@ class CreateReportView extends GetView<CreateReportController> {
                               SizedBox(
                                 height: 2.h,
                               ),
-                              Obx(() => controller.isevidenceAvailable.isTrue
+                              Obx(() => controller.isEvidenceAvailable.isTrue
                                   ? TextFormBuilder(
                                       isMandatory:
-                                          controller.isevidenceAvailable.value
+                                          controller.isEvidenceAvailable.value
                                               ? true
                                               : false,
                                       validator:
-                                          controller.isevidenceAvailable.value
+                                          controller.isEvidenceAvailable.value
                                               ? ValidationBuilder()
                                                   .required(
                                                       'evidence is required'.tr)
@@ -589,9 +589,9 @@ class CreateReportView extends GetView<CreateReportController> {
                                 name: 'isdocuments',
                                 onChanged: (value) {
                                   if (value == "Yes".tr) {
-                                    controller.isDocumnatAvailable.value = true;
+                                    controller.isDocumentAvailable.value = true;
                                   } else {
-                                    controller.isDocumnatAvailable.value =
+                                    controller.isDocumentAvailable.value =
                                         false;
                                   }
                                 },
@@ -628,20 +628,22 @@ class CreateReportView extends GetView<CreateReportController> {
                                 height: 2.h,
                               ),
                               Obx(
-                                () => controller.isDocumnatAvailable.isTrue
+                                () => controller.isDocumentAvailable.isTrue
                                     ? buildFilePicker(context)
                                     : const SizedBox(),
                               ),
                               SizedBox(height: 2.h),
                               Obx(
-                                () => controller.isDocumnatAvailable.isTrue
+                                () => controller.isDocumentAvailable.isTrue
                                     ? Visibility(
-                                        visible: controller.fileName.isNotEmpty,
+                                        visible:
+                                            controller.fileNames.isNotEmpty,
                                         child: ListView.builder(
                                           shrinkWrap: true,
                                           physics:
                                               const NeverScrollableScrollPhysics(),
-                                          itemCount: controller.fileName.length,
+                                          itemCount:
+                                              controller.fileNames.length,
                                           itemBuilder: (context, index) =>
                                               _buildListItem(index),
                                         ),
@@ -682,7 +684,7 @@ class CreateReportView extends GetView<CreateReportController> {
           controller.clicked.value = false;
         },
         onTap: () async {
-          if (controller.meFile.length < 5) {
+          if (controller.meFiles.length < 5) {
             showUploadDialog(context);
           } else {
             AppToasts.showError("Upload limited to 5 files".tr);
@@ -763,11 +765,11 @@ class CreateReportView extends GetView<CreateReportController> {
           horizontal: CustomSizes.mp_w_6,
         ),
         onPressed: () {
-          if (controller.isDocumnatAvailable.value &&
-              controller.selectedFile.isEmpty) {
+          if (controller.isDocumentAvailable.value &&
+              controller.selectedFiles.isEmpty) {
             AppToasts.showError("Please add Documnats".tr);
           } else {
-            if (!controller.check()) {
+            if (!controller.validateForm()) {
               // Form is valid, proceed with actions
               AppToasts.showError("Please fill all the required fields".tr);
             }
@@ -811,13 +813,13 @@ class CreateReportView extends GetView<CreateReportController> {
   }
 
   void removeAttachment(int index) {
-    controller.meFile.removeAt(index);
-    controller.fileName.removeAt(index);
-    controller.fileSize.removeAt(index);
+    controller.meFiles.removeAt(index);
+    controller.fileNames.removeAt(index);
+    controller.fileSizes.removeAt(index);
   }
 
   Widget _buildListItem(int index) {
-    final String leadIcon = _getLeadIcon(controller.fileExtension[index]);
+    final String leadIcon = _getLeadIcon(controller.fileExtensions[index]);
 
     return ListTile(
       leading: SvgPicture.asset(leadIcon),
@@ -828,8 +830,8 @@ class CreateReportView extends GetView<CreateReportController> {
           child: Column(
             children: [
               _buildFileInfo(
-                  controller.fileName[index], controller.fileSize[index]),
-              _buildFileSizeWarning(controller.fileSize[index]),
+                  controller.fileNames[index], controller.fileSizes[index]),
+              _buildFileSizeWarning(controller.fileSizes[index]),
             ],
           ),
         ),
@@ -923,9 +925,9 @@ class CreateReportView extends GetView<CreateReportController> {
         );
 
         handleFilePickedSuccess(pickedFile);
-        controller.meFile.add(base64String);
-        controller.fileName.add(result.files.single.name);
-        controller.fileSize.add(size);
+        controller.meFiles.add(base64String);
+        controller.fileNames.add(result.files.single.name);
+        controller.fileSizes.add(size);
       } else {
         controller.uploaded = false;
         AppToasts.showError("File Too Large".tr);
@@ -939,7 +941,7 @@ class CreateReportView extends GetView<CreateReportController> {
   }
 
   Future<void> _handleFilePickedSuccess(PlatformFile pickedFile) async {
-    controller.selectedFile.add(pickedFile);
+    controller.selectedFiles.add(pickedFile);
 
     // Call setState to update the state
   }
@@ -948,6 +950,6 @@ class CreateReportView extends GetView<CreateReportController> {
     final String fileN = file.path;
     final String fileExt = fileN.split('.').last.toLowerCase();
 
-    controller.fileExtension.add(fileExt);
+    controller.fileExtensions.add(fileExt);
   }
 }

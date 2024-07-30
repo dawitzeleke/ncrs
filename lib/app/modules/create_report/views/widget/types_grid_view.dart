@@ -77,8 +77,8 @@ class _MyOrderViewState extends State<GridViewCardExample> {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         children: List.generate(
-                            controller.reportCategorieModel.length, (index) {
-                          var report = controller.reportCategorieModel[index];
+                            controller.reportCategorieModels.length, (index) {
+                          var report = controller.reportCategorieModels[index];
                           return GestureDetector(
                             onTap: () {
                               Get.to(SubTypeListView(

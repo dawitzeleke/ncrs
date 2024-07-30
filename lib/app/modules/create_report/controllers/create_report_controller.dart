@@ -1,89 +1,70 @@
-// ignore_for_file: invalid_use_of_protected_member, prefer_typing_uninitialized_variables
-
+import 'dart:async';
 import 'dart:io';
+
 import 'package:ecis/app/common/app_toasts.dart';
-
 import 'package:ecis/app/data/enums.dart';
-
 import 'package:ecis/app/data/graphql_common_api.dart';
-
 import 'package:ecis/app/modules/create_report/data/model/all_report_categories_model.dart';
-
 import 'package:ecis/app/modules/create_report/data/mutation/report_mutuation.dart';
-
 import 'package:ecis/app/modules/create_report/data/quary/report_categories_quary.dart';
 import 'package:ecis/app/modules/home/controllers/home_controller.dart';
 import 'package:ecis/app/routes/app_pages.dart';
-
 import 'package:ecis/main.dart';
-
 import 'package:file_picker/file_picker.dart';
-
 import 'package:flutter/material.dart';
-
 import 'package:flutter_form_builder/flutter_form_builder.dart';
-
 import 'package:get/get.dart';
-
 import 'package:graphql_flutter/graphql_flutter.dart';
-
-// ignore_for_file: unnecessary_null_comparison
-
-import 'dart:async';
-
 import 'package:http/http.dart' as http;
-
+import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
 
-import 'package:http_parser/http_parser.dart';
-
 class CreateReportController extends GetxController {
-  final complainFromKey = GlobalKey<FormBuilderState>();
+  final complainFormKey = GlobalKey<FormBuilderState>();
 
   var isAgency = false.obs;
-
   var isEMDMSServices = false.obs;
-
   var isForeignEntity = false.obs;
-
   var clicked = false.obs;
-
-  var isDocumnatAvailable = false.obs;
-
-  var isevidenceAvailable = false.obs;
+  var isDocumentAvailable = false.obs;
+  var isEvidenceAvailable = false.obs;
+  var isCorruption = false.obs;
+  var isReferred = false.obs;
 
   bool uploaded = false;
 
-  RxList<String> fileExtension = <String>[].obs;
-
-  RxList<String> meFile = <String>[].obs;
-
-  RxList<String> fileName = <String>[].obs;
-
-  RxList<double> fileSize = <double>[].obs;
+  RxList<String> fileExtensions = <String>[].obs;
+  RxList<String> meFiles = <String>[].obs;
+  RxList<String> fileNames = <String>[].obs;
+  RxList<double> fileSizes = <double>[].obs;
 
   final TextEditingController firstName = TextEditingController();
-
   final TextEditingController middleName = TextEditingController();
-
   final TextEditingController lastName = TextEditingController();
-
   final TextEditingController detail = TextEditingController();
-
   final TextEditingController evidence = TextEditingController();
-
-  final TextEditingController fullname = TextEditingController();
-
+  final TextEditingController fullName = TextEditingController();
   final TextEditingController address = TextEditingController();
-
   final TextEditingController workplace = TextEditingController();
-
   final TextEditingController phone = TextEditingController();
   final TextEditingController associated = TextEditingController();
 
-  var isCorrupation = false.obs;
+  dynamic argumentData = Get.arguments;
+  var reportCategoriesId = "";
 
-  var isRefered = false.obs;
+  GraphQLCommonApi graphQLCommonApi = GraphQLCommonApi();
+  Rx<NetworkStatus> networkStatus = Rx(NetworkStatus.IDLE);
+  RxList<ReportCategorieModel> reportCategorieModels =
+      <ReportCategorieModel>[].obs;
+
+  List<http.MultipartFile> docFiles = [];
+  RxList<PlatformFile> selectedFiles = <PlatformFile>[].obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchReportTypeData();
+  }
 
   List<Map<String, dynamic>> data = [
     {
@@ -201,133 +182,56 @@ class CreateReportController extends GetxController {
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
   ];
-  dynamic argumentdata = Get.arguments;
-  var reportCategoriesId = "";
-  @override
-  void onInit() {
-    super.onInit();
 
-    fetchReportTypeData();
-  }
-
-  GraphQLCommonApi graphQLCommonApi = GraphQLCommonApi();
-
-  Rx<NetworkStatus> networkStatus = Rx(NetworkStatus.IDLE);
-
-  RxList<ReportCategorieModel> reportCategorieModel =
-      List<ReportCategorieModel>.of([]).obs;
-
-  fetchReportTypeData() async {
+  Future<void> fetchReportTypeData() async {
     networkStatus.value = NetworkStatus.LOADING;
-
     try {
       final result = await graphQLCommonApi
           .query(GetReportCategoriesQuery.getreportcategories(), {});
-
       if (result != null) {
-        reportCategorieModel.value = (result['all_report_categories'] as List)
+        reportCategorieModels.value = (result['all_report_categories'] as List)
             .map((e) => ReportCategorieModel.fromJson(e))
             .toList();
-
         networkStatus.value = NetworkStatus.SUCCESS;
-
-        // countLabours.value = getlabour.value.length;
       }
-    } on Exception catch (e) {
+    } catch (e) {
       print(e);
-
       networkStatus.value = NetworkStatus.ERROR;
     }
   }
 
-  bool check() {
-    // Might not need final here
-    var isValid = complainFromKey.currentState!.validate();
-
-    if (!isValid) {
-      return false;
-    }
-
-    complainFromKey.currentState!.save();
-    report(); // Call report() when the form is valid
-
+  bool validateForm() {
+    var isValid = complainFormKey.currentState!.validate();
+    if (!isValid) return false;
+    complainFormKey.currentState!.save();
+    submitReport();
     return true;
   }
 
-// Consider adding a comment explaining what report() does
-
-  List<http.MultipartFile> docFiles = [];
-
-  RxList<PlatformFile> selectedFile = <PlatformFile>[].obs;
-
-  void report() async {
+  void submitReport() async {
     networkStatus.value = NetworkStatus.LOADING;
     GraphQLClient client = graphQLConfiguration.clientToQuery();
-
-    // Check if arrays are empty
-
     try {
-      if (docFiles != null) {
-        docFiles = await uploadFilesDoc(selectedFile);
-        // Upload successful, proceed with sending the report
+      if (docFiles.isNotEmpty) {
+        docFiles = await uploadFiles(selectedFiles);
       }
       final result = await sendReportMutation(client, docFiles);
       if (result.hasException) {
         handleError(result.exception.toString());
-        print(result.exception);
         networkStatus.value = NetworkStatus.ERROR;
-        // hasExceptions(result);
       } else {
-        // Handle success
-
-        networkStatus.value = NetworkStatus.SUCCESS;
-
         handleSuccess("Report Sent".tr);
-
-        // navigateToReports();
+        networkStatus.value = NetworkStatus.SUCCESS;
       }
     } catch (e) {
-      networkStatus.value = NetworkStatus.ERROR;
       print(e);
-
+      networkStatus.value = NetworkStatus.ERROR;
       handleError("An unexpected error occurred. Please try again later.".tr);
-
-      print("Error: An unexpected error occurred. Please try again later.");
-    }
-  }
-
-  void handleError(String errorMessage) {
-    AppToasts.showError(errorMessage);
-  }
-
-  void handleSuccess(String successMessage) async {
-    Get.find<HomeController>().fetchReports();
-    firstName.clear();
-    middleName.clear();
-    lastName.clear();
-    detail.clear();
-    evidence.clear();
-    fullname.clear();
-    address.clear();
-    workplace.clear();
-    phone.clear();
-    docFiles.clear();
-    selectedFile.clear();
-    AppToasts.showSuccess(successMessage);
-    await Get.offNamed(Routes.MAIN_PAGE);
-
-    if (complainFromKey.currentState != null) {
-      complainFromKey.currentState!
-          .reset(); // Assuming your form has a GlobalKey
     }
   }
 
   Future<QueryResult> sendReportMutation(
-    GraphQLClient client,
-    List<http.MultipartFile> docFiles,
-  ) async {
-    // Print the variables and their values
-
+      GraphQLClient client, List<http.MultipartFile> docFiles) async {
     return await client.mutate(
       MutationOptions(
         document: gql(ReportMutation.report),
@@ -335,12 +239,12 @@ class CreateReportController extends GetxController {
           'input': {
             'description': detail.text,
             'institution_name': workplace.text,
-            'responsible_person': fullname.text,
+            'responsible_person': fullName.text,
             'responsible_person_address': address.text,
             'report_category_id': reportCategoriesId,
-            'report_place': isevidenceAvailable.value ? evidence.text : "null",
-            'share_contact': isRefered.value,
-            'is_corruption': isCorrupation.value,
+            'report_place': isEvidenceAvailable.value ? evidence.text : "null",
+            'share_contact': isReferred.value,
+            'is_corruption': isCorruption.value,
             'first_name': firstName.text,
             'father_name': middleName.text,
             'grand_father_name': lastName.text,
@@ -351,46 +255,24 @@ class CreateReportController extends GetxController {
     );
   }
 
-  Future<List<http.MultipartFile>> uploadFilesDoc(
-      List<PlatformFile> files) async {
-    // Initialize an empty list for uploaded files
+  Future<List<http.MultipartFile>> uploadFiles(List<PlatformFile> files) async {
     List<http.MultipartFile> uploadedFiles = [];
-
-    // Iterate through each PlatformFile representing a selected file
     for (PlatformFile platformFile in files) {
-      // Convert PlatformFile to a File object
       final File file = File(platformFile.path!);
-
-      // Check if file exists
-      if (!file.existsSync()) {
-        continue; // Skip to next file if this one doesn't exist
-      }
-
-      // Extract file name
+      if (!file.existsSync()) continue;
       final fileName = file.path.split('/').last;
-
-      // Lookup MIME type
       final mimeType = lookupMimeType(file.path);
-
       if (mimeType != null) {
         try {
-          // Open the file for reading in binary mode
           final fileStream = http.ByteStream(file.openRead());
-
-          // Get the file length (optional: useful for progress tracking)
           final fileLength = await file.length();
-
-          // Create an http.MultipartFile for upload
           final uploadedFile = http.MultipartFile(
-            'files', // Field name in the multipart form data (server-side expectation)
+            'files',
             fileStream,
-            fileLength, // Can be omitted if not required by the server
+            fileLength,
             filename: fileName,
-            contentType: MediaType.parse(
-                mimeType), // MIME type for content identification
+            contentType: MediaType.parse(mimeType),
           );
-
-          // Add the uploadedFile to the list
           uploadedFiles.add(uploadedFile);
         } catch (e) {
           print('Error processing file: $fileName - $e');
@@ -399,43 +281,40 @@ class CreateReportController extends GetxController {
         print('Could not determine mime type for file: $fileName');
       }
     }
-
-    // Return the list of uploaded files (or an empty list on failure)
     return uploadedFiles;
   }
 
-  void hasExceptions(QueryResult<Object?> result) {
-    if (result.exception is ResponseFormatException) {
-      networkStatus.value = NetworkStatus.ERROR;
-      // Handle the non-JSON response (e.g., log it)
+  void handleError(String errorMessage) {
+    AppToasts.showError(errorMessage);
+  }
 
-      final responseFormatException =
-          result.exception as ResponseFormatException;
+  void handleSuccess(String successMessage) async {
+    Get.find<HomeController>().fetchReports();
+    clearForm();
+    AppToasts.showSuccess(successMessage);
+    await Get.offNamed(Routes.MAIN_PAGE);
+  }
 
-      print('Non-JSON Response: ${responseFormatException.originalException}');
-
-      handleError("Unexpected response from the server.".tr);
-    } else if (result.exception is GraphQLError) {
-      networkStatus.value = NetworkStatus.ERROR;
-      // Handle GraphQL errors
-
-      final graphQLError = result.exception as GraphQLError;
-
-      print('GraphQL Error: ${graphQLError.message}');
-
-      handleError("GraphQL Error: ${graphQLError.message}");
-    }
+  void clearForm() {
+    firstName.clear();
+    middleName.clear();
+    lastName.clear();
+    detail.clear();
+    evidence.clear();
+    fullName.clear();
+    address.clear();
+    workplace.clear();
+    phone.clear();
+    docFiles.clear();
+    selectedFiles.clear();
+    complainFormKey.currentState?.reset();
   }
 }
 
 class DocPathModel {
   String? path;
 
-  DocPathModel({
-    this.path,
-  });
+  DocPathModel({this.path});
 
-  Map<String, dynamic> toJson() => {
-        "path": path,
-      };
+  Map<String, dynamic> toJson() => {"path": path};
 }
