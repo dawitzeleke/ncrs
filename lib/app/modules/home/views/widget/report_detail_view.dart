@@ -201,6 +201,8 @@ class ReportDetailView extends StatelessWidget {
         return "In progress".tr;
       case "CLOSED":
         return "Closed".tr;
+      case "NON_CORRUPTION":
+        return "NON CORRUPTION".tr;
       default:
         return "";
     }

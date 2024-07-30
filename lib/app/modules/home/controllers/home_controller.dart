@@ -60,7 +60,7 @@ class HomeController extends GetxController with SingleGetTickerProviderMixin {
     allList.value = (result['my_reports'] as List)
         .map((e) => CorruptionReportsModel.fromJson(e))
         .toList();
-    print(allList.value.first.status);
+    print(allList.first.status);
     _filterReportsByStatus();
     networkStatus.value = NetworkStatus.SUCCESS;
   }

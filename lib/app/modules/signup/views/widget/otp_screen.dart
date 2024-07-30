@@ -113,7 +113,7 @@ class OtpScreen extends GetView<SignupController> {
                 const SizedBox(height: 15),
                 GestureDetector(
                     onTap: () {
-                      controller.resendOtp();
+                      controller.resendOtp(phone);
                     },
                     child: Obx(
                       () => controller.resendOtpStarted.value == true

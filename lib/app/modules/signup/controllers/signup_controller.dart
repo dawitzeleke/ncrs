@@ -90,13 +90,13 @@ class SignupController extends GetxController {
   }
 
   // Resend OTP
-  Future<void> resendOtp() async {
+  Future<void> resendOtp(String phone) async {
     resendOtpStarted(true);
     final client = graphQLConfiguration.clientToQuery();
     final result = await client.mutate(
       MutationOptions(
         document: gql(ResendOTPQueryMutation.resenddotp),
-        variables: _buildResendOtpVariables(),
+        variables: _buildResendOtpVariables(phone),
       ),
     );
 
@@ -136,10 +136,10 @@ class SignupController extends GetxController {
     };
   }
 
-  Map<String, dynamic> _buildResendOtpVariables() {
+  Map<String, dynamic> _buildResendOtpVariables(String phone) {
     return {
       'input': {
-        'username': "+251${phoneController.text}",
+        'username': "+251$phone",
       },
     };
   }

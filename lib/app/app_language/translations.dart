@@ -52,7 +52,9 @@ class MainTranslations extends Translations {
           "No report found": "No report found",
           "There are no pending Report": "There are no pending Report",
           "There are no Inprogress Report": "There are no Inprogress Report",
-          "There are no closed Report": "There are no closed Report",
+          "There are no Closed Report": "There are no Closed Report",
+          "There are no Non Corruption Report":
+              "There are no Non Corruption Report",
 
           //create a report  widgets
           "Types of corruption": "Types of corruption",
@@ -328,7 +330,8 @@ class MainTranslations extends Translations {
 
           "There are no pending Report": "በመጠባበቅ ላይ ያለ ጥቆማ የለም",
           "There are no Inprogress Report": "የሂደት ላይ ያለ ጥቆማ የለም",
-          "There are no closed Report": "የተዘጋ ላይ ያለ ጥቆማ የለም",
+          "There are no Closed Report": "የተዘጋ ላይ ያለ ጥቆማ የለም",
+          "There are no Non Corruption Report": "የሙስና ያልሆነ ሪፖርት የለም",
 
 //create a report  widgets
           "Types of corruption": "የሙስና ወንጀል ዓይነቶችን ይምረጡ",

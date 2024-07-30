@@ -112,14 +112,14 @@ class CreateReportView extends GetView<CreateReportController> {
                       "Residential address".tr, controller.address, true),
                   buildTextFormBuilder(
                       "Workplace/Institution".tr, controller.workplace, true),
-                  buildTextFormBuilder(
-                    "Phone number".tr,
-                    controller.phone,
-                    false,
-                    inputFormatters: [
-                      PhoneNumberInputFormatter(maxLength: 30),
-                    ],
-                  ),
+                  // buildTextFormBuilder(
+                  //   "Phone number".tr,
+                  //   controller.phone,
+                  //   false,
+                  //   inputFormatters: [
+                  //     PhoneNumberInputFormatter(maxLength: 30),
+                  //   ],
+                  // ),
                   buildHeaderText(
                       'Names and addresses of other associated parties to whom the suggestion of corruption applies'
                           .tr,

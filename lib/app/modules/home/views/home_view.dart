@@ -109,7 +109,7 @@ class _HomeViewState extends State<HomeView> {
         buildTab('PENDING', Assets.icons.time, CustomColors.primery),
         buildTab('IN PROGRESS', Assets.icons.work, CustomColors.yellow),
         buildTab('CLOSED', Assets.icons.check, CustomColors.green),
-        buildTab('Non Corruption', Assets.icons.close, CustomColors.red),
+        buildTab('NON CORRUPTION', Assets.icons.close, CustomColors.red),
       ],
     );
   }
