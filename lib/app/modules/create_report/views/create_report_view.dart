@@ -129,7 +129,7 @@ class CreateReportView extends GetView<CreateReportController> {
                       "Associated parties".tr, controller.associated, false,
                       maxLength: 100, maxLines: 3),
                   buildRadioGroup(
-                      'Indicate where the commission can find physical and documented evidence'
+                      'Indicate where the commission can find physical and documented or digital evidence'
                           .tr,
                       'I know',
                       ['I know'.tr, 'I do not know'.tr], (value) {
