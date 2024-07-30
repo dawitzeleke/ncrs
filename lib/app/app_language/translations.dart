@@ -48,6 +48,7 @@ class MainTranslations extends Translations {
           "Closed": "Closed",
           "IN PROGRESS": "IN PROGRESS",
           "CLOSED": "CLOSED",
+          "NON CORRUPTION": "NON CORRUPTION",
           "No report found": "No report found",
           "There are no pending Report": "There are no pending Report",
           "There are no Inprogress Report": "There are no Inprogress Report",
@@ -322,6 +323,7 @@ class MainTranslations extends Translations {
           "Closed": "የተዘጋ",
           "IN PROGRESS": "በሂደት ላይ",
           "CLOSED": "የተዘጋ",
+          "NON CORRUPTION": "ሙስና ያልሆነ",
           "No report found": "ምንም ጥቆማ የለም።",
 
           "There are no pending Report": "በመጠባበቅ ላይ ያለ ጥቆማ የለም",

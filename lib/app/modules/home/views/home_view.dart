@@ -109,6 +109,7 @@ class _HomeViewState extends State<HomeView> {
         buildTab('PENDING', Assets.icons.time, CustomColors.primery),
         buildTab('IN PROGRESS', Assets.icons.work, CustomColors.yellow),
         buildTab('CLOSED', Assets.icons.check, CustomColors.green),
+        buildTab('Non Corruption', Assets.icons.close, CustomColors.red),
       ],
     );
   }
@@ -138,7 +139,11 @@ class _HomeViewState extends State<HomeView> {
         ),
         buildFutureBuilder(
           controller.corruptionReportsModelClosed,
-          "There are no closed Report",
+          "There are no Closed Report",
+        ),
+        buildFutureBuilder(
+          controller.corruptionReportsModelNonCorruption,
+          "There are no Non Corruption Report",
         ),
       ],
     );

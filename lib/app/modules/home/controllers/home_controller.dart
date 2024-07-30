@@ -6,10 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController with SingleGetTickerProviderMixin {
-  static const int tabLength = 3;
+  static const int tabLength = 4;
   static const String statusClosed = "CLOSED";
   static const String statusPending = "PENDING";
   static const String statusInProgress = "IN_PROGRESS";
+  static const String statusNonCorruption = "NON_CORRUPTION";
 
   final count = 0.obs;
   late final TabController tabController;
@@ -21,6 +22,9 @@ class HomeController extends GetxController with SingleGetTickerProviderMixin {
   final RxList<CorruptionReportsModel> corruptionReportsModelPending =
       <CorruptionReportsModel>[].obs;
   final RxList<CorruptionReportsModel> corruptionReportsModelInprogress =
+      <CorruptionReportsModel>[].obs;
+
+  final RxList<CorruptionReportsModel> corruptionReportsModelNonCorruption =
       <CorruptionReportsModel>[].obs;
   List<Widget> featuredNews = [];
   final List<String> images = [
@@ -56,6 +60,7 @@ class HomeController extends GetxController with SingleGetTickerProviderMixin {
     allList.value = (result['my_reports'] as List)
         .map((e) => CorruptionReportsModel.fromJson(e))
         .toList();
+    print(allList.value.first.status);
     _filterReportsByStatus();
     networkStatus.value = NetworkStatus.SUCCESS;
   }
@@ -67,6 +72,8 @@ class HomeController extends GetxController with SingleGetTickerProviderMixin {
         _filterReportsByStatusType(statusPending);
     corruptionReportsModelInprogress.value =
         _filterReportsByStatusType(statusInProgress);
+    corruptionReportsModelNonCorruption.value =
+        _filterReportsByStatusType(statusNonCorruption);
   }
 
   List<CorruptionReportsModel> _filterReportsByStatusType(String status) {

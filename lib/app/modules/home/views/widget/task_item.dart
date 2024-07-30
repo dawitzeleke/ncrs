@@ -166,6 +166,8 @@ class TaskItem extends StatelessWidget {
       return "In progress".tr;
     } else if (status == "CLOSED") {
       return "Closed".tr;
+    } else if (status == "NON_CORRUPTION") {
+      return "NON CORRUPTION".tr;
     }
     return "";
   }
