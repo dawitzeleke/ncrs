@@ -68,7 +68,7 @@ class ReportDetailView extends StatelessWidget {
               isPast: true,
               eventchild: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [   
+                children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,6 +104,8 @@ class ReportDetailView extends StatelessWidget {
 
           //Federal Police
           ListView.builder(
+            scrollDirection: Axis.vertical,
+            physics: const AlwaysScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: model.corruptionReportStakeholders.length +
                 2, // +2 for the first and last static tiles
@@ -123,7 +125,7 @@ class ReportDetailView extends StatelessWidget {
                         style: GoogleFonts.poppins(
                           color: CustomColors.white,
                           fontWeight: FontWeight.bold,
-                          fontSize: CustomSizes.font_12,
+                          fontSize: CustomSizes.font_10,
                         ),
                       ),
                       Text(
@@ -149,7 +151,7 @@ class ReportDetailView extends StatelessWidget {
                         style: GoogleFonts.poppins(
                           color: CustomColors.white,
                           fontWeight: FontWeight.bold,
-                          fontSize: CustomSizes.font_12,
+                          fontSize: CustomSizes.font_10,
                         ),
                       ),
                     ],
@@ -185,7 +187,7 @@ class ReportDetailView extends StatelessWidget {
                         style: GoogleFonts.poppins(
                           color: CustomColors.white,
                           fontWeight: FontWeight.bold,
-                          fontSize: CustomSizes.font_12,
+                          fontSize: CustomSizes.font_10,
                         ),
                       ),
                       if (stakeholder.stakeholder.code ==

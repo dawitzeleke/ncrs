@@ -1,192 +1,172 @@
 import 'package:ecis/app/common/app_toasts.dart';
 import 'package:ecis/app/data/enums.dart';
-
 import 'package:ecis/app/modules/signup/data/muatation/otp_mutation.dart';
-
 import 'package:ecis/app/modules/signup/data/muatation/resendotp_mutation.dart';
-
 import 'package:ecis/app/modules/signup/data/muatation/signup_mutuation.dart';
-
 import 'package:ecis/app/routes/app_pages.dart';
-
 import 'package:ecis/services/graphql_conf.dart';
-
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class SignupController extends GetxController {
+  // Focus Nodes
   final phoneFocusNode = FocusNode();
 
-  final isPhoneValid = false.obs;
-
-  final isPasswordValid = false.obs;
-
+  // Form Keys
   final regFormKey = GlobalKey<FormState>();
 
+  // Text Controllers
   final phoneController = TextEditingController();
-
   final fullnameController = TextEditingController();
-
   final passwordController = TextEditingController();
-
   final coPasswordController = TextEditingController();
 
+  // Reactive Variables
+  final isPhoneValid = false.obs;
+  final isPasswordValid = false.obs;
   Rx<NetworkStatus> networkStatus = Rx(NetworkStatus.IDLE);
+  var resendOtpStarted = false.obs;
+  var otp = "".obs;
+  var verificationOtp = false.obs;
 
+  // GraphQL Configuration
   final graphQLConfiguration = GraphQLConfigurationForauth();
 
+  // Sign Up Method
   Future<void> signUp() async {
     networkStatus.value = NetworkStatus.LOADING;
 
-    if (phoneController.text.startsWith('09')) {
-      phoneController.text = phoneController.text.replaceFirst('09', '9');
-    }
+    _normalizePhoneNumber();
 
     if (passwordController.text == coPasswordController.text) {
       final client = graphQLConfiguration.clientToQuery();
-
       final result = await client.mutate(
         MutationOptions(
           document: gql(SignupQueryMutation.register),
-          variables: {
-            'input': {
-              'name': fullnameController.text,
-              'username': "+251${phoneController.text}",
-              'password': passwordController.text,
-              'password_confirmation': coPasswordController.text,
-            },
-          },
+          variables: _buildSignUpVariables(),
         ),
       );
 
       if (result.hasException) {
         networkStatus.value = NetworkStatus.ERROR;
-
-        print(result.exception);
-
-        final errors = result.exception!.graphqlErrors;
-
-        if (errors.isNotEmpty) {
-          final errorMessage = errors[0].message;
-
-          if (errorMessage
-              .contains("Validation failed for the field [register]")) {
-            AppToasts.showError("Phone number has already been taken".tr);
-          } else {
-            AppToasts.showError("failed, try again later".tr);
-          }
-        } else {
-          AppToasts.showError("failed, try again later".tr);
-        }
-
+        _handleGraphQLError(result.exception);
         return;
       }
 
       networkStatus.value = NetworkStatus.SUCCESS;
-
-      //  Get.delete<SignupController>();
-
       AppToasts.showSuccess("You have successfully registered".tr);
-
       Get.offAllNamed(Routes.LOGIN);
-
-      // Get.to(OtpScreen(
-
-      //   phone: phoneController.text,
-
-      // ));
     } else {
       networkStatus.value = NetworkStatus.ERROR;
-
-      AppToasts.showError("Password donot match".tr);
+      AppToasts.showError("Password do not match".tr);
     }
   }
 
+  // Check Registration Form
   void checkReg() {
     if (!regFormKey.currentState!.validate()) return;
-
     signUp();
   }
 
-  //OTP
-
-  //OTP
-
-  var resendotpstarted = false.obs;
-
-  var otp = "".obs;
-
-  var verificationOtp = false.obs;
-
+  // OTP Verification
   void verification(String phone) async {
-    print(phoneController.text);
-
     verificationOtp(true);
-
-    GraphQLClient client = graphQLConfiguration.clientToQuery();
-
-    QueryResult result = await client.mutate(
+    final client = graphQLConfiguration.clientToQuery();
+    final result = await client.mutate(
       MutationOptions(
         document: gql(OTPQueryMutation.otp),
-        variables: <String, dynamic>{
-          'input': {
-            'code': otp.value,
-            'username': "+251$phone",
-          }
-        },
+        variables: _buildOtpVariables(phone),
       ),
     );
 
+    verificationOtp(false);
+
     if (!result.hasException) {
-      verificationOtp(false);
-
-      if (result.data!['verifyOtp']["status"]
-          .toString()
-          .contains("INVALID_OTP")) {
-        AppToasts.showError("Invalid OTP".tr);
-      } else if (result.data!['verifyOtp']["status"]
-          .toString()
-          .contains("VERIFIED")) {
-        Get.offAllNamed(Routes.LOGIN);
-      }
+      _handleOtpVerification(result.data!['verifyOtp']["status"]);
     } else {
-      verificationOtp(false);
-
-      print(result.exception);
-
-      AppToasts.showError("Something went wrong".tr);
+      _handleGraphQLError(result.exception);
     }
   }
 
-  resendOtp() async {
-    resendotpstarted(true);
-
-    GraphQLClient client = graphQLConfiguration.clientToQuery();
-
-    QueryResult result = await client.mutate(
+  // Resend OTP
+  Future<void> resendOtp() async {
+    resendOtpStarted(true);
+    final client = graphQLConfiguration.clientToQuery();
+    final result = await client.mutate(
       MutationOptions(
         document: gql(ResendOTPQueryMutation.resenddotp),
-        variables: <String, dynamic>{
-          'input': {
-            'username': "+251${phoneController.text}",
-          }
-        },
+        variables: _buildResendOtpVariables(),
       ),
     );
 
-    if (!result.hasException) {
-      resendotpstarted(false);
+    resendOtpStarted(false);
 
+    if (!result.hasException) {
       AppToasts.showError("OTP resent".tr);
     } else {
-      resendotpstarted(false);
+      _handleGraphQLError(result.exception);
+    }
+  }
 
-      print(result.exception);
+  // Helper Methods
+  void _normalizePhoneNumber() {
+    if (phoneController.text.startsWith('09')) {
+      phoneController.text = phoneController.text.replaceFirst('09', '9');
+    }
+  }
 
-      AppToasts.showError("Something went wrong".tr);
+  Map<String, dynamic> _buildSignUpVariables() {
+    return {
+      'input': {
+        'name': fullnameController.text,
+        'username': "+251${phoneController.text}",
+        'password': passwordController.text,
+        'password_confirmation': coPasswordController.text,
+      },
+    };
+  }
+
+  Map<String, dynamic> _buildOtpVariables(String phone) {
+    return {
+      'input': {
+        'code': otp.value,
+        'username': "+251$phone",
+      },
+    };
+  }
+
+  Map<String, dynamic> _buildResendOtpVariables() {
+    return {
+      'input': {
+        'username': "+251${phoneController.text}",
+      },
+    };
+  }
+
+  void _handleGraphQLError(OperationException? exception) {
+    if (exception == null) return;
+
+    print(exception);
+    final errors = exception.graphqlErrors;
+
+    if (errors.isNotEmpty) {
+      final errorMessage = errors[0].message;
+      if (errorMessage.contains("Validation failed for the field [register]")) {
+        AppToasts.showError("Phone number has already been taken".tr);
+      } else {
+        AppToasts.showError("Failed, try again later".tr);
+      }
+    } else {
+      AppToasts.showError("Failed, try again later".tr);
+    }
+  }
+
+  void _handleOtpVerification(String status) {
+    if (status.contains("INVALID_OTP")) {
+      AppToasts.showError("Invalid OTP".tr);
+    } else if (status.contains("VERIFIED")) {
+      Get.offAllNamed(Routes.LOGIN);
     }
   }
 }

@@ -116,7 +116,7 @@ class OtpScreen extends GetView<SignupController> {
                       controller.resendOtp();
                     },
                     child: Obx(
-                      () => controller.resendotpstarted.value == true
+                      () => controller.resendOtpStarted.value == true
                           ? const CircularProgressIndicator(
                               color: CustomColors.primery)
                           : Text("Resend New Code".tr,
