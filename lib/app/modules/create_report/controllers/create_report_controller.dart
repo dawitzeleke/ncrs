@@ -22,9 +22,6 @@ import 'package:mime/mime.dart';
 class CreateReportController extends GetxController {
   final complainFormKey = GlobalKey<FormBuilderState>();
 
-  var isAgency = false.obs;
-  var isEMDMSServices = false.obs;
-  var isForeignEntity = false.obs;
   var clicked = false.obs;
   var isDocumentAvailable = false.obs;
   var isEvidenceAvailable = false.obs;
@@ -289,15 +286,26 @@ class CreateReportController extends GetxController {
   }
 
   void handleSuccess(String successMessage) async {
-    Get.find<HomeController>().fetchReports();
     clearForm();
+    Get.find<HomeController>().fetchReports();
+
     AppToasts.showSuccess(successMessage);
     await Get.offNamed(Routes.MAIN_PAGE);
   }
 
   void clearForm() {
+    clicked.value = false;
+    isDocumentAvailable.value = false;
+    isEvidenceAvailable.value = false;
+    isCorruption.value = false;
+    isReferred.value = false;
+    fileExtensions.clear();
+    meFiles.clear();
+    fileNames.clear();
+    fileSizes.clear();
     firstName.clear();
     middleName.clear();
+    associated.clear();
     lastName.clear();
     detail.clear();
     evidence.clear();
@@ -307,7 +315,6 @@ class CreateReportController extends GetxController {
     phone.clear();
     docFiles.clear();
     selectedFiles.clear();
-    complainFormKey.currentState?.reset();
   }
 }
 

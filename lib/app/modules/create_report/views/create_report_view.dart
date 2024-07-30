@@ -1,35 +1,23 @@
-// ignore_for_file: library_private_types_in_public_api
-
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:ecis/app/common/app_toasts.dart';
 import 'package:ecis/app/common/button/custom_normal_button.dart';
 import 'package:ecis/app/common/diloag/upload_dilaog_file.dart';
 import 'package:ecis/app/common/form/phone_number_input.dart';
-
 import 'package:ecis/app/common/form/text_input_with_builder.dart';
 import 'package:ecis/app/common/loading/custom_loading_widget.dart';
 import 'package:ecis/app/data/enums.dart';
 import 'package:ecis/gen/assets.gen.dart';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:ecis/config/themes/app_theme.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_svg/svg.dart';
-
 import 'package:form_validator/form_validator.dart';
-
 import 'package:get/get.dart';
-
 import 'package:google_fonts/google_fonts.dart';
-
 import 'package:sizer/sizer.dart';
-
 import '../controllers/create_report_controller.dart';
 
 class CreateReportView extends GetView<CreateReportController> {
@@ -38,638 +26,172 @@ class CreateReportView extends GetView<CreateReportController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: buildAppBar(),
-        body: FormBuilder(
-          key: controller.complainFormKey,
-          autovalidateMode: AutovalidateMode.disabled,
-          clearValueOnUnregister: false,
-          child: Stack(children: [
-            Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                      child: Padding(
-                    padding: EdgeInsets.fromLTRB(7.w, 3.w, 7.w, 0),
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          height: 2.h,
-                        ),
-                        SizedBox(
-                          width: 85.w,
-                          child: Text(
-                            'State your report'.tr,
-                            style: GoogleFonts.poppins(
-                              color: CustomColors.black,
-                              fontWeight: FontWeight.bold,
-                              fontSize: CustomSizes.font_12,
+      appBar: buildAppBar(),
+      body: FormBuilder(
+        key: controller.complainFormKey,
+        autovalidateMode: AutovalidateMode.disabled,
+        clearValueOnUnregister: false,
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(7.w, 3.w, 7.w, 0),
+              child: Column(
+                children: [
+                  SizedBox(height: 2.h),
+                  buildHeaderText('State your report'.tr, CustomColors.black,
+                      CustomSizes.font_12),
+                  SizedBox(height: 1.h),
+                  buildHeaderText(
+                      'your report will remain anonymous throughout the process'
+                          .tr,
+                      CustomColors.grey,
+                      CustomSizes.font_10),
+                  SizedBox(height: 2.h),
+                  buildHeaderText('your Personal profile'.tr,
+                      CustomColors.primery, CustomSizes.font_12),
+                  buildTextFormBuilder(
+                    "First name".tr,
+                    controller.firstName,
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.deny(RegExp('[0-9]')),
+                    ],
+                    false,
+                  ),
+                  buildTextFormBuilder(
+                    "Middle name".tr,
+                    controller.middleName,
+                    false,
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.deny(RegExp('[0-9]')),
+                    ],
+                  ),
+                  buildTextFormBuilder(
+                    "last name".tr,
+                    controller.lastName,
+                    false,
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.deny(RegExp('[0-9]')),
+                    ],
+                  ),
+                  buildRadioGroup(
+                    'Make sure that what you are Reporting is a crime of corruption'
+                        .tr,
+                    'my_language',
+                    ['Yes It is'.tr, 'I am not sure'.tr],
+                    (value) =>
+                        controller.isCorruption.value = value == "Yes It is".tr,
+                  ),
+                  buildRadioGroup(
+                    'Make sure that the information you indicate is not provided to any other party'
+                        .tr,
+                    'Referred',
+                    ['Not Referred'.tr, 'Referred to judicial institutions'.tr],
+                    (value) => controller.isReferred.value =
+                        value == "Not Referred".tr,
+                  ),
+                  buildHeaderText('Briefly write the information you Report'.tr,
+                      CustomColors.primery, CustomSizes.font_12),
+                  buildTextFormBuilder("Detail".tr, controller.detail, true,
+                      maxLength: 100, maxLines: 3),
+                  buildHeaderText(
+                      'The full name of the person directly concerned with the Report'
+                          .tr,
+                      CustomColors.primery,
+                      CustomSizes.font_12),
+                  buildTextFormBuilder(
+                    "Full name".tr,
+                    controller.fullName,
+                    true,
+                    inputFormatters: <TextInputFormatter>[
+                      FilteringTextInputFormatter.deny(RegExp('[0-9]')),
+                    ],
+                  ),
+                  buildHeaderText('The address of the person'.tr,
+                      CustomColors.primery, CustomSizes.font_12),
+                  buildTextFormBuilder(
+                      "Residential address".tr, controller.address, true),
+                  buildTextFormBuilder(
+                      "Workplace/Institution".tr, controller.workplace, true),
+                  buildTextFormBuilder(
+                    "Phone number".tr,
+                    controller.phone,
+                    false,
+                    inputFormatters: [
+                      PhoneNumberInputFormatter(maxLength: 30),
+                    ],
+                  ),
+                  buildHeaderText(
+                      'Names and addresses of other associated parties to whom the suggestion of corruption applies'
+                          .tr,
+                      CustomColors.primery,
+                      CustomSizes.font_12),
+                  buildTextFormBuilder(
+                      "Associated parties".tr, controller.associated, false,
+                      maxLength: 100, maxLines: 3),
+                  buildRadioGroup(
+                      'Indicate where the commission can find physical and documented evidence'
+                          .tr,
+                      'I know',
+                      ['I know'.tr, 'I do not know'.tr], (value) {
+                    if (value == "I know".tr) {
+                      controller.isEvidenceAvailable.value = true;
+                    } else {
+                      controller.evidence.clear();
+                      controller.isEvidenceAvailable.value = false;
+                    }
+                  }),
+                  Obx(() => controller.isEvidenceAvailable.isTrue
+                      ? buildTextFormBuilder(
+                          "Evidence".tr,
+                          controller.evidence,
+                          controller.isEvidenceAvailable.value ? true : false,
+                          maxLength: 100,
+                          maxLines: 3,
+                        )
+                      : const SizedBox()),
+                  buildRadioGroup(
+                      'If there are documents that will help the commission'.tr,
+                      'Yes',
+                      ['Yes'.tr, 'No'.tr], (value) {
+                    if (value == "Yes".tr) {
+                      controller.isDocumentAvailable.value = true;
+                    } else {
+                      controller.isDocumentAvailable.value = false;
+                    }
+                  }),
+                  Obx(
+                    () => controller.isDocumentAvailable.isTrue
+                        ? buildFilePicker(context)
+                        : const SizedBox(),
+                  ),
+                  SizedBox(height: 2.h),
+                  Obx(
+                    () => controller.isDocumentAvailable.isTrue
+                        ? Visibility(
+                            visible: controller.fileNames.isNotEmpty,
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: controller.fileNames.length,
+                              itemBuilder: (context, index) =>
+                                  _buildListItem(index),
                             ),
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 1.h,
-                        ),
-                        SizedBox(
-                          width: 85.w,
-                          child: Text(
-                            'your report will remain anonymous throughout the process'
-                                .tr,
-                            style: GoogleFonts.poppins(
-                              color: CustomColors.grey,
-                              fontSize: CustomSizes.font_10,
-                            ),
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 2.h,
-                        ),
-                        SizedBox(
-                          width: 85.w,
-                          child: Text(
-                            'your Personal profile'.tr,
-                            style: GoogleFonts.poppins(
-                              color: CustomColors.primery,
-                              fontWeight: FontWeight.bold,
-                              fontSize: CustomSizes.font_12,
-                            ),
-                            maxLines: 4,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Column(
-                            children: [
-                              TextFormBuilder(
-                                isMandatory: false,
-                                maxlength: 30,
-                                inputFormatters: <TextInputFormatter>[
-                                  FilteringTextInputFormatter.deny(
-                                      RegExp('[0-9]')),
-                                ],
-                                labelText: "First name".tr,
-                                controller: controller.firstName,
-                                hint: 'First name'.tr,
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: false,
-                                maxlength: 30,
-                                inputFormatters: <TextInputFormatter>[
-                                  FilteringTextInputFormatter.deny(
-                                      RegExp('[0-9]')),
-                                ],
-                                labelText: "Middle name".tr,
-                                controller: controller.middleName,
-                                hint: 'Middle name'.tr,
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: false,
-                                maxlength: 30,
-                                inputFormatters: <TextInputFormatter>[
-                                  FilteringTextInputFormatter.deny(
-                                      RegExp('[0-9]')),
-                                ],
-                                labelText: "last name".tr,
-                                controller: controller.lastName,
-                                hint: 'last name'.tr,
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  SizedBox(
-                                    width: 57.w,
-                                    child: Text(
-                                      'Make sure that what you are Reporting is a crime of corruption'
-                                          .tr,
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.primery,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: CustomSizes.font_12,
-                                      ),
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  Text(
-                                    "*",
-                                    style: TextStyle(
-                                        color: CustomColors.darkRed,
-                                        fontSize: CustomSizes.font_14),
-                                  ),
-                                ],
-                              ),
-                              FormBuilderRadioGroup(
-                                name: 'my_language',
-                                activeColor: CustomColors.primery,
-                                validator: ValidationBuilder()
-                                    .required('this field is required'.tr)
-                                    .build(),
-                                decoration: InputDecoration(
-                                  labelStyle: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  enabledBorder: const UnderlineInputBorder(
-                                    borderSide: BorderSide(
-                                      color: Colors.transparent,
-                                    ),
-                                  ),
-                                ),
-                                onChanged: (value) {
-                                  if (value == "Yes It is".tr) {
-                                    controller.isCorruption.value = true;
-                                  } else {
-                                    controller.isCorruption.value = false;
-                                  }
-                                },
-                                options: [
-                                  'Yes It is'.tr,
-                                  'I am not sure'.tr,
-                                ]
-                                    .map((lang) => FormBuilderFieldOption(
-                                          value: lang,
-                                          child: Text(
-                                            lang,
-                                            style: GoogleFonts.poppins(
-                                              color: CustomColors.grey,
-                                              fontSize: CustomSizes.font_12,
-                                            ),
-                                          ),
-                                        ))
-                                    .toList(growable: false),
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  SizedBox(
-                                    width: 57.w,
-                                    child: Text(
-                                      'Make sure that the information you indicate is not provided to any other party'
-                                          .tr,
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.primery,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: CustomSizes.font_12,
-                                      ),
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  Text(
-                                    "*",
-                                    style: TextStyle(
-                                        color: CustomColors.darkRed,
-                                        fontSize: CustomSizes.font_14),
-                                  ),
-                                ],
-                              ),
-                              FormBuilderRadioGroup(
-                                name: 'Referred',
-                                activeColor: CustomColors.primery,
-                                validator: ValidationBuilder()
-                                    .required('this field is required'.tr)
-                                    .build(),
-                                decoration: InputDecoration(
-                                  labelStyle: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  enabledBorder: const UnderlineInputBorder(
-                                    borderSide: BorderSide(
-                                      color: Colors.transparent,
-                                    ),
-                                  ),
-                                ),
-                                onChanged: (value) {
-                                  if (value == "Not Referred".tr) {
-                                    controller.isReferred.value = true;
-                                  } else {
-                                    controller.isReferred.value = false;
-                                  }
-                                },
-                                options: [
-                                  'Not Referred'.tr,
-                                  'Referred to judicial institutions'.tr,
-                                ]
-                                    .map((lang) => FormBuilderFieldOption(
-                                          value: lang,
-                                          child: Text(
-                                            lang,
-                                            style: GoogleFonts.poppins(
-                                              color: CustomColors.grey,
-                                              fontSize: CustomSizes.font_12,
-                                            ),
-                                          ),
-                                        ))
-                                    .toList(growable: false),
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              SizedBox(
-                                width: 85.w,
-                                child: Text(
-                                  'Briefly write the information you Report'.tr,
-                                  style: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  maxLines: 4,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: true,
-                                validator: ValidationBuilder()
-                                    .required('Detail is required'.tr)
-                                    .build(),
-                                labelText: "Detail".tr,
-                                controller: controller.detail,
-                                maxlength: 100,
-                                maxline: 3,
-                                hint: '',
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              SizedBox(
-                                width: 85.w,
-                                child: Text(
-                                  'The full name of the person directly concerned with the Report'
-                                      .tr,
-                                  style: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  maxLines: 4,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: true,
-                                maxlength: 30,
-                                validator: ValidationBuilder()
-                                    .required('Full Name is required'.tr)
-                                    .build(),
-                                inputFormatters: <TextInputFormatter>[
-                                  FilteringTextInputFormatter.deny(
-                                      RegExp('[0-9]')),
-                                ],
-                                labelText: "Full name".tr,
-                                controller: controller.fullName,
-                                hint: 'Full name'.tr,
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              SizedBox(
-                                width: 85.w,
-                                child: Text(
-                                  'The address of the person'.tr,
-                                  style: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  maxLines: 4,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: true,
-                                validator: ValidationBuilder()
-                                    .required(
-                                        'Residential address is required'.tr)
-                                    .build(),
-                                maxlength: 30,
-                                labelText: "Residential address".tr,
-                                controller: controller.address,
-                                hint: '',
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: true,
-                                maxlength: 30,
-                                validator: ValidationBuilder()
-                                    .required(
-                                        'Workplace/Institution is required'.tr)
-                                    .build(),
-                                labelText: "Workplace/Institution".tr,
-                                controller: controller.workplace,
-                                hint: '',
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: false,
-                                maxlength: 30,
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [
-                                  PhoneNumberInputFormatter(maxLength: 30),
-                                ],
-                                labelText: "Phone number".tr,
-                                controller: controller.phone,
-                                hint: '',
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  SizedBox(
-                                    width: 57.w,
-                                    child: Text(
-                                      'Names and addresses of other associated parties to whom the suggestion of corruption applies'
-                                          .tr,
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.primery,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: CustomSizes.font_12,
-                                      ),
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              TextFormBuilder(
-                                isMandatory: false,
-                                labelText: "Associated parties".tr,
-                                controller: controller.associated,
-                                maxlength: 100,
-                                maxline: 3,
-                                hint: '',
-                                showClearButton: false,
-                                autoFocus: false,
-                                onChanged: (value) {},
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  SizedBox(
-                                    width: 65.w,
-                                    child: Text(
-                                      'Indicate where the commission can find physical and documented evidence'
-                                          .tr,
-                                      style: GoogleFonts.poppins(
-                                        color: CustomColors.primery,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: CustomSizes.font_12,
-                                      ),
-                                      maxLines: 4,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  Text(
-                                    "*",
-                                    style: TextStyle(
-                                        color: CustomColors.darkRed,
-                                        fontSize: CustomSizes.font_14),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              FormBuilderRadioGroup(
-                                name: 'evidence',
-                                onChanged: (value) {
-                                  if (value == "I know".tr) {
-                                    controller.isEvidenceAvailable.value = true;
-                                  } else {
-                                    controller.evidence.clear();
-                                    controller.isEvidenceAvailable.value =
-                                        false;
-                                  }
-                                },
-                                activeColor: CustomColors.primery,
-                                decoration: InputDecoration(
-                                  labelStyle: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  enabledBorder: const UnderlineInputBorder(
-                                    borderSide: BorderSide(
-                                      color: Colors.transparent,
-                                    ),
-                                  ),
-                                ),
-                                options: [
-                                  'I know'.tr,
-                                  'I do not know'.tr,
-                                ]
-                                    .map((lang) => FormBuilderFieldOption(
-                                          value: lang,
-                                          child: Text(
-                                            lang,
-                                            style: GoogleFonts.poppins(
-                                              color: CustomColors.grey,
-                                              fontSize: CustomSizes.font_12,
-                                            ),
-                                          ),
-                                        ))
-                                    .toList(growable: false),
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              Obx(() => controller.isEvidenceAvailable.isTrue
-                                  ? TextFormBuilder(
-                                      isMandatory:
-                                          controller.isEvidenceAvailable.value
-                                              ? true
-                                              : false,
-                                      validator:
-                                          controller.isEvidenceAvailable.value
-                                              ? ValidationBuilder()
-                                                  .required(
-                                                      'evidence is required'.tr)
-                                                  .build()
-                                              : null,
-                                      labelText: "Evidence".tr,
-                                      controller: controller.evidence,
-                                      maxlength: 100,
-                                      maxline: 3,
-                                      hint: '',
-                                      showClearButton: false,
-                                      autoFocus: false,
-                                      onChanged: (value) {},
-                                    )
-                                  : const SizedBox()),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              SizedBox(
-                                width: 85.w,
-                                child: Text(
-                                  'If there are documents that will help the commission'
-                                      .tr,
-                                  style: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  maxLines: 4,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              FormBuilderRadioGroup(
-                                name: 'isdocuments',
-                                onChanged: (value) {
-                                  if (value == "Yes".tr) {
-                                    controller.isDocumentAvailable.value = true;
-                                  } else {
-                                    controller.isDocumentAvailable.value =
-                                        false;
-                                  }
-                                },
-                                activeColor: CustomColors.primery,
-                                decoration: InputDecoration(
-                                  labelStyle: GoogleFonts.poppins(
-                                    color: CustomColors.primery,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: CustomSizes.font_12,
-                                  ),
-                                  enabledBorder: const UnderlineInputBorder(
-                                    borderSide: BorderSide(
-                                      color: Colors.transparent,
-                                    ),
-                                  ),
-                                ),
-                                options: [
-                                  'Yes'.tr,
-                                  'No'.tr,
-                                ]
-                                    .map((lang) => FormBuilderFieldOption(
-                                          value: lang,
-                                          child: Text(
-                                            lang,
-                                            style: GoogleFonts.poppins(
-                                              color: CustomColors.grey,
-                                              fontSize: CustomSizes.font_12,
-                                            ),
-                                          ),
-                                        ))
-                                    .toList(growable: false),
-                              ),
-                              SizedBox(
-                                height: 2.h,
-                              ),
-                              Obx(
-                                () => controller.isDocumentAvailable.isTrue
-                                    ? buildFilePicker(context)
-                                    : const SizedBox(),
-                              ),
-                              SizedBox(height: 2.h),
-                              Obx(
-                                () => controller.isDocumentAvailable.isTrue
-                                    ? Visibility(
-                                        visible:
-                                            controller.fileNames.isNotEmpty,
-                                        child: ListView.builder(
-                                          shrinkWrap: true,
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
-                                          itemCount:
-                                              controller.fileNames.length,
-                                          itemBuilder: (context, index) =>
-                                              _buildListItem(index),
-                                        ),
-                                      )
-                                    : const SizedBox(),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 2.h,
-                        ),
-                      ],
-                    ),
-                  )),
-                ),
-                buildSubmitButton(),
-              ],
+                          )
+                        : const SizedBox(),
+                  ),
+                  buildSubmitButton(),
+                ],
+              ),
             ),
             Obx(
               () => controller.networkStatus.value == NetworkStatus.LOADING
                   ? const CustomLoadingWidget()
                   : const SizedBox(),
             )
-          ]),
-        ));
+          ],
+        ),
+      ),
+    );
   }
 
   buildFilePicker(context) {
@@ -746,69 +268,6 @@ class CreateReportView extends GetView<CreateReportController> {
           ],
         );
       },
-    );
-  }
-
-  buildSubmitButton() {
-    return Padding(
-      padding: const EdgeInsets.all(12.0),
-      child: CustomNormalButton(
-        text: 'Submit Report'.tr,
-        textStyle: GoogleFonts.poppins(
-          color: CustomColors.white,
-        ),
-        textcolor: CustomColors.white,
-        buttoncolor: CustomColors.primery,
-        borderRadius: CustomSizes.radius_7,
-        padding: EdgeInsets.symmetric(
-          vertical: CustomSizes.mp_v_2,
-          horizontal: CustomSizes.mp_w_6,
-        ),
-        onPressed: () {
-          if (controller.isDocumentAvailable.value &&
-              controller.selectedFiles.isEmpty) {
-            AppToasts.showError("Please add Documnats".tr);
-          } else {
-            if (!controller.validateForm()) {
-              // Form is valid, proceed with actions
-              AppToasts.showError("Please fill all the required fields".tr);
-            }
-          }
-        },
-      ),
-    );
-  }
-
-  AppBar buildAppBar() {
-    return AppBar(
-      backgroundColor: CustomColors.white,
-
-      elevation: 0,
-
-      //automaticallyImplyLeading: false,
-
-      leading: IconButton(
-        icon: Icon(
-          Icons.arrow_back,
-          size: CustomSizes.icon_size_6,
-          color: CustomColors.primery,
-        ),
-        onPressed: (() {
-          Get.back();
-        }),
-      ),
-
-      centerTitle: true,
-
-      title: Text(
-        "Create Report".tr,
-        style: GoogleFonts.poppins(
-          color: CustomColors.grey,
-          fontSize: CustomSizes.font_14,
-        ),
-      ),
-
-      leadingWidth: 15.w,
     );
   }
 
@@ -951,5 +410,177 @@ class CreateReportView extends GetView<CreateReportController> {
     final String fileExt = fileN.split('.').last.toLowerCase();
 
     controller.fileExtensions.add(fileExt);
+  }
+
+  buildSubmitButton() {
+    return Padding(
+      padding: const EdgeInsets.all(12.0),
+      child: CustomNormalButton(
+        text: 'Submit Report'.tr,
+        textStyle: GoogleFonts.poppins(
+          color: CustomColors.white,
+        ),
+        textcolor: CustomColors.white,
+        buttoncolor: CustomColors.primery,
+        borderRadius: CustomSizes.radius_7,
+        padding: EdgeInsets.symmetric(
+          vertical: CustomSizes.mp_v_2,
+          horizontal: CustomSizes.mp_w_6,
+        ),
+        onPressed: () {
+          if (controller.isDocumentAvailable.value &&
+              controller.selectedFiles.isEmpty) {
+            AppToasts.showError("Please add Documnats".tr);
+          } else {
+            if (!controller.validateForm()) {
+              // Form is valid, proceed with actions
+              AppToasts.showError("Please fill all the required fields".tr);
+            }
+          }
+        },
+      ),
+    );
+  }
+
+  AppBar buildAppBar() {
+    return AppBar(
+      backgroundColor: CustomColors.white,
+
+      elevation: 0,
+
+      //automaticallyImplyLeading: false,
+
+      leading: IconButton(
+        icon: Icon(
+          Icons.arrow_back,
+          size: CustomSizes.icon_size_6,
+          color: CustomColors.primery,
+        ),
+        onPressed: (() {
+          Get.back();
+        }),
+      ),
+
+      centerTitle: true,
+
+      title: Text(
+        "Create Report".tr,
+        style: GoogleFonts.poppins(
+          color: CustomColors.grey,
+          fontSize: CustomSizes.font_14,
+        ),
+      ),
+
+      leadingWidth: 15.w,
+    );
+  }
+
+  Widget buildHeaderText(String text, Color color, double fontSize) {
+    return SizedBox(
+      width: 85.w,
+      child: Text(
+        text,
+        style: GoogleFonts.poppins(
+          color: color,
+          fontWeight: FontWeight.bold,
+          fontSize: fontSize,
+        ),
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+      ),
+    );
+  }
+
+  Widget buildTextFormBuilder(
+      String labelText, TextEditingController controller, bool isMandatory,
+      {int maxLength = 30,
+      int maxLines = 1,
+      List<TextInputFormatter> inputFormatters = const []}) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        children: [
+          TextFormBuilder(
+            isMandatory: isMandatory,
+            maxlength: maxLength,
+            maxline: maxLines,
+            inputFormatters: inputFormatters,
+            labelText: labelText,
+            controller: controller,
+            hint: labelText,
+            showClearButton: false,
+            autoFocus: false,
+            onChanged: (value) {},
+          ),
+          SizedBox(height: 2.h),
+        ],
+      ),
+    );
+  }
+
+  Widget buildRadioGroup(String text, String name, List<String> options,
+      Function(String?) onChanged) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            SizedBox(
+              width: 70.w,
+              child: Text(
+                text,
+                style: GoogleFonts.poppins(
+                  color: CustomColors.primery,
+                  fontWeight: FontWeight.bold,
+                  fontSize: CustomSizes.font_12,
+                ),
+                maxLines: 4,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            Text(
+              "*",
+              style: TextStyle(
+                color: CustomColors.darkRed,
+                fontSize: CustomSizes.font_14,
+              ),
+            ),
+          ],
+        ),
+        FormBuilderRadioGroup(
+          name: name,
+          activeColor: CustomColors.primery,
+          validator:
+              ValidationBuilder().required('this field is required'.tr).build(),
+          decoration: InputDecoration(
+            labelStyle: GoogleFonts.poppins(
+              color: CustomColors.primery,
+              fontWeight: FontWeight.bold,
+              fontSize: CustomSizes.font_12,
+            ),
+            enabledBorder: const UnderlineInputBorder(
+              borderSide: BorderSide(
+                color: Colors.transparent,
+              ),
+            ),
+          ),
+          onChanged: onChanged,
+          options: options
+              .map((lang) => FormBuilderFieldOption(
+                    value: lang,
+                    child: Text(
+                      lang,
+                      style: GoogleFonts.poppins(
+                        color: CustomColors.grey,
+                        fontSize: CustomSizes.font_12,
+                      ),
+                    ),
+                  ))
+              .toList(growable: false),
+        ),
+        SizedBox(height: 2.h),
+      ],
+    );
   }
 }
