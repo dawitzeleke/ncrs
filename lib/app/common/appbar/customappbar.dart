@@ -53,21 +53,25 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               padding: const EdgeInsets.all(8.0),
               child: Row(
                 children: [
-                  Text(
-                    title,
-                    style: GoogleFonts.robotoSerif(
-                      color: CustomColors.primery,
-                      fontSize: CustomSizes.font_16,
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: GoogleFonts.robotoSerif(
+                        color: CustomColors.primery,
+                        fontSize: CustomSizes.font_16,
+                      ),
                     ),
                   ),
                   SizedBox(
                     width: 1.w,
                   ),
-                  Text(
-                    title2,
-                    style: GoogleFonts.robotoSerif(
-                      color: CustomColors.grey,
-                      fontSize: CustomSizes.font_16,
+                  Expanded(
+                    child: Text(
+                      title2,
+                      style: GoogleFonts.robotoSerif(
+                        color: CustomColors.grey,
+                        fontSize: CustomSizes.font_16,
+                      ),
                     ),
                   ),
                 ],

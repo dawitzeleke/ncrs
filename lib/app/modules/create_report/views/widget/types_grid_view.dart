@@ -115,7 +115,7 @@ class _MyOrderViewState extends State<GridViewCardExample> {
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Text(
-                                      report.name,
+                                      report.name.tr,
                                       style: GoogleFonts.poppins(
                                         color: CustomColors.black,
                                         fontSize: CustomSizes.font_11,

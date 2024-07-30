@@ -179,7 +179,7 @@ class LoginView extends GetView<LoginController> {
         text: TextSpan(
           children: [
             TextSpan(
-              text: "Don't have an account ?".tr,
+              text: "Don't have an account?".tr,
               style: GoogleFonts.robotoSerif(
                 color: CustomColors.black,
                 fontSize: CustomSizes.font_12,

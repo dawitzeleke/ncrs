@@ -56,9 +56,38 @@ class ReportDetailView extends StatelessWidget {
               isFirst: true,
               isLast: false,
               isPast: true,
-              eventchild: _buildEventChild(
-                "Report Placed".tr,
-                "click here to view report".tr,
+              eventchild: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          "Report Placed".tr,
+                          style: GoogleFonts.poppins(
+                            color: CustomColors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: CustomSizes.font_12,
+                          ),
+                        ),
+                      ),
+                      SvgPicture.asset(
+                        Assets.icons.morecircle,
+                        color: CustomColors.secondary,
+                        width: CustomSizes.icon_size_8,
+                      ),
+                    ],
+                  ),
+                  Text(
+                    "click here to view report".tr,
+                    style: GoogleFonts.poppins(
+                        color: CustomColors.white,
+                        decoration: TextDecoration.underline,
+                        decorationColor: CustomColors.secondary),
+                  ),
+                ],
               ),
             ),
           ),
