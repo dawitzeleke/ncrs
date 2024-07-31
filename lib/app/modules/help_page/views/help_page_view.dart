@@ -18,6 +18,21 @@ class HelpPageView extends GetView<HelpPageController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        appBar: buildAppBar(),
+        backgroundColor: CustomColors.white,
+        body: const SafeArea(
+          child: Center(
+            child: Text(
+              "Coming soon",
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.w200,
+                color: Colors.black38,
+              ),
+            ),
+          ),
+        ));
+    return Scaffold(
       appBar: buildAppBar(),
       backgroundColor: CustomColors.white,
       body: SafeArea(

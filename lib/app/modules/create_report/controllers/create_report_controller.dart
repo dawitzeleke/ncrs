@@ -110,12 +110,12 @@ class CreateReportController extends GetxController {
     },
     {
       "question":
-          "7. Crimes of theft and concealment in the course of employment (Article 15),"
+          "7. Crimes of theft and concealment in the course of employment (Article 15)"
               .tr,
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
     {
-      "question": "8. Acting under false authority (Article 16), ".tr,
+      "question": "8. Acting under false authority (Article 16),".tr,
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
     {
@@ -134,7 +134,7 @@ class CreateReportController extends GetxController {
     },
     {
       "question":
-          "12. Granting or denying permission illegally (Article 20),".tr,
+          "12. Granting or denying permission illegally (Article 20)".tr,
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
     {
@@ -192,6 +192,12 @@ class CreateReportController extends GetxController {
     },
     {
       "question": "24. Severe negligence (Article 32),".tr,
+      "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
+    },
+    {
+      "question":
+          "25. Presenting money or property found in crime as legal and aiding in the crime (Article 33),"
+              .tr,
       "answer": "በስልጣን አላግባብ መገልገል (አንቀፅ 9) ማለት አንድ ሰው ........",
     },
   ];

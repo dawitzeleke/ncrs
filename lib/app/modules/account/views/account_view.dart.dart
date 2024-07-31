@@ -200,7 +200,7 @@ class AccountView extends GetView<AccountController> {
               right: CustomSizes.mp_w_4,
             ),
             child: Text(
-              "መለያህን አስተዳድር".tr,
+              "Manage your Account".tr,
               style: GoogleFonts.poppins(
                   fontWeight: FontWeight.w300,
                   fontSize: CustomSizes.font_12 * 1.1,

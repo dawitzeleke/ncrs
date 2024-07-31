@@ -47,9 +47,9 @@ class _ItemFaqState extends State<ItemFaq> {
   buildTopView() {
     return GestureDetector(
       onTap: () {
-        setState(() {
-          isExpanded = !isExpanded;
-        });
+        // setState(() {
+        //   isExpanded = !isExpanded;
+        // });
       },
       child: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -79,9 +79,9 @@ class _ItemFaqState extends State<ItemFaq> {
             ),
             IconButton(
               onPressed: () {
-                setState(() {
-                  isExpanded = !isExpanded;
-                });
+                // setState(() {
+                //   isExpanded = !isExpanded;
+                // });
               },
               icon: SvgPicture.asset(
                 isExpanded
