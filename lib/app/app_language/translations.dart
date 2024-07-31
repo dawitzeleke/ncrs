@@ -26,6 +26,24 @@ class MainTranslations extends Translations {
           "Full Name": "Full Name",
           "Already have an account ?": "Already have an account ?",
 
+          //forgot
+          "Please enter your Phone number": "Please enter your Phone number",
+          "You will receive a code to create a new pin.":
+              "You will receive a code to create a new pin.",
+          "Please, input you phone number": "Please, input you phone number",
+          "Send": "Send",
+          "Forgot password": "Forgot password",
+
+          //otp
+          "Verification": "Verification",
+          "Enter the OTP that is  sent to your phone number":
+              "Enter the OTP that is  sent to your phone number",
+          "please Enter OTP": "please Enter OTP",
+          "Submit": "Submit",
+          "New Password": "New Password",
+
+          "Confirm Password": "Confirm Password",
+
           ///home
           "Welcome": "Welcome",
 
@@ -887,6 +905,19 @@ Map<String, String> amharicDictionary = {
   'How to send a report': 'ጥቆማ እንዴት ይላካል',
   'How to follow a report status': 'የጥቆማ ሁኔታን እንዴት መከታተል ይቻላል',
   "Somaali": "ሱማሊኛ",
+//forgot
+  "Please enter your Phone number": "እባክዎን የስልክ ቁጥሮን ያስገቡ",
+  "You will receive a code to create a new pin.": "አዲስ ፒን ለመፍጠር ኮድ ይቀበላሉ።",
+  "Please, input you phone number": "እባክዎን የስልክ ቁጥሮን ያስገቡ",
+  "Send": "ላክ",
+  "Forgot password": "የይለፍ ቃል ረስተው",
+
+//otp
+  "Verification": "ማረጋገጫ",
+  "Enter the OTP that is  sent to your phone number":
+      "ወደ ስልክ ቁጥሮ የተላከውን ኦቲፒ ያስገቡ",
+  "please Enter OTP": "እባክዎን ኦቲፒ ያስገቡ",
+  "Submit": "አስገባ",
 };
 
 Map<String, String> affanOromoDictionary = {
