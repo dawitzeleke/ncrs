@@ -86,18 +86,18 @@ class _MyOrderViewState extends State<SettingView> {
               },
             ),
 
-            SizedBox(
-              height: 1.h,
-            ),
+            // SizedBox(
+            //   height: 1.h,
+            // ),
 
-            _buildSettingCard(
-              icon: Icons.document_scanner_sharp,
-              title: 'Terms and Conditions'.tr,
-              subtitle: 'Read the terms and conditions'.tr,
-              ontaps: () {
-                Get.toNamed(Routes.TERMS_AND_CONDITIONS);
-              },
-            ),
+            // _buildSettingCard(
+            //   icon: Icons.document_scanner_sharp,
+            //   title: 'Terms and Conditions'.tr,
+            //   subtitle: 'Read the terms and conditions'.tr,
+            //   ontaps: () {
+            //     Get.toNamed(Routes.TERMS_AND_CONDITIONS);
+            //   },
+            // ),
 
             SizedBox(
               height: 1.h,
@@ -112,16 +112,16 @@ class _MyOrderViewState extends State<SettingView> {
               },
             ),
 
-            SizedBox(
-              height: 1.h,
-            ),
+            // SizedBox(
+            //   height: 1.h,
+            // ),
 
-            _buildSettingCard(
-              icon: Icons.thumb_up,
-              title: 'Rate us'.tr,
-              subtitle: 'Leave a rating and review'.tr,
-              ontaps: () {},
-            ),
+            // _buildSettingCard(
+            //   icon: Icons.thumb_up,
+            //   title: 'Rate us'.tr,
+            //   subtitle: 'Leave a rating and review'.tr,
+            //   ontaps: () {},
+            // ),
 
             SizedBox(
               height: 1.h,

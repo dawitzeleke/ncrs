@@ -55,6 +55,10 @@ dependencies:
   timeago: ^3.6.1
   http_parser: ^4.0.2
 
+  # for web page view
+  # https://pub.dev/packages/webview_flutter
+  webview_flutter: ^4.8.0
+
 dev_dependencies:
   flutter_lints: ^3.0.2
   flutter_test:

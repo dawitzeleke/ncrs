@@ -243,7 +243,7 @@ class LanguageView extends GetView<LanguageController> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 LanguageButton(
-                  languageName: 'Affan Oromoo',
+                  languageName: 'Afaan Oromoo',
                   isSelected: isSelectedFlags[2],
                   onPressed: () {
                     isSelectedFlags = List.filled(languages.length, false);

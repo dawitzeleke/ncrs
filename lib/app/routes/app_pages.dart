@@ -124,7 +124,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PRIVACY_POLICY,
-      page: () => const PrivacyPolicyView(),
+      page: () =>  PrivacyPolicyView(),
       binding: PrivacyPolicyBinding(),
     ),
     GetPage(

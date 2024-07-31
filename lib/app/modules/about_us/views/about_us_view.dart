@@ -80,7 +80,7 @@ class AboutUsView extends GetView<AboutUsController> {
       ],
 
       title: Text(
-        "About Us".tr,
+        "About us".tr,
         style: GoogleFonts.poppins(
           color: CustomColors.grey,
           fontSize: CustomSizes.font_14,
@@ -102,14 +102,14 @@ class UserInfo extends StatelessWidget {
       child: Column(
         children: <Widget>[
           Container(
-            padding: const EdgeInsets.only(left: 8.0, bottom: 4.0),
+            padding: const EdgeInsets.only(left: 18.0, bottom: 4.0),
             alignment: Alignment.topLeft,
             child: Text(
-              "Informations".tr,
+              "Information".tr,
               style: const TextStyle(
                 color: Colors.black87,
                 fontWeight: FontWeight.w500,
-                fontSize: 16,
+                fontSize: 18,
               ),
               textAlign: TextAlign.left,
             ),
@@ -159,8 +159,9 @@ class UserInfo extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              "Kathmandu@gmail.com",
+                              "CorruptionReportEthiopia@feacc.gov.et",
                               style: GoogleFonts.poppins(
+                                  fontSize: 13,
                                   fontWeight: FontWeight.normal,
                                   color: CustomColors.grey),
                             ),
@@ -173,33 +174,36 @@ class UserInfo extends StatelessWidget {
                               color: CustomColors.primery,
                             ),
                             title: Text(
-                              "Phone".tr,
+                              "Phone number".tr,
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             subtitle: Text(
-                              "0923232323",
+                              "0904050425",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.normal,
                                   color: CustomColors.grey),
                             ),
                           ),
                           ListTile(
+                            onTap: () {
+                              print("object");
+                            },
                             contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 4),
                             leading: const Icon(
-                              Icons.person,
+                              Icons.travel_explore_outlined,
                               color: CustomColors.primery,
                             ),
                             title: Text(
-                              "About us".tr,
+                              "website".tr,
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             subtitle: Text(
-                              "Test",
+                              "https://www.feacc.gov.et/",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.normal,
                                   color: CustomColors.grey),
@@ -248,9 +252,13 @@ class ProfileHeader extends StatelessWidget {
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 5.0),
-            Text(
-              subtitle!,
-              style: Theme.of(context).textTheme.titleSmall,
+            Padding(
+              padding: const EdgeInsets.only(left: 15.0, right: 15.0),
+              child: Text(
+                subtitle!,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
           ]
         ],
