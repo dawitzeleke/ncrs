@@ -112,41 +112,6 @@ class ReportDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildEventChild(String title, String subtitle) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: GoogleFonts.poppins(
-                color: CustomColors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: CustomSizes.font_12,
-              ),
-            ),
-            SvgPicture.asset(
-              Assets.icons.morecircle,
-              color: CustomColors.secondary,
-              width: CustomSizes.icon_size_8,
-            ),
-          ],
-        ),
-        Text(
-          subtitle,
-          style: GoogleFonts.poppins(
-            color: CustomColors.white,
-            decoration: TextDecoration.underline,
-            decorationColor: CustomColors.secondary,
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildFirstStaticTile() {
     return MyTimeLineTiles(
       isFirst: false,
@@ -178,7 +143,7 @@ class ReportDetailView extends StatelessWidget {
     return MyTimeLineTiles(
       isFirst: false,
       isLast: true,
-      isPast: model.status == "CLOSED",
+      isPast: model.status == "CLOSED" || model.status == "NON_CORRUPTION",
       eventchild: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -231,7 +196,8 @@ class ReportDetailView extends StatelessWidget {
       case "CLOSED":
         return "Closed".tr;
       case "NON_CORRUPTION":
-        return "NON CORRUPTION".tr;
+        return "The suggestion report sent is not a crime of corruption. Thank you for your suggestion"
+            .tr;
       default:
         return "";
     }

@@ -67,6 +67,9 @@ class MainTranslations extends Translations {
           "IN PROGRESS": "IN PROGRESS",
           "CLOSED": "CLOSED",
           "NON CORRUPTION": "NON CORRUPTION",
+          "The suggestion report sent is not a crime of corruption. Thank you for your suggestion":
+              "The suggestion report sent is not a crime of corruption. Thank you for your suggestion",
+
           "No report found": "No report found",
           "There are no pending Report": "There are no pending Report",
           "There are no Inprogress Report": "There are no Inprogress Report",
@@ -904,6 +907,9 @@ Map<String, String> amharicDictionary = {
   'How to send a report': 'ጥቆማ እንዴት ይላካል',
   'How to follow a report status': 'የጥቆማ ሁኔታን እንዴት መከታተል ይቻላል',
   "Somaali": "ሱማሊኛ",
+  "The suggestion report sent is not a crime of corruption. Thank you for your suggestion":
+      "የተላከው ጥቆማ የሙስና ወንጀል አይደለም ስለሰጡን ጥቆማ እናመሰግናለን",
+
 //forgot
   "Please enter your Phone number": "እባክዎን የስልክ ቁጥሮን ያስገቡ",
   "You will receive a code to create a new pin.": "አዲስ ፒን ለመፍጠር ኮድ ይቀበላሉ።",
