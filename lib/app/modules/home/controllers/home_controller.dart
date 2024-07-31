@@ -5,7 +5,8 @@ import 'package:ecis/app/modules/home/data/quary/reports__quary.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class HomeController extends GetxController with SingleGetTickerProviderMixin {
+class HomeController extends GetxController
+    with GetSingleTickerProviderStateMixin {
   static const int tabLength = 4;
   static const String statusClosed = "CLOSED";
   static const String statusPending = "PENDING";

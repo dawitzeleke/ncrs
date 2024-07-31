@@ -1,71 +1,40 @@
 import 'package:get/get.dart';
 
 import '../modules/about_us/bindings/about_us_binding.dart';
-
 import '../modules/about_us/views/about_us_view.dart';
-
 import '../modules/account/bindings/account_binding.dart';
-
 import '../modules/account/views/account_view.dart.dart';
-
 import '../modules/change_password/bindings/change_password_binding.dart';
-
 import '../modules/change_password/views/change_password_view.dart';
-
 import '../modules/create_report/bindings/create_report_binding.dart';
-
 import '../modules/create_report/views/create_report_view.dart';
-
+import '../modules/forgot_password/bindings/forgot_password_binding.dart';
+import '../modules/forgot_password/views/forgot_password_view.dart';
 import '../modules/help_page/bindings/help_page_binding.dart';
-
 import '../modules/help_page/views/help_page_view.dart';
-
 import '../modules/home/bindings/home_binding.dart';
-
 import '../modules/home/views/home_view.dart';
-
 import '../modules/language/bindings/language_binding.dart';
-
 import '../modules/language/views/language_view.dart';
-
 import '../modules/login/bindings/login_binding.dart';
-
 import '../modules/login/views/login_view.dart';
-
 import '../modules/logout/bindings/logout_binding.dart';
-
 import '../modules/logout/views/logout_view.dart';
-
 import '../modules/main_page/bindings/main_page_binding.dart';
-
 import '../modules/main_page/views/main_page_view.dart';
-
 import '../modules/notification/bindings/notification_binding.dart';
-
 import '../modules/notification/views/notification_view.dart';
-
 import '../modules/privacy_policy/bindings/privacy_policy_binding.dart';
-
 import '../modules/privacy_policy/views/privacy_policy_view.dart';
-
 import '../modules/remove_account/bindings/remove_account_binding.dart';
-
 import '../modules/remove_account/views/remove_account_view.dart';
-
 import '../modules/setting/bindings/setting_binding.dart';
-
 import '../modules/setting/views/setting_view.dart';
-
 import '../modules/signup/bindings/signup_binding.dart';
-
 import '../modules/signup/views/signup_view.dart';
-
 import '../modules/spalsh/bindings/spalsh_binding.dart';
-
 import '../modules/spalsh/views/spalsh_view.dart';
-
 import '../modules/terms_and_conditions/bindings/terms_and_conditions_binding.dart';
-
 import '../modules/terms_and_conditions/views/terms_and_conditions_view.dart';
 
 // ignore_for_file: constant_identifier_names
@@ -162,6 +131,11 @@ class AppPages {
       name: _Paths.TERMS_AND_CONDITIONS,
       page: () => const TermsAndConditionsView(),
       binding: TermsAndConditionsBinding(),
+    ),
+    GetPage(
+      name: _Paths.FORGOT_PASSWORD,
+      page: () => const ForgotPasswordView(),
+      binding: ForgotPasswordBinding(),
     ),
   ];
 }

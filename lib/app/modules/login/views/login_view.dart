@@ -201,15 +201,20 @@ class LoginView extends GetView<LoginController> {
   }
 
   Widget _buildForgotPassword() {
-    return Container(
-      margin: const EdgeInsets.only(top: 10),
-      alignment: Alignment.centerRight,
-      child: Text(
-        "Forgot Password?".tr,
-        style: GoogleFonts.robotoSerif(
-          color: CustomColors.primery,
-          fontSize: CustomSizes.font_12,
-          fontWeight: FontWeight.w600,
+    return GestureDetector(
+      onTap: () {
+        Get.toNamed(Routes.FORGOT_PASSWORD);
+      },
+      child: Container(
+        margin: const EdgeInsets.only(top: 10),
+        alignment: Alignment.centerRight,
+        child: Text(
+          "Forgot Password?".tr,
+          style: GoogleFonts.robotoSerif(
+            color: CustomColors.primery,
+            fontSize: CustomSizes.font_12,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );

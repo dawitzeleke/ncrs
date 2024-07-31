@@ -17,6 +17,7 @@ import '../controllers/remove_account_controller.dart';
 class RemoveAccountView extends GetView<RemoveAccountController> {
   RemoveAccountView({Key? key}) : super(key: key);
 
+  @override
   final RemoveAccountController controller = Get.put(RemoveAccountController());
 
   @override

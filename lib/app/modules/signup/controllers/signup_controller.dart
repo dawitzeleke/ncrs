@@ -3,6 +3,7 @@ import 'package:ecis/app/data/enums.dart';
 import 'package:ecis/app/modules/signup/data/muatation/otp_mutation.dart';
 import 'package:ecis/app/modules/signup/data/muatation/resendotp_mutation.dart';
 import 'package:ecis/app/modules/signup/data/muatation/signup_mutuation.dart';
+import 'package:ecis/app/modules/signup/views/widget/otp_screen.dart';
 import 'package:ecis/app/routes/app_pages.dart';
 import 'package:ecis/services/graphql_conf.dart';
 import 'package:flutter/material.dart';
@@ -55,8 +56,10 @@ class SignupController extends GetxController {
       }
 
       networkStatus.value = NetworkStatus.SUCCESS;
-      AppToasts.showSuccess("You have successfully registered".tr);
-      Get.offAllNamed(Routes.LOGIN);
+      AppToasts.showSuccess(
+          "You have successfully registered please verify otp".tr);
+
+      Get.to(OtpScreen(phone: phoneController.text));
     } else {
       networkStatus.value = NetworkStatus.ERROR;
       AppToasts.showError("Password do not match".tr);

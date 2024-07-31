@@ -73,7 +73,7 @@ class _SignupViewState extends State<SignupView> {
 class SignupForm extends StatelessWidget {
   final SignupController controller;
 
-  const SignupForm({required this.controller});
+  const SignupForm({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -88,11 +88,11 @@ class SignupForm extends StatelessWidget {
           PasswordInputField(controller: controller),
           ConfirmPasswordInputField(controller: controller),
           SizedBox(height: 1.h),
-          ForgotPassword(),
+          const ForgotPassword(),
           SizedBox(height: 1.h),
           SignupButton(controller: controller),
           const Spacer(),
-          AlreadyHaveAccount(),
+          const AlreadyHaveAccount(),
         ],
       ),
     );
@@ -102,7 +102,7 @@ class SignupForm extends StatelessWidget {
 class UsernameInput extends StatelessWidget {
   final SignupController controller;
 
-  const UsernameInput({required this.controller});
+  const UsernameInput({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +130,7 @@ class UsernameInput extends StatelessWidget {
 class PhoneNumberInputField extends StatelessWidget {
   final SignupController controller;
 
-  const PhoneNumberInputField({required this.controller});
+  const PhoneNumberInputField({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +162,7 @@ class PhoneNumberInputField extends StatelessWidget {
 class PasswordInputField extends StatelessWidget {
   final SignupController controller;
 
-  const PasswordInputField({required this.controller});
+  const PasswordInputField({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -193,7 +193,7 @@ class PasswordInputField extends StatelessWidget {
 class ConfirmPasswordInputField extends StatelessWidget {
   final SignupController controller;
 
-  const ConfirmPasswordInputField({required this.controller});
+  const ConfirmPasswordInputField({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -224,7 +224,7 @@ class ConfirmPasswordInputField extends StatelessWidget {
 class SignupButton extends StatelessWidget {
   final SignupController controller;
 
-  const SignupButton({required this.controller});
+  const SignupButton({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -265,6 +265,8 @@ class SignupButton extends StatelessWidget {
 }
 
 class AlreadyHaveAccount extends StatelessWidget {
+  const AlreadyHaveAccount({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -296,6 +298,8 @@ class AlreadyHaveAccount extends StatelessWidget {
 }
 
 class ForgotPassword extends StatelessWidget {
+  const ForgotPassword({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(
