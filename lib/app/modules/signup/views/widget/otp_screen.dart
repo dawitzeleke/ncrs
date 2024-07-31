@@ -104,7 +104,7 @@ class OtpScreen extends GetView<SignupController> {
                               () => controller.verificationOtp.value == true
                                   ? const CircularProgressIndicator(
                                       color: Colors.white)
-                                  : Text('Submit'.tr,
+                                  : Text('Change Password'.tr,
                                       style: GoogleFonts.poppins(
                                           color: CustomColors.secondary)),
                             )))),

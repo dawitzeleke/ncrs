@@ -698,7 +698,6 @@ Map<String, String> amharicDictionary = {
   'Password': 'የይለፍ ቃል ',
   'Please enter your Password': 'እባክዎ የይለፍ ቁጥርዎን ያስገቡ',
   'Password must be 12': 'የይለፍ ቃል እርዝመት ቢያንስ 12 አሃዝ መሆን አለበት',
-  'Forgot Password': 'የይለፍ ቃል እረስተዋል',
   'Forgot Password?': 'የይለፍ ቃል እረስተዋል?',
   "Don't have an account?": "መለያ የለዎትም?",
   'Signup': 'መለያ ይፍጠሩ',
@@ -896,7 +895,7 @@ Map<String, String> amharicDictionary = {
   'Old Password': 'የድሮ የይለፍ ቃል',
   'Confirm Password': 'የይለፍ ቃል ያረጋግጡ',
   'Update Password': 'የይለፍ ቃልዎን ያሻሽሉ ',
-  'Change Password': 'Change Password',
+  'Change Password': 'የይለፍ ቃል ይቀይሩ',
   'Please enter your old Password and a new Password':
       'እባክዎ የድሮ እና አዲስ የይለፍ ቃልዎን ያስገቡ',
   'Remove Account': 'መለያዎን ይዘርዙ',
@@ -916,11 +915,12 @@ Map<String, String> amharicDictionary = {
       "የተላከው ጥቆማ የሙስና ወንጀል አይደለም ስለሰጡን ጥቆማ እናመሰግናለን",
 
 //forgot
-  "Please enter your Phone number": "እባክዎን የስልክ ቁጥሮን ያስገቡ",
-  "You will receive a code to create a new pin.": "አዲስ ፒን ለመፍጠር ኮድ ይቀበላሉ።",
+  "Please enter your Phone number": "እባክዎን የስልክ ቁጥርዎን ያስገቡ",
+  "You will receive a code to create a new pin.":
+      "አዲስ የይለፍ ቃል ለመፍጠር የሚስጥር ቁጥር በስልክ ቁጥርዎ ይደርሰዎታል።",
   "Please, input you phone number": "እባክዎን የስልክ ቁጥሮን ያስገቡ",
-  "Send": "ላክ",
-  "Forgot password": "የይለፍ ቃል ረስተው",
+  "Send": "ይላኩ",
+  "Forgot password": "የይለፍ ቃል እረስተዋል",
 
 //otp
   "Verification": "ማረጋገጫ",

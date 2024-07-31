@@ -117,7 +117,7 @@ class OtpScreenForgot extends GetView<ForgotPasswordController> {
                                   ? const CircularProgressIndicator(
                                       color: Colors.white)
                                   : Text(
-                                      'Submit'.tr,
+                                      'Change Password'.tr,
                                       style: GoogleFonts.robotoSerif(
                                         color: CustomColors.white,
                                         fontSize: CustomSizes.font_12,
