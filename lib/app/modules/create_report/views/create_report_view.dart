@@ -362,33 +362,43 @@ class CreateReportView extends GetView<CreateReportController> {
   }
 
   Future<void> _pickFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    FilePickerResult? result =
+        await FilePicker.platform.pickFiles(allowMultiple: true);
 
-    if (result != null && result.files.single.path != null) {
-      final myRaw = File(result.files.single.path!);
-      final size = await myRaw.length() / 1024; // Size in KB
+    if (result != null && result.files.isNotEmpty) {
+      if (result.files.length > 5) {
+        AppToasts.showError("You can select up to 5 files only".tr);
+        return;
+      }
 
-      // Validate file size before adding to the list
-      const int maxSizeInBytes = 50000; // 50 MB
+      for (PlatformFile file in result.files) {
+        if (file.path != null) {
+          final myRaw = File(file.path!);
+          final size = await myRaw.length() / 1024; // Size in KB
 
-      if (size <= maxSizeInBytes) {
-        Uint8List myfile = await myRaw.readAsBytes();
-        String base64String = base64Encode(myfile);
-        getFileType(myRaw);
-        final PlatformFile pickedFile = PlatformFile(
-          path: result.files.single.path,
-          name: result.files.single.name,
-          size: size.toInt(),
-          bytes: myfile,
-        );
+          // Validate file size before adding to the list
+          const int maxSizeInBytes = 50000; // 50 MB
 
-        handleFilePickedSuccess(pickedFile);
-        controller.meFile.add(base64String);
-        controller.fileName.add(result.files.single.name);
-        controller.fileSize.add(size);
-      } else {
-        controller.uploaded = false;
-        AppToasts.showError("File Too Large".tr);
+          if (size <= maxSizeInBytes) {
+            Uint8List myfile = await myRaw.readAsBytes();
+            String base64String = base64Encode(myfile);
+            getFileType(myRaw);
+            final PlatformFile pickedFile = PlatformFile(
+              path: file.path,
+              name: file.name,
+              size: size.toInt(),
+              bytes: myfile,
+            );
+
+            handleFilePickedSuccess(pickedFile);
+            controller.meFile.add(base64String);
+            controller.fileName.add(file.name);
+            controller.fileSize.add(size);
+          } else {
+            controller.uploaded = false;
+            AppToasts.showError("File Too Large".tr);
+          }
+        }
       }
     }
   }
