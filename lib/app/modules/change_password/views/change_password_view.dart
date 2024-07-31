@@ -16,7 +16,6 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
       appBar: CustomAppBar(
         routeName: null,
         title: 'Change Password'.tr,
-        title2: '',
       ),
       body: buildChangepin(),
     );
@@ -146,7 +145,6 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
       onChanged: (value) {
         // Validate password on type
 
-
         // controller.isPasswordValid.value = isValid;
 
         // Check if the password is valid and display the appropriate text
@@ -191,7 +189,6 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
       onChanged: (value) {
         // Validate password on type
 
-
         // controller.isPasswordValid.value = isValid;
 
         // Check if the password is valid and display the appropriate text
@@ -235,7 +232,6 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
 
       onChanged: (value) {
         // Validate password on type
-
 
         // controller.isPasswordValid.value = isValid;
 

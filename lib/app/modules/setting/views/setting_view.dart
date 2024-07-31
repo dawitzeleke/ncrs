@@ -38,8 +38,7 @@ class _MyOrderViewState extends State<SettingView> {
     return Scaffold(
       backgroundColor: CustomColors.white,
       appBar: CustomAppBar(
-        title: ''.tr,
-        title2: 'Settings'.tr,
+        title: 'Settings'.tr,
         showActions: false,
         showLeading: false,
       ),

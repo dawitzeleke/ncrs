@@ -21,8 +21,7 @@ class NotificationView extends GetView<NotificationController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: ''.tr,
-        title2: 'Notification'.tr,
+        title: 'Notification'.tr,
         showActions: false,
         showLeading: false,
       ),

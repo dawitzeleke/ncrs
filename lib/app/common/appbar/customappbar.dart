@@ -8,7 +8,7 @@ import 'package:sizer/sizer.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
-  final String title2;
+
   final VoidCallback? routeName;
   final bool showLeading;
   final bool showActions;
@@ -19,7 +19,6 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({
     super.key,
     required this.title,
-    required this.title2,
     this.routeName,
     this.showLeading = true,
     this.showActions = false,
@@ -52,27 +51,18 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           ? Padding(
               padding: const EdgeInsets.all(8.0),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: GoogleFonts.robotoSerif(
-                        color: CustomColors.primery,
-                        fontSize: CustomSizes.font_16,
-                      ),
+                  Text(
+                    title,
+                    style: GoogleFonts.robotoSerif(
+                      color: CustomColors.primery,
+                      fontSize: CustomSizes.font_16,
                     ),
                   ),
                   SizedBox(
                     width: 1.w,
-                  ),
-                  Expanded(
-                    child: Text(
-                      title2,
-                      style: GoogleFonts.robotoSerif(
-                        color: CustomColors.grey,
-                        fontSize: CustomSizes.font_16,
-                      ),
-                    ),
                   ),
                 ],
               ),
