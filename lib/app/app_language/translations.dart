@@ -274,9 +274,8 @@ class MainTranslations extends Translations {
 
           //change password
 
-          "New Password": "New Password",
           "Old Password": "Old Password",
-          "Confirm Password": "Confirm Password",
+
           "Update Password": "Update Password",
           "Change Password": "Change Password",
           "Please enter your old Password and a new Password":
@@ -803,7 +802,7 @@ Map<String, String> amharicDictionary = {
   'Detail is required': 'ዝርዝሩ ይፈለጋል ',
   'Detail': 'ዝርዝር ',
   'The full name of the person directly concerned with the Report':
-      'የጠቋሚው ሙሉ ስም ከጥቆማው ጋር ቀጥታ ግንኙነት አለው  ',
+      'የተጠቋሚው ሙሉ ስም',
   'Full Name is require': 'ሙሉ ስም  ይፈለጋል ',
   'Full name': 'ሙሉ ስም',
   'The address of the person': 'የግለሰቡ አድራሻ ',
