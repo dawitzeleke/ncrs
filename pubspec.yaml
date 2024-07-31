@@ -59,6 +59,10 @@ dependencies:
   # https://pub.dev/packages/webview_flutter
   webview_flutter: ^4.8.0
 
+  # for opening external resources
+  # https://pub.dev/packages/url_launcher
+  url_launcher: ^6.2.6
+
 dev_dependencies:
   flutter_lints: ^3.0.2
   flutter_test:

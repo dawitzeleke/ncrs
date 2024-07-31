@@ -1,4 +1,5 @@
 import 'package:ecis/config/themes/app_theme.dart';
+import 'package:ecis/config/utils/externalUrls.dart';
 
 import 'package:ecis/gen/assets.gen.dart';
 
@@ -126,6 +127,10 @@ class UserInfo extends StatelessWidget {
                         color: Colors.grey,
                         tiles: [
                           ListTile(
+                            onTap: () {
+                              openLink(
+                                  "https://maps.app.goo.gl/oiU3mF5RnKXQECQu6");
+                            },
                             contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 4),
                             leading: const Icon(
@@ -139,7 +144,7 @@ class UserInfo extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              "Kathmandu",
+                              "የኢትዮዺያ ልማት ባንክ ላይ | ካዛንቺስ",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.normal,
                                   color: CustomColors.grey),
@@ -148,25 +153,91 @@ class UserInfo extends StatelessWidget {
                           ListTile(
                             contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 4),
-                            leading: const Icon(
-                              Icons.email,
-                              color: CustomColors.primery,
-                            ),
+                            // leading: const Icon(
+                            //   Icons.email,
+                            //   color: CustomColors.primery,
+                            // ),
                             title: Text(
                               "Email".tr,
                               style: GoogleFonts.poppins(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            subtitle: Text(
-                              "CorruptionReportEthiopia@feacc.gov.et",
-                              style: GoogleFonts.poppins(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.normal,
-                                  color: CustomColors.grey),
+                            subtitle: Column(
+                              children: [
+                                const SizedBox(
+                                  height: 10.0,
+                                ),
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.email,
+                                      color: CustomColors.primery,
+                                    ),
+                                    const SizedBox(
+                                      width: 10.0,
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        "samuelfeacethiopia@gmail.com",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.normal,
+                                            color: CustomColors.grey),
+                                      ),
+                                    ),
+                                    InkWell(
+                                      onTap: () {
+                                        openLink(
+                                            "mailto:samuelfeacethiopia@gmail.com");
+                                      },
+                                      child: const Icon(
+                                        Icons.open_in_new,
+                                        color: Colors.blue,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(
+                                  height: 20.0,
+                                ),
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.email,
+                                      color: CustomColors.primery,
+                                    ),
+                                    const SizedBox(
+                                      width: 10.0,
+                                    ),
+                                    Expanded(
+                                      child: Text(
+                                        "Ethiopian.corruption@feacc.gov.et",
+                                        style: GoogleFonts.poppins(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.normal,
+                                            color: CustomColors.grey),
+                                      ),
+                                    ),
+                                    InkWell(
+                                      onTap: () {
+                                        openLink(
+                                            "mailto:Ethiopian.corruption@feacc.gov.et");
+                                      },
+                                      child: const Icon(
+                                        Icons.open_in_new,
+                                        color: Colors.blue,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
                           ListTile(
+                            onTap: () {
+                              openPhoneCaller("0904050425");
+                            },
                             contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 4),
                             leading: const Icon(
@@ -189,6 +260,7 @@ class UserInfo extends StatelessWidget {
                           ListTile(
                             onTap: () {
                               print("object");
+                              openLink("https://www.feacc.gov.et/");
                             },
                             contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 4),
@@ -203,7 +275,7 @@ class UserInfo extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              "https://www.feacc.gov.et/",
+                              "www.feacc.gov.et",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.normal,
                                   color: CustomColors.grey),
