@@ -19,8 +19,8 @@ class ReportDetailView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Report'.tr,
-        title2: 'Status'.tr,
+        title: ''.tr,
+        title2: ''.tr,
         showActions: true,
         showLeading: true,
         actionIcon: const SizedBox(),

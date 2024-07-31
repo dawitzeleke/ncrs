@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:ecis/app/common/app_toasts.dart';
 import 'package:ecis/app/common/button/custom_normal_button.dart';
 import 'package:ecis/app/common/diloag/upload_dilaog_file.dart';
+import 'package:ecis/app/common/form/phone_number_input.dart';
 import 'package:ecis/app/common/form/text_input_with_builder.dart';
 import 'package:ecis/app/common/loading/custom_loading_widget.dart';
 import 'package:ecis/app/data/enums.dart';
@@ -111,14 +112,14 @@ class CreateReportView extends GetView<CreateReportController> {
                       "Residential address".tr, controller.address, true),
                   buildTextFormBuilder(
                       "Workplace/Institution".tr, controller.workplace, true),
-                  // buildTextFormBuilder(
-                  //   "Phone number".tr,
-                  //   controller.phone,
-                  //   false,
-                  //   inputFormatters: [
-                  //     PhoneNumberInputFormatter(maxLength: 30),
-                  //   ],
-                  // ),
+                  buildTextFormBuilder(
+                    "Phone number".tr,
+                    controller.phone,
+                    false,
+                    inputFormatters: [
+                      PhoneNumberInputFormatter(maxLength: 30),
+                    ],
+                  ),
                   buildHeaderText(
                       'Names and addresses of other associated parties to whom the suggestion of corruption applies'
                           .tr,

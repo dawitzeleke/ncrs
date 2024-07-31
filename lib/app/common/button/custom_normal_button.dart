@@ -52,7 +52,7 @@ class CustomNormalButton extends StatelessWidget {
       ),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom().copyWith(
-          backgroundColor: MaterialStateProperty.all<Color>(buttoncolor),
+          backgroundColor: WidgetStateProperty.all<Color>(buttoncolor),
         ),
         onPressed: onPressed,
         child: Padding(
@@ -147,8 +147,8 @@ class CustomNormalButtonBorder extends StatelessWidget {
               backgroundColor: buttoncolor,
             )
           : ButtonStyle(
-              backgroundColor: MaterialStateProperty.all<Color>(buttoncolor),
-              shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+              backgroundColor: WidgetStateProperty.all<Color>(buttoncolor),
+              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                   RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(borderRadius!),
                       side: BorderSide(color: buttoncolor)))),
@@ -221,7 +221,7 @@ class CustomNormalButton2 extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom().copyWith(
-          backgroundColor: MaterialStateProperty.all<Color>(buttoncolor)),
+          backgroundColor: WidgetStateProperty.all<Color>(buttoncolor)),
       onPressed: onPressed,
       child: Padding(
         padding: padding,
