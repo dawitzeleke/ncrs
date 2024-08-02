@@ -282,6 +282,7 @@ class MainTranslations extends Translations {
 
           "Update Password": "Update Password",
           "Change Password": "Change Password",
+          'Insert Otp': 'Insert Otp',
           "Please enter your old Password and a new Password":
               "Please enter your old Password and a new Password",
 
@@ -861,7 +862,7 @@ Map<String, String> amharicDictionary = {
       'ጥቆማው ለኢትዮጵያ ፌደራል ፖሊስ ደርሶ በምርመራ ላይ ይገኛል',
   'Languages': 'ቋንቋዎች',
   'Select your preferred language': 'የሚፈልጉትን  ቋንቋ ይምረጡ',
-  'Set Language': 'ቋንቋ ያስተካክሉ',
+  'Set Language': 'ቋንቋ ይምረጡ',
   'Amharic': 'አማርኛ',
   'English': 'እንግሊዘኛ',
   'Afaan Oromo': 'አፋን ኦሮሞ ',
@@ -896,6 +897,7 @@ Map<String, String> amharicDictionary = {
   'Confirm Password': 'የይለፍ ቃል ያረጋግጡ',
   'Update Password': 'የይለፍ ቃልዎን ያሻሽሉ ',
   'Change Password': 'የይለፍ ቃል ይቀይሩ',
+  'Insert Otp': 'ኦቲፒ ያስገቡ',
   'Please enter your old Password and a new Password':
       'እባክዎ የድሮ እና አዲስ የይለፍ ቃልዎን ያስገቡ',
   'Remove Account': 'መለያዎን ይዘርዙ',
@@ -968,10 +970,10 @@ Map<String, String> affanOromoDictionary = {
   'PENDING': 'Eeggataa kan jiru',
   'Pending': 'Eeggataa kan jiru',
   'In progress': 'Adeemsa irra kan jiru',
-  'Closed': 'kan cufame',
-  'IN PROGRESS': 'adeemsa irra kan jiru',
-  'CLOSED': 'kan cufame',
-  "NON CORRUPTION": "MALAALAMALAA MALEE",
+  'Closed': 'Kan cufame',
+  'IN PROGRESS': 'Adeemsa irra kan jiru',
+  'CLOSED': 'Kan cufame',
+  "NON CORRUPTION": "Miti- Malaamaltummaa",
   'No report found': 'gabaasi hin argamne',
   'There are no pending Report': 'Gabaasni eeggaacha jiru hin jiru',
   'There are no Inprogress Report': 'Gabaasi adeemsa irra jiru hin jiru',

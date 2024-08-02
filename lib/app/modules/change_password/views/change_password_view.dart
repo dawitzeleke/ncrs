@@ -1,5 +1,7 @@
 import 'package:ecis/app/common/appbar/customappbar.dart';
 import 'package:ecis/app/common/form/password_input.dart';
+import 'package:ecis/app/common/loading/custom_loading_widget.dart';
+import 'package:ecis/app/data/enums.dart';
 import 'package:ecis/config/themes/app_theme.dart';
 import 'package:ecis/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -95,7 +97,7 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
                     SizedBox(height: 2.h),
                     GestureDetector(
                         onTap: () {
-                          // controller.checkupdate();
+                          controller.checkupdate();
                         },
                         child: Container(
                           width: double.infinity,
@@ -122,6 +124,11 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
             ),
           ),
         ),
+        Obx(
+          () => controller.networkStatus.value == NetworkStatus.LOADING
+              ? const CustomLoadingWidget()
+              : const SizedBox(),
+        ),
       ],
     );
   }
@@ -129,43 +136,12 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
   buildpininputold() {
     return Passwordinput(
       hint: 'Old Password'.tr,
-
       maxLength: 8,
-
-      // moreInstructions: const [
-
-      //   "Maximum  12 digits",
-
-      //   "Only Numbers, letter and special characters",
-
-      // ],
-
       isPassword: true,
-
-      onChanged: (value) {
-        // Validate password on type
-
-        // controller.isPasswordValid.value = isValid;
-
-        // Check if the password is valid and display the appropriate text
-      },
-
       validator: (value) {
-        if (value!.isEmpty) {
-          return 'Please enter your Password'.tr;
-        }
-
-        // if (!controller.isPasswordValid.value) {
-
-        //   return 'Password must be 8 length'.tr;
-
-        // }
-
-        return null;
+        return controller.validatePin(value!);
       },
-
       controller: controller.oldPasswordController,
-
       autofocus: false,
     );
   }
@@ -173,43 +149,12 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
   buildpininputNew() {
     return Passwordinput(
       hint: 'New Password'.tr,
-
       maxLength: 8,
-
-      // moreInstructions: const [
-
-      //   "Maximum  12 digits",
-
-      //   "Only Numbers, letter and special characters",
-
-      // ],
-
       isPassword: true,
-
-      onChanged: (value) {
-        // Validate password on type
-
-        // controller.isPasswordValid.value = isValid;
-
-        // Check if the password is valid and display the appropriate text
-      },
-
       validator: (value) {
-        if (value!.isEmpty) {
-          return 'Please enter your Password'.tr;
-        }
-
-        // if (!controller.isPasswordValid.value) {
-
-        //   return 'Password must be 8 length'.tr;
-
-        // }
-
-        return null;
+        return controller.validatePin(value!);
       },
-
       controller: controller.newPasswordController,
-
       autofocus: false,
     );
   }
@@ -217,43 +162,11 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
   buildpininputconfirm() {
     return Passwordinput(
       hint: 'Confirm Password'.tr,
-
-      maxLength: 8,
-
-      // moreInstructions: const [
-
-      //   "Maximum  12 digits",
-
-      //   "Only Numbers, letter and special characters",
-
-      // ],
-
       isPassword: true,
-
-      onChanged: (value) {
-        // Validate password on type
-
-        // controller.isPasswordValid.value = isValid;
-
-        // Check if the password is valid and display the appropriate text
-      },
-
       validator: (value) {
-        if (value!.isEmpty) {
-          return 'Please enter your Password'.tr;
-        }
-
-        // if (!controller.isPasswordValid.value) {
-
-        //   return 'Password must be 8 length'.tr;
-
-        // }
-
-        return null;
+        return controller.validatePin(value!);
       },
-
-      controller: controller.confirmnewPasswordController,
-
+      controller: controller.confirmPasswordController,
       autofocus: false,
     );
   }

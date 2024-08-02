@@ -32,6 +32,18 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                 ? const CustomLoadingWidget()
                 : const SizedBox(),
           ),
+          Positioned(
+            top: 12.0,
+            left: 12.0,
+            child: SafeArea(
+              child: IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  Get.back();
+                },
+              ),
+            ),
+          ),
         ],
       ),
     );
