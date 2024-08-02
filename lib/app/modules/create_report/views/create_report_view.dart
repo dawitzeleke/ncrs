@@ -275,10 +275,12 @@ class CreateReportView extends GetView<CreateReportController> {
     controller.meFile.removeAt(index);
     controller.fileName.removeAt(index);
     controller.fileSize.removeAt(index);
+    controller.selectedFile.removeAt(index);
   }
 
   Widget _buildListItem(int index) {
-    final String leadIcon = _getLeadIcon(controller.fileExtension[index]);
+    // Get the lead icon based on the file extension
+    String leadIcon = _getLeadIcon(controller.fileExtension[index]);
 
     return ListTile(
       leading: SvgPicture.asset(leadIcon),

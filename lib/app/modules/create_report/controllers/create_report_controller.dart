@@ -47,6 +47,7 @@ class CreateReportController extends GetxController {
   var isevidenceAvailable = false.obs;
 
   bool uploaded = false;
+  var leadIcon = " ".obs;
 
   RxList<String> fileExtension = <String>[].obs;
 
@@ -257,35 +258,25 @@ class CreateReportController extends GetxController {
     networkStatus.value = NetworkStatus.LOADING;
     GraphQLClient client = graphQLConfiguration.clientToQuery();
 
-    // Check if arrays are empty
-
     try {
       if (docFiles != null) {
         docFiles = await uploadFilesDoc(selectedFile);
-        // Upload successful, proceed with sending the report
       }
+
       final result = await sendReportMutation(client, docFiles);
+
       if (result.hasException) {
+        print("Error: ${result.exception.toString()}");
         handleError(result.exception.toString());
-        print(result.exception);
         networkStatus.value = NetworkStatus.ERROR;
-        // hasExceptions(result);
       } else {
-        // Handle success
-
         networkStatus.value = NetworkStatus.SUCCESS;
-
         handleSuccess("Report Sent".tr);
-
-        // navigateToReports();
       }
     } catch (e) {
       networkStatus.value = NetworkStatus.ERROR;
-      print(e);
-
+      print("Unexpected error: $e");
       handleError("An unexpected error occurred. Please try again later.".tr);
-
-      print("Error: An unexpected error occurred. Please try again later.");
     }
   }
 
@@ -332,7 +323,22 @@ class CreateReportController extends GetxController {
     GraphQLClient client,
     List<http.MultipartFile> docFiles,
   ) async {
-    // Print the variables and their values
+    print("Sending report mutation with variables:");
+    print({
+      'description': detail.text,
+      'institution_name': workplace.text,
+      'responsible_person': fullname.text,
+      'responsible_person_address': address.text,
+      'report_category_id': reportCategoriesId,
+      'report_place': isevidenceAvailable.value ? evidence.text : "null",
+      'share_contact': isRefered.value,
+      'is_corruption': isCorrupation.value,
+      'first_name': firstName.text,
+      'father_name': middleName.text,
+      'grand_father_name': lastName.text,
+      'attachments': docFiles.fold(
+          "", (previousValue, element) => previousValue + element.filename!),
+    });
 
     return await client.mutate(
       MutationOptions(
@@ -342,7 +348,6 @@ class CreateReportController extends GetxController {
             'description': detail.text,
             'institution_name': workplace.text,
             'responsible_person': fullname.text,
-            // 'responsible_person_phone': phone.text,
             'responsible_person_address': address.text,
             'report_category_id': reportCategoriesId,
             'report_place': isevidenceAvailable.value ? evidence.text : "null",
@@ -362,6 +367,12 @@ class CreateReportController extends GetxController {
       List<PlatformFile> files) async {
     // Initialize an empty list for uploaded files
     List<http.MultipartFile> uploadedFiles = [];
+
+    // Check if the input list is null or empty
+    if (files == null || files.isEmpty) {
+      print('No files to upload.');
+      return uploadedFiles;
+    }
 
     // Iterate through each PlatformFile representing a selected file
     for (PlatformFile platformFile in files) {
@@ -400,6 +411,7 @@ class CreateReportController extends GetxController {
 
           // Add the uploadedFile to the list
           uploadedFiles.add(uploadedFile);
+          print('File added for upload: $fileName');
         } catch (e) {
           print('Error processing file: $fileName - $e');
         }
