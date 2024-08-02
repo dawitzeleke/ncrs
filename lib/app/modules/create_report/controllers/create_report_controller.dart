@@ -370,6 +370,7 @@ class CreateReportController extends GetxController {
 
       // Check if file exists
       if (!file.existsSync()) {
+        print('File does not exist: ${platformFile.name}');
         continue; // Skip to next file if this one doesn't exist
       }
 
@@ -403,7 +404,7 @@ class CreateReportController extends GetxController {
           print('Error processing file: $fileName - $e');
         }
       } else {
-        print('Could not determine mime type for file: $fileName');
+        print('Could not determine MIME type for file: $fileName');
       }
     }
 

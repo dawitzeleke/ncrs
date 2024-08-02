@@ -32,42 +32,6 @@ class HelpPageView extends GetView<HelpPageController> {
             ),
           ),
         ));
-    return Scaffold(
-      appBar: buildAppBar(),
-      backgroundColor: CustomColors.white,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: 2.h,
-            ),
-            SizedBox(
-              width: 85.w,
-              child: Text(
-                'Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime mollitia,molestiae quas vel'
-                    .tr,
-                style: GoogleFonts.poppins(
-                  color: CustomColors.primery,
-                  fontWeight: FontWeight.normal,
-                  fontSize: CustomSizes.font_12,
-                ),
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            SizedBox(
-              height: 2.h,
-            ),
-            Expanded(child: buildFaqList()
-
-                //child: buildEmptyFaq(),
-
-                ),
-          ],
-        ),
-      ),
-    );
   }
 
   ListView buildFaqList() {
