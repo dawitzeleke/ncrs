@@ -160,7 +160,8 @@ class CreateReportView extends GetView<CreateReportController> {
                     }
                   }),
                   Obx(
-                    () => controller.isDocumnatAvailable.isTrue
+                    () => controller.isDocumnatAvailable.isTrue &&
+                            controller.selectedFile.length < 5
                         ? buildFilePicker(context)
                         : const SizedBox(),
                   ),
@@ -206,7 +207,7 @@ class CreateReportView extends GetView<CreateReportController> {
           controller.clicked.value = false;
         },
         onTap: () async {
-          if (controller.meFile.length < 5) {
+          if (controller.selectedFile.length < 5) {
             showUploadDialog(context);
           } else {
             AppToasts.showError("Upload limited to 5 files".tr);
