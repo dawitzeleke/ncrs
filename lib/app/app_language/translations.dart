@@ -1061,7 +1061,7 @@ Map<String, String> affanOromoDictionary = {
   'Briefly write the information you Report':
       'Gabaasa keessan gabaabsatti sirritti ibsaa',
   'Detail is required': 'Gadi fageenyan ibsuun barbaachisadha',
-  'Detail': 'Gadi fageenya',
+  'Detail': 'Bal"inaan',
   'The full name of the person directly concerned with the Report':
       'Maqaa guutuu nama kallattiin Gabaasa ilaallatu',
   'Full Name is require': 'Maqaan guutuu ni barbaachisa',
@@ -1136,7 +1136,8 @@ Map<String, String> affanOromoDictionary = {
   'Account': 'Akkaawuntii',
   'Manage your Account': 'Akkaawuntii keessan Hogganaa',
   'Help': 'Qajeelchu',
-  'Read the FAQs': 'Gaaffiiwwaan yeroo baay`ee gaafeatama dubisaa',
+  'Read the FAQs':
+      'Gaaffiwwan yeroo baayee irra deddeebiin gaafataman dubbisaa',
   'About us': "waa'ee keenya",
   'Learn more about us': "waa'ee keenya caalatti baraa",
   'Contact us': 'Nu argadhaa(Nu qunnamaa)',
