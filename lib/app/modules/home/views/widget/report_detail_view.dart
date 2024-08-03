@@ -33,7 +33,7 @@ class ReportDetailView extends StatelessWidget {
                 'Your Report Status progress'.tr,
                 style: GoogleFonts.robotoSerif(
                   color: CustomColors.grey,
-                  fontSize: CustomSizes.font_14,
+                  fontSize: CustomSizes.font_12,
                 ),
               ),
               buildStatus(context),

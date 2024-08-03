@@ -1099,6 +1099,8 @@ Map<String, String> affanOromoDictionary = {
   'Report': 'Gabaasa',
   'Status': 'Haala(sadarkaa)',
   'Your Report Status progress': 'Adeemsa haalli gabaasa keessani irra jiru',
+  "The suggestion report sent is not a crime of corruption. Thank you for your suggestion":
+      "Gabaasni yaada ergame yakka malaammaltummaa miti. Yaada keessaniif galatoomaa  ",
   'Report Placed': 'Gabaasi dhiyaate',
   'click here to view report': 'Gabaasa ilaaluuf as tuqaa',
   'The matter has reached the Federal Ethics and Anti-Corruption Commission of Ethiopia.':

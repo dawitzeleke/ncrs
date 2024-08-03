@@ -58,7 +58,7 @@ class AccountView extends GetView<AccountController> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Change Pin".tr,
+                          "Change Passowrd".tr,
                           style: GoogleFonts.poppins(
                               fontWeight: FontWeight.w200,
                               fontSize: CustomSizes.font_12,
