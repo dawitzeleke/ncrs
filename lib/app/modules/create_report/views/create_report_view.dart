@@ -114,10 +114,11 @@ class CreateReportView extends GetView<CreateReportController> {
                       "Workplace/Institution".tr, controller.workplace, true),
                   buildTextFormBuilder(
                     "Phone number".tr,
+                    maxLength: 10,
                     controller.phone,
                     false,
                     inputFormatters: [
-                      PhoneNumberInputFormatter(maxLength: 30),
+                      PhoneNumberInputFormatter(maxLength: 10),
                     ],
                   ),
                   buildHeaderText(
