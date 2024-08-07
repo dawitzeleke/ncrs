@@ -144,7 +144,7 @@ class UserInfo extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              "የኢትዮዺያ ልማት ባንክ ላይ | ካዛንቺስ",
+                              "ካዛንቺስ የኢትዮጵያ ልማት ባንክ ጎን",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.normal,
                                   color: CustomColors.grey),

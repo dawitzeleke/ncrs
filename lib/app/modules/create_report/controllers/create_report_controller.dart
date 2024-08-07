@@ -267,7 +267,8 @@ class CreateReportController extends GetxController {
 
       if (result.hasException) {
         print("Error: ${result.exception.toString()}");
-        handleError(result.exception.toString());
+        //  handleError(result.exception.toString());
+        handleError("An unexpected error occurred. Please try again later.".tr);
         networkStatus.value = NetworkStatus.ERROR;
       } else {
         networkStatus.value = NetworkStatus.SUCCESS;
@@ -444,7 +445,7 @@ class CreateReportController extends GetxController {
 
       print('GraphQL Error: ${graphQLError.message}');
 
-      handleError("GraphQL Error: ${graphQLError.message}");
+      //  handleError("GraphQL Error: ${graphQLError.message}");
     }
   }
 }

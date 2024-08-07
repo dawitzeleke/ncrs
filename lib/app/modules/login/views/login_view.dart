@@ -91,6 +91,7 @@ class LoginView extends GetView<LoginController> {
       textInputAction: TextInputAction.next,
       isMandatory: false,
       hint: '09*****',
+      
       labelText: "Phone number".tr,
       focusNode: controller.phoneFocusNode,
       autofocus: false,

@@ -210,7 +210,7 @@ class MainTranslations extends Translations {
           "Associated parties": "Associated parties",
           "Names and addresses of other associated parties to whom the suggestion of corruption applies":
               "Names and addresses of other associated parties to whom the suggestion of corruption applies",
-
+          "Report Sent": "Report Sent",
           // ReportDetailView
           "Report": "Report",
           "Status": "Status",
@@ -849,6 +849,7 @@ Map<String, String> amharicDictionary = {
   'It is being investigated whether the suggestion is a crime of corruption.':
       'ጥቆማው የሙስና ወንጀል ስለመሆኑ እየተጣራ ነው',
   'Cancel': 'ሰርዝ',
+  "Report Sent": "ጥቆማው በተሳካ ሁኔታ ተልኳል",
   'Upload': 'ጫን ',
   'Report Detail': 'የጥቆማው ዝርዝር ',
   'Responsible person': 'ኃለፊነትን የሚወስድ ሰው ',

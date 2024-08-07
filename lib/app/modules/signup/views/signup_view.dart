@@ -87,8 +87,8 @@ class SignupForm extends StatelessWidget {
           PhoneNumberInputField(controller: controller),
           PasswordInputField(controller: controller),
           ConfirmPasswordInputField(controller: controller),
-          SizedBox(height: 1.h),
-          const ForgotPassword(),
+          SizedBox(height: 2.h),
+          //const ForgotPassword(),
           SizedBox(height: 1.h),
           SignupButton(controller: controller),
           const Spacer(),
@@ -292,26 +292,6 @@ class AlreadyHaveAccount extends StatelessWidget {
             ),
           ),
         ]),
-      ),
-    );
-  }
-}
-
-class ForgotPassword extends StatelessWidget {
-  const ForgotPassword({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 10),
-      alignment: Alignment.centerRight,
-      child: Text(
-        "Forgot Password?".tr,
-        style: GoogleFonts.robotoSerif(
-          color: CustomColors.primery,
-          fontSize: CustomSizes.font_12,
-          fontWeight: FontWeight.w600,
-        ),
       ),
     );
   }
