@@ -349,6 +349,7 @@ class CreateReportController extends GetxController {
             'institution_name': workplace.text,
             'responsible_person': fullname.text,
             'responsible_person_address': address.text,
+            //  'responsible_person_phone': phone.text,
             'report_category_id': reportCategoriesId,
             'report_place': isevidenceAvailable.value ? evidence.text : "null",
             'share_contact': isRefered.value,
