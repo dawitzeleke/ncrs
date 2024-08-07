@@ -959,7 +959,7 @@ Map<String, String> affanOromoDictionary = {
   'NCRS': 'NCRS',
   'National Corruption Crime Reporting System':
       'Sirna gabaasa yakka malaammaltummaa biyyaalessaa',
-  'Create Report': 'Gabaasa Qopheessaa',
+  'Create Report': 'Gabaasaa',
   'Report Page': 'Fuula gabaasaa',
   'Bribery related corruptions': 'Malaammaltummaa gubboo waliin wal qabate',
   'Power related corruption': 'Malaammaltummaa aangoo waliin wal qabate',
@@ -978,7 +978,7 @@ Map<String, String> affanOromoDictionary = {
   'No report found': 'gabaasi hin argamne',
   'There are no pending Report': 'Gabaasni eeggaacha jiru hin jiru',
   'There are no Inprogress Report': 'Gabaasi adeemsa irra jiru hin jiru',
-  'There are no closed Report': 'Gabaasni cufame hin jiru',
+  'There are no Closed Report': 'Gabaasni cufame hin jiru',
   "There are no Non Corruption Report": "Gabaasni malaamaltummaa ta'e hin jiru",
   'Types of corruption': 'Gosa malaammaltummaa',
   'your report will remain anonymous throughout the process':
@@ -1114,7 +1114,7 @@ Map<String, String> affanOromoDictionary = {
   'Responsible person': 'Nama itti gaafatamumma fudhatu',
   'Institution name': 'Maqaa Dhaabbataa',
   'Description': 'Ibsa',
-  'Case number': 'lakkofsa dimma(lakkoofsa gabaasa)',
+  'Case number': 'Lakkoofsa gabaasa',
   'The suggestion reached the Ministry of Justice A decision has been made.':
       'The suggestion reached the Ministry of Justice A decision has been made.',
   'Thank you for your Report.': 'Gabaasa keessaniif galatooma',

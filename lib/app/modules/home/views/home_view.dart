@@ -131,19 +131,19 @@ class _HomeViewState extends State<HomeView> {
       children: [
         buildFutureBuilder(
           controller.corruptionReportsModelPending,
-          "There are no pending Report",
+          "There are no pending Report".tr,
         ),
         buildFutureBuilder(
           controller.corruptionReportsModelInprogress,
-          "There are no Inprogress Report",
+          "There are no Inprogress Report".tr,
         ),
         buildFutureBuilder(
           controller.corruptionReportsModelClosed,
-          "There are no Closed Report",
+          "There are no Closed Report".tr,
         ),
         buildFutureBuilder(
           controller.corruptionReportsModelNonCorruption,
-          "There are no Non Corruption Report",
+          "There are no Non Corruption Report".tr,
         ),
       ],
     );
