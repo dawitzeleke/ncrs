@@ -728,7 +728,7 @@ Map<String, String> amharicDictionary = {
   'No report found': 'ምንም ጥቆማ የለም ',
   'There are no pending Report': 'በመጠባበቅ ላይ ያለ ሪፖርት የለም።',
   'There are no Inprogress Report': 'ምንም በሂደት ላይ ያለ ሪፖርት የለም።',
-  'There are no closed Report': 'ምንም የተዘጋ ሪፖርት የለም።',
+  'There are no Closed Report': 'ምንም የተዘጋ ሪፖርት የለም።',
   "There are no Non Corruption Report": "የሙስና ያልሆነ ሪፖርት የለም",
   'Types of corruption': 'የሙስና ዓይነቶች',
   'your report will remain anonymous throughout the process':
@@ -898,7 +898,7 @@ Map<String, String> amharicDictionary = {
   'Confirm Password': 'የይለፍ ቃል ያረጋግጡ',
   'Update Password': 'የይለፍ ቃልዎን ያሻሽሉ ',
   'Change Password': 'የይለፍ ቃል ይቀይሩ',
-  'Insert Otp': 'ኦቲፒ ያስገቡ',
+  'Insert Otp': 'ያስገቡ',
   'Please enter your old Password and a new Password':
       'እባክዎ የድሮ እና አዲስ የይለፍ ቃልዎን ያስገቡ',
   'Remove Account': 'መለያዎን ይዘርዙ',
@@ -928,8 +928,10 @@ Map<String, String> amharicDictionary = {
 //otp
   "Verification": "ማረጋገጫ",
   "Enter the OTP that is  sent to your phone number":
-      "ወደ ስልክ ቁጥሮ የተላከውን ኦቲፒ ያስገቡ",
+      "በስልክ ቁጥርዎ የተላከለዎትን የሚስጥር ቁጥር ያስገቡ",
   "please Enter OTP": "እባክዎን ኦቲፒ ያስገቡ",
+  "Didn't receive any code?": "የሚስጥር ቁጥር አልደረሰኝም",
+  "Resend New Code": "እንደገና የሚስጥር ቁጥር ላክ",
   "Submit": "አስገባ",
   "Information": "መረጃ",
   "Location": "አድራሻ",
@@ -941,12 +943,13 @@ Map<String, String> affanOromoDictionary = {
   'NCRS 2024. All rights reserved': 'NCRS@2024.',
   'Phone number': 'Lakkoofsa Bilbilaa',
   'Please enter your Phone Number': 'Lakkoofsa bilbilaa keessan galchaa',
+  'Please enter your Phone number': 'Lakkoofsa bilbilaa keessan galchaa',
   'Invalid phone number': 'Lakkoofsa Bilbilaa dogoggoraa',
   'Password': 'Jecha darbii',
   'Please enter your Password': 'Jecha darbii galchaa',
   'Password must be 12': 'Jechi darbii arfiilee 12 tahu qaba',
-  'Forgot Password': 'Jecha darbii irraanfatanii',
-  'Forgot Password?': 'Jecha darbii irraanfatanii?',
+  'Forgot password': 'Jecha darbii irraanfattanii',
+  'Forgot Password?': 'Jecha darbii irraanfattanii?',
   "Don't have an account?": "Akkaawuntii hin qabaatin?",
   'Signup': "Galma'aa",
   'Login': 'Seenaa',
@@ -957,6 +960,7 @@ Map<String, String> affanOromoDictionary = {
   'Already have an account ?': 'Akkaawuntii qabduu?',
   'Welcome': 'Baga Nagaan Dhuftan',
   'NCRS': 'NCRS',
+  "Send": "Erguu",
   'National Corruption Crime Reporting System':
       'Sirna gabaasa yakka malaammaltummaa biyyaalessaa',
   'Create Report': 'Gabaasaa',
@@ -1178,12 +1182,20 @@ Map<String, String> affanOromoDictionary = {
   "Location": "Bakka",
   "Email": "Teessoo Imeelii",
   "website": "webiste",
+  "Verification": "Mirkaneessaa",
+  "Enter the OTP that is  sent to your phone number":
+      "OTP gara lakkoofsa bilbilaa keessaniitti ergame galchaa",
+  "please Enter OTP": "Mee OTP galchaa",
+  "Didn't receive any code?": "Koodii hin arganne?",
+  "Resend New Code": "Koodii haaraa irra deebi'ii ergi",
+  'Insert Otp': 'OTP galchi',
 };
 
 Map<String, String> tigrignaDictionary = {
   'NCRS 2024. All rights reserved': 'NCRS 2024. መሰሉ ብሕጊ ሕልው እዩ',
   'Phone number': 'ቑጽሪ ስልኪ',
   'Please enter your Phone Number': 'በይዘኦም ቑጽሪ ስልኮም የእትው',
+  'Please enter your Phone number': 'በይዘኦም ቑጽሪ ስልኮም የእትው',
   'Invalid phone number': 'ዝተሰሓሓተ ቑጽሪ ስልኪ',
   'Password': 'ናይ ምስጢር ቃል',
   'Please enter your Password': 'በይዘኦም ናይ ምስጢር ቑጽሮም የእትው',
@@ -1218,7 +1230,7 @@ Map<String, String> tigrignaDictionary = {
   'No report found': 'ዝኾነ ዓይነት ጥቆማ የለን',
   'There are no pending Report': 'There are no pending Report',
   'There are no Inprogress Report': 'There are no Inprogress Report',
-  'There are no closed Report': 'There are no closed Report',
+  'There are no Closed Report': 'There are no closed Report',
   "There are no Non Corruption Report": "Non Corruption Report ዝበሃል የለን",
   'Types of corruption': 'ዓይነታት ግዕዝይና',
   'your report will remain anonymous throughout the process':
@@ -1411,6 +1423,7 @@ Map<String, String> somaaliDictionary = {
   'NCRS 2024. All rights reserved': 'NCRS 2024. All rights reserved',
   'Phone number': 'lambaarka telefoonka',
   'Please enter your Phone Number': 'fadlan lambeerka telefoonka gali ',
+  'Please enter your Phone number': 'fadlan lambeerka telefoonka gali ',
   'Invalid phone number': 'waa telefoon lambeer oo khaldan ',
   'Password': 'lambeer sireed ',
   'Please enter your Password': 'fadlan lambeer sireed kaga gali',
@@ -1447,7 +1460,7 @@ Map<String, String> somaaliDictionary = {
   'No report found': 'wax ogaysiinta waxba ma jiran ',
   'There are no pending Report': 'There are no pending Report',
   'There are no Inprogress Report': 'There are no Inprogress Report',
-  'There are no closed Report': 'There are no closed Report',
+  'There are no Closed Report': 'There are no closed Report',
   "There are no Non Corruption Report":
       "Ma jiraan Warbixin aan Musuq-maasuq lahayn",
   'Types of corruption': 'noocyada musuqa ',

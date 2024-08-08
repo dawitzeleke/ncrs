@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import 'package:sizer/sizer.dart';
 
 import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:upgrader/upgrader.dart';
 
 import 'app/routes/app_pages.dart';
 
@@ -38,17 +39,19 @@ class App extends StatelessWidget {
     return Sizer(
       builder: (context, orientation, deviceType) => GraphQLProvider(
         client: GraphQLConfiguration().client,
-        child: GetMaterialApp(
-          builder: BotToastInit(),
-          navigatorObservers: [BotToastNavigatorObserver()],
-          debugShowCheckedModeBanner: false,
-          theme: ThemeData(primaryColor: Colors.white),
-          title: "Ethiopia Corruption Information System (ECIS)",
-          initialRoute: AppPages.INITIAL,
-          getPages: AppPages.routes,
-          translations: MainTranslations(),
-          locale: Locale(
-            selectedLocale,
+        child: UpgradeAlert(
+          child: GetMaterialApp(
+            builder: BotToastInit(),
+            navigatorObservers: [BotToastNavigatorObserver()],
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(primaryColor: Colors.white),
+            title: "Ethiopia Corruption Information System (ECIS)",
+            initialRoute: AppPages.INITIAL,
+            getPages: AppPages.routes,
+            translations: MainTranslations(),
+            locale: Locale(
+              selectedLocale,
+            ),
           ),
         ),
       ),

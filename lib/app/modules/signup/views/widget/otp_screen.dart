@@ -48,11 +48,11 @@ class OtpScreen extends GetView<SignupController> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Text("Verification", style: GoogleFonts.poppins()),
+                Text("Verification".tr, style: GoogleFonts.poppins()),
                 const SizedBox(height: 10),
                 Text(
                     textAlign: TextAlign.center,
-                    "Enter the OTP send to your phone number",
+                    "Enter the OTP that is  sent to your phone number".tr,
                     style: GoogleFonts.poppins()),
                 const SizedBox(height: 20),
                 Pinput(
@@ -109,7 +109,8 @@ class OtpScreen extends GetView<SignupController> {
                                           color: CustomColors.secondary)),
                             )))),
                 const SizedBox(height: 20),
-                Text("Didn't receive any code?", style: GoogleFonts.poppins()),
+                Text("Didn't receive any code?".tr,
+                    style: GoogleFonts.poppins()),
                 const SizedBox(height: 15),
                 GestureDetector(
                     onTap: () {
