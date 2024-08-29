@@ -9,6 +9,7 @@ import 'package:ecis/services/graphql_conf.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 class SignupController extends GetxController {
   // Focus Nodes
@@ -37,32 +38,39 @@ class SignupController extends GetxController {
   // Sign Up Method
   Future<void> signUp() async {
     networkStatus.value = NetworkStatus.LOADING;
-
-    _normalizePhoneNumber();
-
-    if (passwordController.text == coPasswordController.text) {
-      final client = graphQLConfiguration.clientToQuery();
-      final result = await client.mutate(
-        MutationOptions(
-          document: gql(SignupQueryMutation.register),
-          variables: _buildSignUpVariables(),
-        ),
-      );
-
-      if (result.hasException) {
-        networkStatus.value = NetworkStatus.ERROR;
-        _handleGraphQLError(result.exception);
-        return;
-      }
-
-      networkStatus.value = NetworkStatus.SUCCESS;
-      AppToasts.showSuccess(
-          "You have successfully registered please verify otp".tr);
-
-      Get.to(OtpScreen(phone: phoneController.text));
-    } else {
+    var connectivityResult = await (Connectivity().checkConnectivity());
+    if (connectivityResult == ConnectivityResult.none) {
       networkStatus.value = NetworkStatus.ERROR;
-      AppToasts.showError("Password do not match".tr);
+      AppToasts.showError("No internet connection".tr);
+    } else {
+      //   networkStatus.value = NetworkStatus.LOADING;
+
+      _normalizePhoneNumber();
+
+      if (passwordController.text == coPasswordController.text) {
+        final client = graphQLConfiguration.clientToQuery();
+        final result = await client.mutate(
+          MutationOptions(
+            document: gql(SignupQueryMutation.register),
+            variables: _buildSignUpVariables(),
+          ),
+        );
+
+        if (result.hasException) {
+          networkStatus.value = NetworkStatus.ERROR;
+          _handleGraphQLError(result.exception);
+          return;
+        }
+
+        networkStatus.value = NetworkStatus.SUCCESS;
+        AppToasts.showSuccess(
+            "You have successfully registered please verify otp".tr);
+
+        Get.to(OtpScreen(phone: phoneController.text));
+      } else {
+        networkStatus.value = NetworkStatus.ERROR;
+        AppToasts.showError("Password do not match".tr);
+      }
     }
   }
 

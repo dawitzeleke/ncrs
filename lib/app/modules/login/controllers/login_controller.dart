@@ -19,7 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:graphql_flutter/graphql_flutter.dart';
-
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginController extends GetxController {
@@ -47,27 +47,34 @@ class LoginController extends GetxController {
 
   Future<void> login() async {
     networkStatus.value = NetworkStatus.LOADING;
-
-    _normalizePhoneNumber();
-
-    final client = graphQLConfiguration.clientToQuery();
-
-    final result = await client.mutate(
-      MutationOptions(
-        document: gql(SignInQueryMutation.login),
-        variables: {
-          'input': {
-            'username': "+251${phoneController.text}",
-            'password': passwordController.text,
-          }
-        },
-      ),
-    );
-
-    if (!result.hasException) {
-      await _handleLoginSuccess(result);
+    var connectivityResult = await (Connectivity().checkConnectivity());
+    if (connectivityResult == ConnectivityResult.none) {
+      networkStatus.value = NetworkStatus.ERROR;
+      AppToasts.showError("No internet connection".tr);
     } else {
-      await _handleLoginFailure(result);
+      // There is an internet connection
+
+      _normalizePhoneNumber();
+
+      final client = graphQLConfiguration.clientToQuery();
+
+      final result = await client.mutate(
+        MutationOptions(
+          document: gql(SignInQueryMutation.login),
+          variables: {
+            'input': {
+              'username': "+251${phoneController.text}",
+              'password': passwordController.text,
+            }
+          },
+        ),
+      );
+
+      if (!result.hasException) {
+        await _handleLoginSuccess(result);
+      } else {
+        await _handleLoginFailure(result);
+      }
     }
   }
 
