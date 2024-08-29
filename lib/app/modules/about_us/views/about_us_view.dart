@@ -144,7 +144,7 @@ class UserInfo extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              "ካዛንቺስ የኢትዮጵያ ልማት ባንክ ጎን",
+                              "ኢትዮጵያ ልማት ባንክ ጎን | ካዛንቺስ",
                               style: GoogleFonts.poppins(
                                   fontWeight: FontWeight.normal,
                                   color: CustomColors.grey),
@@ -259,7 +259,6 @@ class UserInfo extends StatelessWidget {
                           ),
                           ListTile(
                             onTap: () {
-                              print("object");
                               openLink("https://www.feacc.gov.et/");
                             },
                             contentPadding: const EdgeInsets.symmetric(
