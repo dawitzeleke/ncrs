@@ -324,22 +324,22 @@ class CreateReportController extends GetxController {
     GraphQLClient client,
     List<http.MultipartFile> docFiles,
   ) async {
-    print("Sending report mutation with variables:");
-    print({
-      'description': detail.text,
-      'institution_name': workplace.text,
-      'responsible_person': fullname.text,
-      'responsible_person_address': address.text,
-      'report_category_id': reportCategoriesId,
-      'report_place': isevidenceAvailable.value ? evidence.text : "null",
-      'share_contact': isRefered.value,
-      'is_corruption': isCorrupation.value,
-      'first_name': firstName.text,
-      'father_name': middleName.text,
-      'grand_father_name': lastName.text,
-      'attachments': docFiles.fold(
-          "", (previousValue, element) => previousValue + element.filename!),
-    });
+    // print("Sending report mutation with variables:");
+    // print({
+    //   'description': detail.text,
+    //   'institution_name': workplace.text,
+    //   'responsible_person': fullname.text,
+    //   'responsible_person_address': address.text,
+    //   'report_category_id': reportCategoriesId,
+    //   'report_place': isevidenceAvailable.value ? evidence.text : "null",
+    //   'share_contact': isRefered.value,
+    //   'is_corruption': isCorrupation.value,
+    //   'first_name': firstName.text,
+    //   'father_name': middleName.text,
+    //   'grand_father_name': lastName.text,
+    //   'attachments': docFiles.fold(
+    //       "", (previousValue, element) => previousValue + element.filename!),
+    // });
 
     return await client.mutate(
       MutationOptions(

@@ -80,7 +80,7 @@ class ReportDetailView extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    "click here to view report".tr,
+                    "Click here to view report".tr,
                     style: GoogleFonts.poppins(
                         color: CustomColors.white,
                         decoration: TextDecoration.underline,
