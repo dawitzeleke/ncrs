@@ -38,6 +38,12 @@ class CreateReportView extends GetView<CreateReportController> {
               child: Column(
                 children: [
                   SizedBox(height: 2.h),
+                  // Progress Navigation Bar
+                  Obx(() => ProgressNavigationBar(
+                        currentStep: controller.currentStep.value,
+                        totalSteps: 4,
+                      )),
+                  SizedBox(height: 2.h),
                   buildHeaderText('State your report'.tr, CustomColors.black,
                       CustomSizes.font_12),
                   SizedBox(height: 1.h),
@@ -189,7 +195,7 @@ class CreateReportView extends GetView<CreateReportController> {
               () => controller.networkStatus.value == NetworkStatus.LOADING
                   ? const CustomLoadingWidget()
                   : const SizedBox(),
-            )
+            ),
           ],
         ),
       ),
@@ -595,6 +601,51 @@ class CreateReportView extends GetView<CreateReportController> {
         ),
         SizedBox(height: 2.h),
       ],
+    );
+  }
+}
+
+class ProgressNavigationBar extends StatelessWidget {
+  final int currentStep;
+  final int totalSteps;
+
+  const ProgressNavigationBar({
+    Key? key,
+    required this.currentStep,
+    required this.totalSteps,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: List.generate(totalSteps, (index) {
+        final isActive = index + 1 <= currentStep;
+        return Expanded(
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: isActive ? Colors.green : Colors.grey,
+                child: Text(
+                  '${index + 1}',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              if (index < totalSteps - 1)
+                Expanded(
+                  child: Container(
+                    height: 2,
+                    color: isActive ? Colors.green : Colors.grey,
+                  ),
+                ),
+            ],
+          ),
+        );
+      }),
     );
   }
 }

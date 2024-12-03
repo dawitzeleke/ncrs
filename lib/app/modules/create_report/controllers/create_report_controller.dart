@@ -39,6 +39,7 @@ import 'package:http_parser/http_parser.dart';
 
 class CreateReportController extends GetxController {
   final complainFromKey = GlobalKey<FormBuilderState>();
+  var currentStep = 1.obs; // Observable integer for tracking the current step.
 
   var clicked = false.obs;
 
@@ -56,6 +57,14 @@ class CreateReportController extends GetxController {
   RxList<String> fileName = <String>[].obs;
 
   RxList<double> fileSize = <double>[].obs;
+
+  // A map to store questions based on step numbers
+  RxMap<int, List<Map<String, dynamic>>> stepQuestions =
+      RxMap<int, List<Map<String, dynamic>>>({
+    1: [],
+    2: [],
+    3: [],
+  });
 
   final TextEditingController firstName = TextEditingController();
 
@@ -209,6 +218,14 @@ class CreateReportController extends GetxController {
     super.onInit();
 
     fetchReportTypeData();
+
+    // Example: Distributing questions across steps
+    updateQuestionsForStep(
+        1, data.sublist(0, 8)); // First 8 questions for step 1
+    updateQuestionsForStep(
+        2, data.sublist(8, 16)); // Next 8 questions for step 2
+    updateQuestionsForStep(
+        3, data.sublist(16, data.length)); // Remaining for step 3
   }
 
   GraphQLCommonApi graphQLCommonApi = GraphQLCommonApi();
@@ -278,6 +295,21 @@ class CreateReportController extends GetxController {
       networkStatus.value = NetworkStatus.ERROR;
       print("Unexpected error: $e");
       handleError("An unexpected error occurred. Please try again later.".tr);
+    }
+  }
+
+  // Method to update the current step.
+  void updateStep(int step) {
+    if (step > 0 && step <= 4) {
+      // Assuming 4 is the total number of steps.
+      currentStep.value = step;
+    }
+  }
+
+  // A method to initialize or update questions for each step
+  void updateQuestionsForStep(int step, List<Map<String, dynamic>> questions) {
+    if (stepQuestions.containsKey(step)) {
+      stepQuestions[step] = questions;
     }
   }
 
