@@ -36,6 +36,7 @@ import 'package:http/http.dart' as http;
 import 'package:mime/mime.dart';
 
 import 'package:http_parser/http_parser.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CreateReportController extends GetxController {
   final complainFromKey = GlobalKey<FormBuilderState>();
@@ -216,6 +217,8 @@ class CreateReportController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    loadNames();
+
 
     fetchReportTypeData();
 
@@ -256,6 +259,20 @@ class CreateReportController extends GetxController {
 
       networkStatus.value = NetworkStatus.ERROR;
     }
+  }
+
+  Future<void> loadNames() async {
+    final prefs = await SharedPreferences.getInstance();
+    firstName.text = prefs.getString('firstName') ?? '';
+    middleName.text = prefs.getString('middleName') ?? '';
+    lastName.text = prefs.getString('lastName') ?? '';
+  }
+
+  Future<void> saveNames() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('firstName', firstName.text);
+    await prefs.setString('middleName', middleName.text);
+    await prefs.setString('lastName', lastName.text);
   }
 
   bool validateForm() {

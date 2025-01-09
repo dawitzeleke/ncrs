@@ -57,45 +57,43 @@ class CreateReportView extends GetView<CreateReportController> {
                   buildHeaderText('your Personal profile'.tr,
                       CustomColors.primery, CustomSizes.font_12),
 
-                  // Conditional form fields based on currentStep
                   Obx(() {
                     if (controller.currentStep.value == 1) {
                       return Column(
-                          children: [
-                            buildTextFormBuilder(
-                              "First name".tr,
-                              controller.firstName,
-                              false,
-                              maxLength: 30,
-                              inputFormatters: <TextInputFormatter>[
-                                FilteringTextInputFormatter.deny(RegExp('[0-9]')),
-                              ],
-                            ),
-                            buildTextFormBuilder(
-                              "Middle name".tr,
-                              controller.middleName,
-                              false,
-                              maxLength: 30,
-                              inputFormatters: <TextInputFormatter>[
-                                FilteringTextInputFormatter.deny(RegExp('[0-9]')),
-                              ],
-                            ),
-                            buildTextFormBuilder(
-                              "Last name".tr,
-                              controller.lastName,
-                              false,
-                              maxLength: 30,
-                              inputFormatters: <TextInputFormatter>[
-                                FilteringTextInputFormatter.deny(RegExp('[0-9]')),
-                              ],
-                            ),
-                          ],
+                        children: [
+                          buildTextFormBuilder(
+                            "First name".tr,
+                            controller.firstName,
+                            false,
+                            maxLength: 30,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.deny(RegExp('[0-9]')),
+                            ],
+                          ),
+                          buildTextFormBuilder(
+                            "Middle name".tr,
+                            controller.middleName,
+                            false,
+                            maxLength: 30,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.deny(RegExp('[0-9]')),
+                            ],
+                          ),
+                          buildTextFormBuilder(
+                            "Last name".tr,
+                            controller.lastName,
+                            false,
+                            maxLength: 30,
+                            inputFormatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.deny(RegExp('[0-9]')),
+                            ],
+                          ),
+                        ],
                       );
                     }
                     return const SizedBox();
                   }),
 
-                  // Step 2: Display the Radio Groups and Text Fields for Step 2
                   Obx(() {
                     if (controller.currentStep.value == 2) {
                       return Column(
@@ -154,7 +152,7 @@ class CreateReportView extends GetView<CreateReportController> {
                     return const SizedBox();
                   }),
 
-                  // Step 3: Conditional form fields for associated parties and evidence
+
                   Obx(() {
                     if (controller.currentStep.value == 3) {
                       return Column(
@@ -234,7 +232,6 @@ class CreateReportView extends GetView<CreateReportController> {
                     return const SizedBox();
                   }),
 
-                  // Step 4: Review the user's input with enhanced UI
                   Obx(() {
                     if (controller.currentStep.value == 4) {
                       return Column(
@@ -254,7 +251,7 @@ class CreateReportView extends GetView<CreateReportController> {
                           buildInputReviewCard('Associated Parties', controller.associated.text),
                           buildInputReviewCard('Evidence', controller.evidence.text),
                           SizedBox(height: 3.h),
-                          buildSubmitButton(), // Reusing the existing submit button
+                          buildSubmitButton(),
                         ],
                       );
                     }
@@ -590,20 +587,23 @@ class CreateReportView extends GetView<CreateReportController> {
           vertical: CustomSizes.mp_v_2,
           horizontal: CustomSizes.mp_w_6,
         ),
-        onPressed: () {
+        onPressed: () async {
           if (controller.isDocumnatAvailable.value &&
               controller.selectedFile.isEmpty) {
             AppToasts.showError("Please add Documnats".tr);
           } else {
             if (!controller.validateForm()) {
-              // Form is valid, proceed with actions
               AppToasts.showError("Please fill all the required fields".tr);
+            } else {
+              await controller.saveNames();
+              AppToasts.showSuccess("Report submitted and names saved!".tr);
             }
           }
         },
       ),
     );
   }
+
 
   AppBar buildAppBar() {
     return AppBar(
